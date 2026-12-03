@@ -1,0 +1,1173 @@
+<title>UZEX Kartel Skriningi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: operator console. Sticky tab bar, summary first, detail below; tables scroll inside their own frames. */
+:root{
+  --bg:#eef2f4; --panel:#ffffff; --panel-2:#f6f8f9; --ink:#132029; --muted:#586a76; --line:#d9e0e5;
+  --accent:#0a5a68; --accent-ink:#ffffff; --accent-soft:#dcecef;
+  --hi:#b4302a; --hi-bg:#fbe8e6; --mid:#a3600a; --mid-bg:#fdf0d9; --lo:#2b7a4b; --lo-bg:#e3f3e9;
+  --c1:#0a5a68; --c2:#d0612a; --c3:#6a4fb8; --c4:#2d8a57; --c5:#b0336f; --mk:#132029; --par:#8a6d00;
+  --shade:rgba(180,48,42,.08);
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1418; --panel:#151f25; --panel-2:#1a262d; --ink:#e3eaee; --muted:#93a4af; --line:#273640;
+  --accent:#5ec0cf; --accent-ink:#06262c; --accent-soft:#143840;
+  --hi:#ff8577; --hi-bg:#3b1d1a; --mid:#f2b453; --mid-bg:#382a12; --lo:#62cf90; --lo-bg:#15301f;
+  --c1:#5ec0cf; --c2:#f08a55; --c3:#a891f0; --c4:#62cf90; --c5:#ef7bb0; --mk:#e3eaee; --par:#e0c050;
+  --shade:rgba(255,133,119,.10); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0d1418; --panel:#151f25; --panel-2:#1a262d; --ink:#e3eaee; --muted:#93a4af; --line:#273640;
+  --accent:#5ec0cf; --accent-ink:#06262c; --accent-soft:#143840;
+  --hi:#ff8577; --hi-bg:#3b1d1a; --mid:#f2b453; --mid-bg:#382a12; --lo:#62cf90; --lo-bg:#15301f;
+  --c1:#5ec0cf; --c2:#f08a55; --c3:#a891f0; --c4:#62cf90; --c5:#ef7bb0; --mk:#e3eaee; --par:#e0c050;
+  --shade:rgba(255,133,119,.10); color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1260px;margin:0 auto}
+header.top{background:var(--panel);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.mark{width:38px;height:38px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-cond);font-weight:700;font-size:15px;letter-spacing:.02em;flex:none}
+.brand h1{font-family:var(--f-cond);font-weight:700;font-size:21px;margin:0;line-height:1.15;text-wrap:balance}
+.brand p{margin:0;color:var(--muted);font-size:12.5px}
+.hdr-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.chip.warn{border-color:var(--mid);color:var(--mid);background:var(--mid-bg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{font:inherit;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:11px 14px 9px;cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs .cnt{background:var(--hi);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;font-weight:600;line-height:18px}
+main{padding-block:20px 48px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.panel h2{font-family:var(--f-cond);font-size:18px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.panel h3{font-family:var(--f-cond);font-size:15.5px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:80ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+select,input[type=date],input[type=number]{font:inherit;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0;max-width:100%}
+input[type=range]{accent-color:var(--accent);width:100%}
+.btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:7px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-family:var(--f-mono);font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px;overflow-wrap:anywhere}
+.kpi .d{font-size:12px;color:var(--muted)}
+.up{color:var(--hi)} .down{color:var(--lo)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--panel-2);font-weight:600;font-size:12px;color:var(--muted);position:sticky;top:0}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:12.5px}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--accent-soft)}
+tr.sel td{background:var(--accent-soft)}
+tr.total td{font-weight:600;background:var(--panel-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.hi{color:var(--hi);background:var(--hi-bg)} .pill.mid{color:var(--mid);background:var(--mid-bg)} .pill.lo{color:var(--lo);background:var(--lo-bg)}
+.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0}
+.assume{font-size:12px;background:var(--mid-bg);color:var(--ink);border:1px dashed var(--mid);border-radius:7px;padding:7px 10px}
+.assume b{color:var(--mid)}
+.alert{border-radius:9px;padding:12px 14px;border:1px solid}
+.alert.hi{background:var(--hi-bg);border-color:var(--hi)} .alert.mid{background:var(--mid-bg);border-color:var(--mid)} .alert.lo{background:var(--lo-bg);border-color:var(--lo)}
+.alert h4{margin:0 0 4px;font-size:14px}
+.chart{position:relative;min-width:0}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--f-mono);font-size:10.5px;fill:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:3;min-width:170px}
+.tip .t{font-weight:600;margin-bottom:3px}
+.tip div.r{display:flex;justify-content:space-between;gap:12px}
+.tip .r span:last-child{font-family:var(--f-mono)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.scard.hi{border-color:var(--hi)} .scard.mid{border-color:var(--mid)}
+.scard .hd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.scard.hi .hd{background:var(--hi-bg)} .scard.mid .hd{background:var(--mid-bg)}
+.scard .hd h3{margin:0;font-family:var(--f-cond);font-size:16px}
+.score{display:flex;align-items:baseline;gap:4px;font-family:var(--f-mono)}
+.score b{font-size:24px;font-weight:500}
+.scard .bd{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.ind{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:4px 10px;align-items:center;font-size:12.5px}
+.ind .val{font-family:var(--f-mono);font-size:12px;text-align:right;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.hi{background:var(--hi)} .bar i.mid{background:var(--mid)}
+.concl{font-size:13px;margin:0;padding-left:18px}
+.concl li{margin-bottom:3px}
+.sus{display:flex;flex-wrap:wrap;gap:6px}
+.sus span{font-size:12px;border:1px solid var(--line);background:var(--panel-2);border-radius:6px;padding:2px 8px}
+.law{font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px}
+.law a{color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:6px;padding:1px 7px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quote{font-size:13.5px;border-left:3px solid var(--accent);background:var(--panel-2);padding:10px 14px;border-radius:0 8px 8px 0;margin:0}
+.quote mark{background:var(--mid-bg);color:inherit;padding:0 2px;border-radius:3px}
+.modal{position:fixed;inset:0;background:rgba(5,12,16,.55);z-index:20;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal .box{background:var(--panel);border-radius:12px;border:1px solid var(--line);width:min(760px,100%);max-height:100%;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.modal pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;user-select:text}
+.lotviz{display:flex;height:34px;border-radius:7px;overflow:hidden;border:1px solid var(--line);font-size:12px;font-family:var(--f-mono)}
+.lotviz div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 6px}
+.lotviz .a{background:var(--accent-soft);color:var(--accent)} .lotviz .b{background:var(--hi-bg);color:var(--hi)}
+.prm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 18px}
+.prm .field span{font-family:var(--f-mono);font-size:12px;color:var(--ink)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.boot{padding:40px 16px;text-align:center;color:var(--muted)}
+details summary{cursor:pointer;color:var(--accent);font-weight:500}
+ol.m,ul.m{margin:0;padding-left:20px} ol.m li,ul.m li{margin-bottom:6px}
+.period{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--accent-soft);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:13px;margin-bottom:8px}
+.period b{color:var(--accent)}
+.mx th,.mx td{padding:5px 8px}
+.mx thead tr:first-child th{top:0;height:30px}
+.mx thead tr:nth-child(2) th{top:30px;font-size:11px;font-weight:500}
+.mx th.dg{text-align:center;border-left:2px solid var(--line);color:var(--ink);font-family:var(--f-mono);font-size:12.5px}
+.mx .dl{border-left:2px solid var(--line)}
+.mx .stk{position:sticky;left:0;z-index:2;background:var(--panel);border-right:1px solid var(--line);min-width:190px;max-width:240px;white-space:normal}
+.mx thead th.stk{z-index:4;background:var(--panel-2);vertical-align:bottom}
+.mx tr.total td.stk{background:var(--panel-2)}
+@media (max-width:560px){.mx .stk{min-width:130px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:560px){.brand h1{font-size:18px} .kpi .v{font-size:17px}}
+
+.src{display:inline-block;border-radius:5px;padding:0 7px;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap;border:1px solid currentColor}
+.src.demo{color:var(--muted);background:var(--panel-2)}
+.src.real{color:var(--lo);background:var(--lo-bg)}
+.src.user{color:var(--c3);background:var(--panel-2)}
+.gov{border:1px dashed var(--line);background:var(--panel-2);border-radius:8px;padding:9px 11px;font-size:13px}
+.how{border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--panel-2);font-size:13px}
+.how summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.lawbox{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:8px 11px;display:flex;flex-direction:column;gap:6px}
+.lawrow{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:4px 12px;font-size:13px}
+.lawrow a{color:var(--accent);font-weight:600;text-decoration:none}
+.lawrow span{color:var(--ink)}
+@media (max-width:560px){.lawrow{grid-template-columns:1fr}}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.gcard{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel-2);display:flex;flex-direction:column;gap:6px;min-width:0}
+.tour{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--panel);border:2px solid var(--accent);border-radius:12px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.exsel{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.exsel select{padding:4px 8px}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.inp{font:inherit;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0;max-width:100%;width:100%}
+.code{white-space:pre;overflow-x:auto;font-family:var(--f-mono);font-size:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0 0;max-width:100%}
+.lnk{color:var(--accent);word-break:break-all}
+</style>
+
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const REAL={"daily":[{"sub":"Дизельное топливо","name":"Dizel yoqilgʻisi","nSellers":91,"sellers":[{"name":"\"UZBEKISTAN GTL\" mas`uliyati cheklangan jamiyati","d":{"2026-09-02":[300.0,300.0,5475475475,13604377,1],"2026-09-03":[10320.0,10320.0,182573812674,13604377,2],"2026-09-04":[10320.0,10320.0,167563733429,13604377,2],"2026-09-07":[10380.0,10380.0,155635545510,13604377,3],"2026-09-08":[300.0,240.0,4383220000,13604377,1],"2026-09-09":[10320.0,10320.0,153483866700,13604377,2],"2026-09-10":[420.0,420.0,7392000000,13604377,2],"2026-09-11":[300.0,300.0,5271785998,13604377,1],"2026-09-14":[300.0,300.0,5294319999,13604377,1],"2026-09-15":[300.0,300.0,5296055885,13604377,1],"2026-09-16":[300.0,300.0,5308230698,13604377,1],"2026-09-17":[300.0,300.0,5330102079,13604377,1],"2026-09-18":[10380.0,10380.0,177165877947,13604377,3],"2026-09-21":[14040.0,12120.0,176884893806,13604377,3]}},{"name":"ООО \"Бухарский нефтеперерабатывающий завод\"","d":{"2026-09-02":[835.0,835.0,16755637486,15948620,15],"2026-09-03":[835.0,785.0,15510283448,15948620,15],"2026-09-04":[835.0,821.0,15568187618,15948620,15],"2026-09-07":[835.0,825.0,15617027343,15948620,15],"2026-09-08":[835.0,835.0,15459641873,15948620,15],"2026-09-09":[835.0,835.0,15701182850,15948620,15],"2026-09-10":[835.0,786.0,14805386612,15948620,15],"2026-09-11":[5200.0,4135.0,67963108882,15992056,28],"2026-09-14":[3013.0,1679.0,28585007776,15992790,25],"2026-09-15":[3972.0,2059.0,35064676933,15992806,25],"2026-09-16":[4062.0,1583.0,27300264977,15991819,25],"2026-09-17":[4034.0,1517.0,26151598389,15992239,25],"2026-09-18":[4303.0,1718.0,29592694736,15998179,26],"2026-09-21":[3800.0,1304.0,22906567168,15992436,25]}},{"name":"\"FARGONA NEFTNI QAYTA ISHLASH ZAVODI \" mas uliyati cheklangan jamiyati","d":{"2026-09-02":[1020.0,1020.0,20568576423,11235294,2],"2026-09-03":[1020.0,1020.0,20494133998,11235294,2],"2026-09-04":[1020.0,960.0,18303282686,11235294,2],"2026-09-07":[1020.0,1020.0,18857644775,11235294,2],"2026-09-08":[1020.0,1020.0,18487193553,11235294,2],"2026-09-09":[1020.0,960.0,17914591542,11235294,2],"2026-09-10":[1020.0,960.0,18218999993,11235294,2],"2026-09-11":[1260.0,1260.0,23267809646,11228571,3],"2026-09-14":[1260.0,1020.0,18393805275,11228571,3],"2026-09-15":[1260.0,1260.0,22913701395,11228571,3],"2026-09-16":[2760.0,2340.0,35568857395,11626957,4],"2026-09-17":[1260.0,1020.0,17170537281,15562790,3],"2026-09-18":[2760.0,2520.0,41758876399,15976703,4],"2026-09-21":[1560.0,1560.0,26661783541,15562790,4]}},{"name":"PETROTRADE MCHJ","d":{"2026-09-03":[8575.0,8575.0,171500000000,20000000,1],"2026-09-08":[52.92,52.92,1071000000,17000,1],"2026-09-11":[33.6,33.6,680000000,17000,1]}},{"name":"\"PETRO TRADE BP\" MCHJ","d":{"2026-09-02":[1020.0,1020.0,18870000000,18500000,1]}},{"name":"\"TAXIATOSH NEFT BAZASI\" MAS`ULYATI CHEKLANGAN JAMIYATI","d":{"2026-09-03":[141.2,47.4,815984706,17277952,3],"2026-09-04":[186.4,125.8,2317483071,18056871,3],"2026-09-07":[100.0,55.0,929056869,17083215,2],"2026-09-08":[115.8,60.9,1062916429,18318541,3],"2026-09-09":[90.4,32.5,604897411,17876236,3],"2026-09-10":[136.7,107.5,1846895977,17212962,3],"2026-09-11":[342.4,63.7,1069535189,16788480,1],"2026-09-12":[200.0,15.2,255184980,16788480,1],"2026-09-14":[289.2,49.5,909177988,17095953,2],"2026-09-15":[708.0,59.1,1023330861,17002789,35],"2026-09-16":[352.9,28.8,483516944,16788480,33],"2026-09-17":[359.4,114.7,1933097513,16847389,34],"2026-09-18":[441.0,145.8,2537315683,17028522,34],"2026-09-21":[398.4,55.0,923367011,16921335,34]}},{"name":"Boshqa sotuvchilar (85 ta)","d":{"2026-09-02":[1457.21,296.44,5741784684,17845539,141],"2026-09-03":[1670.88,303.5,6097637734,16047230,160],"2026-09-04":[2082.79,615.36,12773822672,15933279,180],"2026-09-07":[1684.22,266.71,5177581511,16709015,184],"2026-09-08":[2168.45,731.26,13878466345,15364540,176],"2026-09-09":[2266.7,534.54,11887928645,18221345,175],"2026-09-10":[1836.67,210.6,4154811690,16168803,169],"2026-09-11":[3951.33,496.74,10065590604,16080181,168],"2026-09-14":[3818.91,607.57,12490803684,16966803,179],"2026-09-15":[4072.87,437.99,7787936007,16353484,181],"2026-09-16":[4458.07,449.84,8342904951,16432638,209],"2026-09-17":[4504.5,546.19,9670883995,16122860,213],"2026-09-18":[4072.22,552.99,10781831286,15516847,199],"2026-09-21":[3842.55,453.51,8118242681,16193505,206],"2026-09-12":[1429.7,37.45,629507549,16788403,135]}}]},{"sub":"Бензин автомобильный","name":"Avtobenzin","nSellers":44,"sellers":[{"name":"ООО \"Бухарский нефтеперерабатывающий завод\"","d":{"2026-09-02":[4130.0,4056.0,54725405811,14312869,35],"2026-09-03":[4120.0,3922.0,52925036030,14309932,33],"2026-09-04":[4125.0,3938.0,53218509013,14309752,34],"2026-09-07":[4175.0,4139.0,55940167707,14307598,32],"2026-09-08":[4295.0,4197.0,57122426074,14315830,35],"2026-09-09":[4115.0,3938.0,53570767628,14306804,32],"2026-09-10":[4135.0,3892.0,53199761462,14315978,34],"2026-09-11":[11445.0,9851.0,133650356920,14344407,45],"2026-09-14":[4148.0,3994.0,54896481810,14314182,35],"2026-09-15":[4130.0,3795.0,52012835819,14306277,32],"2026-09-16":[4135.0,3801.0,51937184618,14306102,33],"2026-09-17":[4150.0,3792.0,51667759087,14305581,32],"2026-09-18":[4160.0,3813.0,51948300813,14308507,34],"2026-09-21":[4020.0,3862.0,52805682639,14333120,31]}},{"name":"\"FARGONA NEFTNI QAYTA ISHLASH ZAVODI \" mas uliyati cheklangan jamiyati","d":{"2026-09-15":[3000.0,3000.0,38861617995,12944800,1],"2026-09-18":[3000.0,0.0,0,15779075,1]}},{"name":"СП ООО \"NATURAL GAS-STREAM\"","d":{"2026-09-03":[110.0,110.0,1436222000,12000000,1],"2026-09-04":[110.0,110.0,1412421776,12000000,1],"2026-09-07":[55.0,55.0,715111000,12500000,1],"2026-09-08":[55.0,55.0,721985000,12000000,1],"2026-09-09":[55.0,55.0,726448999,12000000,1],"2026-09-10":[55.0,55.0,732606606,12000000,1],"2026-09-11":[55.0,55.0,741070000,12000000,1],"2026-09-14":[55.0,55.0,728888999,12000000,1],"2026-09-15":[55.0,55.0,760000999,12000000,1],"2026-09-16":[55.0,55.0,733810000,12000000,1],"2026-09-17":[55.0,55.0,707310888,12000000,1],"2026-09-18":[55.0,55.0,714010000,12000000,1],"2026-09-21":[55.0,55.0,874000000,12000000,1]}},{"name":"OOO \"PETROCHEM BUKHARA\"","d":{"2026-09-02":[160.0,0.0,0,12900000,3],"2026-09-03":[270.0,120.0,1548000700,13474074,4],"2026-09-04":[210.0,60.0,774000350,13638095,4],"2026-09-07":[210.0,60.0,780000000,13714286,4],"2026-09-09":[270.0,60.0,780000000,13555556,4],"2026-09-10":[210.0,0.0,0,13714286,4],"2026-09-11":[270.0,60.0,780000350,13555556,4],"2026-09-14":[160.0,0.0,0,13000000,3],"2026-09-16":[210.0,60.0,786000000,13790476,4],"2026-09-17":[210.0,60.0,786000000,13790476,4],"2026-09-21":[210.0,60.0,786000000,13790476,4]}},{"name":"E-OIL MCHJ","d":{"2026-09-02":[56.0,56.0,845600000,15100000,1],"2026-09-04":[56.0,56.0,845600000,15100000,1],"2026-09-07":[67.0,67.0,1120900000,16729851,2],"2026-09-08":[3.3,3.3,49830000,15100000,1],"2026-09-10":[8.0,8.0,195200000,24400000,1],"2026-09-17":[56.0,56.0,845600000,15100000,1]}},{"name":"BRENT WTI OIL MCHJ","d":{"2026-09-11":[150.0,149.0,2384000000,16000000,1]}},{"name":"Boshqa sotuvchilar (38 ta)","d":{"2026-09-07":[711.15,159.05,2261989887,13293229,20],"2026-09-02":[619.8,36.47,568719922,14233939,24],"2026-09-03":[656.72,132.44,2097585560,13502663,27],"2026-09-04":[584.45,51.69,942590000,14218668,19],"2026-09-08":[577.85,23.45,446800000,13644959,23],"2026-09-09":[631.7,31.93,682456896,12903032,24],"2026-09-10":[521.9,2.0,29594000,14836581,18],"2026-09-11":[495.3,0.75,16500000,14833444,17],"2026-09-14":[567.11,24.71,440821000,13918430,21],"2026-09-15":[603.2,46.95,721490000,13726418,21],"2026-09-16":[512.2,32.35,510500000,15123107,17],"2026-09-17":[560.65,19.47,394175968,14330591,22],"2026-09-21":[572.07,27.7,524600000,14349336,25],"2026-09-18":[539.85,18.1,310174695,15831191,17]}}]},{"sub":"Цемент","name":"Sement (barcha markalar)","nSellers":29,"sellers":[{"name":"\"OHANGARONSEMENT\" MCHJ","d":{"2026-09-02":[28.6,0.0,0,743846,2],"2026-09-03":[255.2,198.0,154440000,771897,5],"2026-09-04":[85.8,0.0,0,743846,4],"2026-09-07":[114.4,8.8,6732000,743846,4],"2026-09-08":[134.2,61.6,47124000,742459,4],"2026-09-09":[101.2,0.0,0,729130,4],"2026-09-10":[129.8,0.0,0,732373,4],"2026-09-11":[158.4,49.28,37716000,734444,4],"2026-09-14":[120394.88,120257.16,85644749400,712195,9],"2026-09-15":[166.32,0.0,0,728624,4],"2026-09-16":[194.92,0.0,0,730858,4],"2026-09-17":[223.52,0.0,0,732520,4],"2026-09-18":[252.12,0.0,0,733805,4],"2026-09-21":[280.72,0.0,0,734828,4]}},{"name":"SHANGFENG-BRIDGE OF FRIENDSHIP МАЪСУЛИЯТИ ЧЕКЛАНГАН ЖАМИЯТИ","d":{"2026-09-02":[13955.0,4155.0,2620903901,620365,4],"2026-09-03":[14290.0,6900.0,4325232195,619272,4],"2026-09-04":[25710.0,7205.0,4486404250,618464,4],"2026-09-07":[11695.0,3485.0,2140103000,616460,4],"2026-09-08":[10605.0,4440.0,2747601030,615860,4],"2026-09-09":[10210.0,2685.0,1672501020,616239,4],"2026-09-10":[10835.0,6280.0,3938578750,617397,4],"2026-09-11":[23530.0,7430.0,4588407396,620187,4],"2026-09-14":[13010.0,6395.0,3985804284,617925,4],"2026-09-15":[10080.0,710.0,443800000,616627,4],"2026-09-16":[14190.0,5115.0,3172909075,617308,4],"2026-09-17":[12380.0,6230.0,3857202200,615703,4],"2026-09-18":[22655.0,8660.0,5356007982,618292,4],"2026-09-21":[13360.0,5390.0,3318006460,616662,4]}},{"name":"TOSHKENT CONCH CEMENT MCHJ QK","d":{"2026-09-02":[7765.0,3992.0,2318666239,592968,5],"2026-09-03":[5061.0,521.0,290441460,598285,5],"2026-09-04":[7443.0,2873.0,1701899695,595381,5],"2026-09-07":[12200.0,350.0,182016850,595410,10],"2026-09-08":[12312.0,472.0,272345960,595804,10],"2026-09-09":[13530.0,3261.0,1991027304,599985,10],"2026-09-10":[12101.0,1251.0,706345854,596440,10],"2026-09-11":[16713.0,8854.0,5232621493,595066,10],"2026-09-14":[18552.0,8471.0,4888410820,579024,10],"2026-09-15":[15574.0,5908.0,3400221653,583393,10],"2026-09-16":[13704.0,3351.0,2071409332,592313,10],"2026-09-17":[16280.0,7830.0,4398236436,580928,10],"2026-09-18":[15993.0,9690.0,5678549770,584525,10],"2026-09-21":[8090.0,5569.0,3288181848,591310,5]}},{"name":"ООО QARSHI CONCH CEMENT","d":{"2026-09-02":[10388.0,2762.0,1602388208,575200,4],"2026-09-03":[6541.0,4518.0,2674520300,581037,4],"2026-09-04":[11981.0,3013.0,1787375005,579435,4],"2026-09-07":[11020.0,2315.0,1373207792,579583,4],"2026-09-08":[6327.0,2739.0,1598075344,577133,4],"2026-09-09":[6295.0,4808.0,2839686778,581469,4],"2026-09-10":[7506.0,4524.0,2634344900,583674,4],"2026-09-11":[12602.0,5920.0,3518233128,581465,4],"2026-09-14":[10950.0,3184.0,1873915600,577484,4],"2026-09-15":[7251.0,3011.0,1782443349,581631,4],"2026-09-16":[6385.0,1915.0,1134718052,581958,4],"2026-09-17":[7220.0,3381.0,1984895100,583033,4],"2026-09-18":[12554.0,5324.0,3215365035,582630,4],"2026-09-21":[12274.0,7306.0,4234475649,578156,4]}},{"name":"RECO BREND SEMENT MCHJ","d":{"2026-09-02":[7500.0,6000.0,3717000000,616267,3],"2026-09-03":[1501.0,1.0,620000,603344,2],"2026-09-04":[6200.0,4700.0,2908650000,615105,5],"2026-09-07":[1500.0,0.0,0,603333,2],"2026-09-08":[1500.0,0.0,0,603333,2],"2026-09-09":[7550.0,2750.0,1703625000,616288,3],"2026-09-10":[4800.0,1.0,620000,614448,3],"2026-09-11":[4800.0,0.0,0,614448,3],"2026-09-14":[11300.0,10000.0,6195000000,618230,3],"2026-09-15":[1500.0,0.0,0,603333,2],"2026-09-16":[1500.0,0.0,0,603333,2],"2026-09-17":[11500.0,3400.0,2106300000,617391,3],"2026-09-18":[11500.0,10000.0,6195000000,617391,3],"2026-09-21":[1500.0,0.0,0,603333,2]}},{"name":"ООО ИП HUAXIN  CEMENT  JIZZAKH","d":{"2026-09-02":[5035.0,3170.0,1897416000,577458,2],"2026-09-03":[5035.0,1330.0,795000000,577458,2],"2026-09-04":[7035.0,5240.0,3103835658,592395,2],"2026-09-07":[6135.0,4885.0,2671372396,563570,2],"2026-09-08":[5035.0,3045.0,1882944839,577458,2],"2026-09-09":[5035.0,220.0,110000000,577458,2],"2026-09-10":[5035.0,1320.0,660000048,577458,2],"2026-09-11":[5035.0,990.0,495041995,577458,2],"2026-09-14":[5035.0,2035.0,1017504179,577458,2],"2026-09-15":[5035.0,2595.0,1499798205,577458,2],"2026-09-16":[5035.0,625.0,358281945,577458,2],"2026-09-17":[5035.0,2860.0,1659800364,577458,2],"2026-09-18":[7070.0,3165.0,1686915200,555163,2],"2026-09-21":[6135.0,2035.0,1017537000,563570,2]}},{"name":"Boshqa sotuvchilar (23 ta)","d":{"2026-09-02":[56074.0,1520.0,921778474,631528,76],"2026-09-03":[60314.0,11020.0,6440192702,629436,79],"2026-09-04":[48875.7,3341.7,2542492613,659427,77],"2026-09-07":[49647.0,5091.0,3177562284,646330,78],"2026-09-08":[50674.0,6890.0,4501680478,644068,74],"2026-09-09":[51294.0,3240.0,1869832653,631034,81],"2026-09-10":[50474.0,1320.0,728804308,629762,78],"2026-09-11":[53198.0,6769.0,4177084749,631240,80],"2026-09-14":[54028.0,5534.0,3564477077,645689,85],"2026-09-15":[50964.0,1757.7,1137583599,650307,80],"2026-09-16":[50982.0,5069.0,4252837006,660055,82],"2026-09-17":[51829.0,1055.0,716793500,654979,76],"2026-09-18":[55586.0,5382.0,3537820710,613302,72],"2026-09-21":[62729.0,7790.0,4301617436,629213,78]}}]},{"sub":"Сжиженный газ","name":"Suyultirilgan gaz","nSellers":16,"sellers":[{"name":"OOO  PLANETA NEFT GAZ INVEST","d":{"2026-09-02":[400.0,400.0,3300000000,7500000,1],"2026-09-03":[400.0,400.0,3300000000,7500000,1],"2026-09-04":[300.0,300.0,2475000000,7500000,1],"2026-09-07":[200.0,200.0,1650000000,7500000,1],"2026-09-08":[400.0,400.0,3300000000,7500000,1],"2026-09-09":[400.0,400.0,3300000000,7500000,1],"2026-09-10":[350.0,350.0,2887500000,7500000,1],"2026-09-11":[400.0,400.0,3300000000,7500000,1],"2026-09-14":[400.0,400.0,3300000000,7500000,1],"2026-09-15":[340.0,340.0,2805000000,7500000,1],"2026-09-16":[350.0,350.0,2887500000,7500000,1],"2026-09-17":[240.0,240.0,2763122660,7500000,1],"2026-09-18":[150.0,150.0,1767517720,7500000,1],"2026-09-21":[300.0,300.0,3536611209,7500000,2]}},{"name":"\"UZBEKISTAN GTL\" mas`uliyati cheklangan jamiyati","d":{"2026-09-02":[286.0,286.0,2208433393,7019814,2],"2026-09-03":[286.0,286.0,2208433393,7019814,2],"2026-09-04":[286.0,286.0,2208433393,7019814,2],"2026-09-07":[286.0,286.0,2208433393,7019814,2],"2026-09-08":[286.0,286.0,2208433393,7019814,2],"2026-09-09":[286.0,286.0,2208433393,7019814,2],"2026-09-10":[286.0,286.0,2208433393,7019814,2],"2026-09-11":[286.0,286.0,2208433393,7019814,2],"2026-09-14":[281.0,281.0,2169824418,7019814,2],"2026-09-15":[281.0,281.0,2169824418,7019814,2],"2026-09-16":[281.0,281.0,2169824418,7019814,2],"2026-09-17":[244.0,244.0,2922483002,7019814,2],"2026-09-18":[244.0,244.0,3051289628,7019814,2],"2026-09-21":[244.0,244.0,3061672521,7019814,2]}},{"name":"\"O`ZBEKNEFTGAZ\" AJ","d":{"2026-09-07":[160.0,160.0,1265000000,7187500,2],"2026-09-08":[160.0,160.0,1265000000,7187500,2],"2026-09-09":[160.0,160.0,1265000000,7187500,2],"2026-09-10":[160.0,160.0,1265000000,7187500,2],"2026-09-11":[160.0,160.0,1265000000,7187500,2],"2026-09-14":[160.0,150.0,1124013000,6804375,2],"2026-09-15":[160.0,160.0,1176912000,6687000,1],"2026-09-16":[160.0,160.0,1176912000,6687000,1],"2026-09-17":[460.0,460.0,5573059077,6687000,3],"2026-09-18":[460.0,460.0,5767109356,6687000,3],"2026-09-21":[460.0,460.0,5731968930,6687000,3]}},{"name":"LUKOIL Overseas Supply and Trading Ltd","d":{"2026-09-02":[50.0,50.0,297000000,5400000,1],"2026-09-03":[50.0,50.0,297000000,5400000,1],"2026-09-04":[1500.0,1500.0,8910000000,5400000,1],"2026-09-07":[50.0,50.0,297000000,5400000,1],"2026-09-08":[50.0,50.0,297000000,5400000,1],"2026-09-09":[50.0,50.0,297000000,5400000,1],"2026-09-10":[50.0,50.0,297000000,5400000,1],"2026-09-11":[50.0,50.0,297000000,5400000,1],"2026-09-14":[50.0,50.0,297000000,5400000,1],"2026-09-15":[50.0,50.0,297000000,5400000,1],"2026-09-16":[50.0,50.0,297000000,5400000,1],"2026-09-17":[50.0,50.0,529329813,5400000,1],"2026-09-18":[50.0,50.0,575953129,5400000,1],"2026-09-21":[290.0,290.0,3284264127,5400000,1]}},{"name":"SHURTAN GAZ KIMYO MAJMUASI масъулияти чекланган жамият","d":{"2026-09-07":[69.0,69.0,507556582,6687175,1],"2026-09-08":[135.0,135.0,993045488,6687175,2],"2026-09-09":[135.0,135.0,993045488,6687175,2],"2026-09-10":[135.0,135.0,993045488,6687175,2],"2026-09-11":[135.0,135.0,993045488,6687175,2],"2026-09-14":[135.0,135.0,993045488,6687175,2],"2026-09-15":[135.0,135.0,993045488,6687175,2],"2026-09-16":[135.0,135.0,993045488,6687175,2]}},{"name":"ООО \"Бухарский нефтеперерабатывающий завод\"","d":{"2026-09-07":[40.0,40.0,299718320,6811780,1],"2026-09-08":[40.0,40.0,299718320,6811780,1],"2026-09-09":[40.0,40.0,299718320,6811780,1],"2026-09-10":[40.0,40.0,299718320,6811780,1],"2026-09-11":[40.0,40.0,299718320,6811780,1],"2026-09-14":[40.0,40.0,299718320,6811780,1],"2026-09-15":[40.0,40.0,299718320,6811780,1],"2026-09-16":[40.0,40.0,299718320,6811780,1],"2026-09-17":[40.0,40.0,487567040,6811780,1],"2026-09-18":[40.0,40.0,513539990,6811780,1]}},{"name":"Boshqa sotuvchilar (10 ta)","d":{"2026-09-17":[120.0,100.0,1130266244,7500000,3],"2026-09-18":[340.0,320.0,3701814784,7500000,7],"2026-09-21":[460.0,440.0,5228166405,7500000,6],"2026-09-04":[47.0,47.0,387750000,7500000,2],"2026-09-07":[37.0,37.0,305250000,7500000,1],"2026-09-09":[37.0,0.0,0,7500000,1],"2026-09-10":[37.0,37.0,305250000,7500000,1],"2026-09-03":[20.0,20.0,165000000,7500000,1],"2026-09-08":[10.0,10.0,82500000,7500000,1],"2026-09-14":[40.0,40.0,330000000,7500000,1]}}]},{"sub":"Битум","name":"Bitum","nSellers":22,"sellers":[{"name":"\"FARGONA NEFTNI QAYTA ISHLASH ZAVODI \" mas uliyati cheklangan jamiyati","d":{"2026-09-02":[540.0,0.0,0,6400000,1],"2026-09-03":[580.0,275.0,2012036496,6388069,2],"2026-09-04":[540.0,410.0,2862331832,6400000,1],"2026-09-07":[540.0,540.0,3571549108,6400000,1],"2026-09-08":[580.0,540.0,3628715245,6388069,2],"2026-09-09":[540.0,255.0,1748379119,6400000,1],"2026-09-10":[540.0,260.0,1788370786,6400000,1],"2026-09-11":[771.0,771.0,5295442460,6375093,4],"2026-09-14":[660.0,660.0,4578745534,6400000,2],"2026-09-15":[660.0,660.0,4449606648,6400000,2],"2026-09-16":[580.0,580.0,3849335645,6388069,2],"2026-09-17":[540.0,0.0,0,9179149,1],"2026-09-18":[540.0,0.0,0,9179149,1],"2026-09-21":[580.0,0.0,0,9179149,2]}},{"name":"ИП ООО \"PM DEVELOPMENT\"","d":{"2026-09-03":[300.0,300.0,1950000200,6500000,1],"2026-09-11":[420.0,390.0,2540285256,6500000,1],"2026-09-14":[300.0,90.0,585658777,6500000,1],"2026-09-15":[300.0,120.0,782667108,6500000,1],"2026-09-16":[480.0,240.0,1560002578,6500000,1],"2026-09-17":[300.0,120.0,780000000,6500000,1],"2026-09-18":[360.0,180.0,1170000000,6500000,1],"2026-09-21":[450.0,150.0,975001500,6500000,1]}},{"name":"VERITAS ROAD GROUP MCHJ","d":{"2026-09-02":[400.0,400.0,3400000000,8500000,1],"2026-09-11":[600.0,344.0,2872400000,8350000,1],"2026-09-14":[700.0,300.0,2535000000,8478571,2],"2026-09-16":[60.0,20.0,167000000,8350000,1]}},{"name":"ООО GREAT TAMERLAN","d":{"2026-09-09":[200.0,200.0,1640000000,8200000,1],"2026-09-21":[200.0,0.0,0,8200000,1]}},{"name":"OILTECH SERVICE MCHJ QK","d":{"2026-09-18":[200.0,200.0,1530000000,7650000,1]}},{"name":"\"FARG`ONA OBOD YO`LLARI\" Х/К","d":{"2026-09-08":[80.0,80.0,632000000,7900000,1],"2026-09-16":[90.0,0.0,0,7900000,1],"2026-09-17":[90.0,90.0,711000000,8400000,1]}},{"name":"Boshqa sotuvchilar (16 ta)","d":{"2026-09-14":[812.0,75.0,600000000,7617365,8],"2026-09-15":[737.0,135.0,978750000,7567232,7],"2026-09-02":[210.0,50.0,395000000,7928571,3],"2026-09-03":[193.8,32.8,261930000,8394892,5],"2026-09-07":[526.0,0.0,0,7704753,5],"2026-09-10":[715.0,0.0,0,7689860,7],"2026-09-16":[832.0,72.0,573800000,7747356,7],"2026-09-11":[700.0,38.0,296400000,7721429,8],"2026-09-04":[410.0,10.0,95000000,7660976,4],"2026-09-08":[510.0,10.0,95000000,7727451,5],"2026-09-09":[627.0,29.0,204300000,7605742,8],"2026-09-17":[520.0,0.0,0,7876923,5],"2026-09-18":[460.0,0.0,0,7991304,4],"2026-09-21":[510.0,50.0,330000000,7854902,5]}}]},{"sub":"Минеральные удобрения","name":"Mineral oʻgʻitlar","nSellers":11,"sellers":[{"name":"АО Navoiyazot","d":{"2026-09-02":[2534.4,793.2,3249455302,4029701,42],"2026-09-03":[3776.8,2013.3,8149050008,3964792,71],"2026-09-04":[3492.4,2061.4,8411168474,3988818,42],"2026-09-07":[2849.0,1120.2,4347941030,3992187,66],"2026-09-08":[3722.8,1996.4,8302586767,4088376,64],"2026-09-09":[2661.0,1581.0,6340996066,4020396,58],"2026-09-10":[3068.0,2196.0,8862489619,4058332,68],"2026-09-11":[2402.0,1665.0,6911650136,4076762,19],"2026-09-14":[4290.0,2356.4,9622676751,3977782,58],"2026-09-15":[5227.6,3550.8,14243167141,3983247,68],"2026-09-16":[3937.0,2657.2,11124684745,4056723,34],"2026-09-17":[5015.0,2575.0,10731408228,3969553,63],"2026-09-18":[5151.0,3694.0,14935599462,3957014,56],"2026-09-21":[4069.0,2381.0,9914863641,3996494,65]}},{"name":"Maxam-Chirchiq AJ","d":{"2026-09-02":[5638.2,1302.3,5257580661,3602617,358],"2026-09-03":[4297.9,1145.8,4551772919,3637630,270],"2026-09-04":[4357.9,767.7,3294720633,3678594,216],"2026-09-07":[4407.5,1201.6,4896022458,3682206,210],"2026-09-08":[4084.0,856.0,3641467162,3705568,213],"2026-09-09":[5419.0,2943.2,10916389380,3648445,221],"2026-09-10":[3829.3,1243.4,4991855355,3710310,221],"2026-09-11":[4046.6,1412.9,5670523857,3698527,233],"2026-09-14":[3917.8,1314.3,5322917846,3691544,225],"2026-09-15":[3863.7,1490.4,5903386240,3715278,224],"2026-09-16":[4021.6,1460.6,5863043413,3729971,226],"2026-09-17":[3866.0,1312.5,5429509487,3714294,225],"2026-09-18":[3895.5,1310.0,5561957135,3676314,227],"2026-09-21":[3938.0,1599.1,6638931440,3650823,233]}},{"name":"АО Ammofos-Maxam","d":{"2026-09-02":[928.5,685.0,6866227393,9870043,81],"2026-09-03":[1055.5,681.6,6839842510,9896227,101],"2026-09-04":[1073.2,694.1,6984746784,9940915,95],"2026-09-07":[1106.9,860.7,8684247113,9963655,90],"2026-09-08":[1014.9,638.3,6416295392,9940659,103],"2026-09-09":[1205.9,664.1,6646698783,9922566,115],"2026-09-10":[1167.2,685.6,6769464888,9822196,99],"2026-09-11":[1534.3,1169.8,11505785455,9721427,92],"2026-09-12":[650.3,564.6,5553315273,9593323,34],"2026-09-14":[1111.5,782.5,7727234201,9794803,81],"2026-09-15":[1408.2,933.6,9202958694,9731570,76],"2026-09-16":[1395.4,1010.9,10040940357,9731426,56],"2026-09-17":[1426.0,1178.7,11719040594,9709083,60],"2026-09-18":[1328.1,1139.8,11277446346,9714251,61],"2026-09-21":[1472.5,1189.9,11758083077,9705787,67]}},{"name":"AO \"DEHQONOBOD KALIY ZAVODI\"","d":{"2026-09-02":[1177.7,888.0,3240952127,3420930,7],"2026-09-03":[1092.0,936.7,3202167583,3417771,6],"2026-09-04":[1097.3,989.5,3418185286,3420449,5],"2026-09-07":[1109.9,986.9,3586929799,3427748,6],"2026-09-08":[1058.0,1058.0,3637344100,3426144,5],"2026-09-09":[1017.0,865.2,3149527639,3417568,4],"2026-09-10":[1131.4,922.6,3157449755,3421549,5],"2026-09-11":[1113.0,867.0,3155243980,3420964,5],"2026-09-14":[897.7,707.4,2569427086,3378613,19],"2026-09-15":[829.5,686.3,2496865095,3377635,30],"2026-09-16":[830.0,670.1,2442233027,3377130,29],"2026-09-17":[857.9,712.8,2591050384,3381019,32],"2026-09-18":[825.4,682.1,2485501079,3376735,29],"2026-09-21":[826.3,689.0,2528697871,3376933,30]}},{"name":"АО Fargonaazot","d":{"2026-09-02":[3139.7,499.0,2125286434,3943416,34],"2026-09-03":[2141.3,447.2,1995539230,4007470,30],"2026-09-04":[1870.0,565.0,2452389132,4087529,19],"2026-09-07":[1869.0,370.0,1724560246,4104137,24],"2026-09-08":[1980.0,596.0,2574054313,3987357,22],"2026-09-09":[3679.0,2199.0,8486599335,3856273,21],"2026-09-10":[1880.0,314.0,1468675492,3989244,19],"2026-09-11":[2090.0,395.0,1799609869,3999060,19],"2026-09-14":[1930.0,454.0,2029498639,4002850,18],"2026-09-15":[1916.0,694.0,2907016974,3966139,20],"2026-09-16":[1606.0,309.0,1472208043,4014379,16],"2026-09-17":[2020.0,347.0,1638669823,3998348,22],"2026-09-18":[1959.0,310.0,1503569608,4012176,13],"2026-09-21":[1990.0,373.0,1766859355,4010880,13]}},{"name":"Indorama Kokand Fertilizers and Chemicals AJ","d":{"2026-09-02":[5673.5,185.1,719325454,3687604,73],"2026-09-03":[5673.5,89.1,339250210,3687604,73],"2026-09-04":[5673.5,151.9,1065100610,3687604,73],"2026-09-07":[5703.5,84.5,433643521,3684177,75],"2026-09-08":[5703.5,105.1,469817600,3684177,75],"2026-09-09":[5703.5,56.2,228085478,3684177,75],"2026-09-10":[5703.5,86.6,354652394,3684177,75],"2026-09-11":[5703.5,295.6,1563634474,3684177,75],"2026-09-12":[3753.5,34.4,104801656,3445403,38],"2026-09-14":[5733.5,146.8,733840541,3717485,75],"2026-09-15":[6298.3,240.8,1648627399,3624441,77],"2026-09-16":[5898.3,89.0,249851255,3188685,75],"2026-09-17":[5898.3,222.7,639400530,3188685,75],"2026-09-18":[5898.3,362.5,1038392380,3188685,75],"2026-09-21":[5898.3,311.7,869525748,3188685,75]}},{"name":"Boshqa sotuvchilar (5 ta)","d":{"2026-09-07":[471.0,166.0,1735383113,6773779,4],"2026-09-08":[454.2,212.2,1249108987,5880427,4],"2026-09-09":[337.0,79.9,834959888,6958902,4],"2026-09-10":[288.1,55.9,197635602,5225286,3],"2026-09-11":[210.23,67.57,320405000,6954811,2],"2026-09-14":[156.2,28.7,165815000,8065237,2],"2026-09-15":[184.65,46.35,302205000,7918251,2],"2026-09-16":[166.7,56.4,210492177,7582573,3],"2026-09-17":[116.9,18.6,82621650,9494055,2],"2026-09-18":[264.7,159.2,393491436,5478617,3],"2026-09-21":[373.1,15.48,82945031,6613227,5],"2026-09-04":[392.0,67.0,370500000,3385204,4],"2026-09-02":[50.0,2.0,6000000,3000000,1],"2026-09-03":[74.0,9.9,29700000,6891892,2]}}]},{"sub":"Хлопковое волокно","name":"Paxta tolasi","nSellers":85,"sellers":[{"name":"ИП ООО INDORAMA AGRO","d":{"2026-09-03":[2191.0,2191.0,40605270559,18532757,20],"2026-09-10":[4419.0,4419.0,81162161657,18366635,21],"2026-09-14":[326.0,326.0,5904865958,18111656,7]}},{"name":"ООО SAXOVAT TEKS CLUSTER","d":{"2026-09-18":[1650.0,1650.0,34003200000,20517818,3],"2026-09-21":[916.0,916.0,18876928000,20532672,3]}},{"name":"JINGU SANOAT PARKI MCHJ","d":{"2026-09-08":[930.0,930.0,18786000000,20200000,3],"2026-09-10":[145.0,145.0,2929000000,20200000,1]}},{"name":"FAYZ AGROKLASTER MCHJ","d":{"2026-09-02":[850.0,0.0,0,21000000,1],"2026-09-03":[1100.0,850.0,17000000000,20000000,2],"2026-09-15":[150.0,150.0,3030000000,20000000,1]}},{"name":"OLTIN MATO-GROUP MChJ","d":{"2026-09-16":[1000.0,1000.0,17800000000,17800000,1]}},{"name":"TUQIMACHI CLUSTER MCHJ","d":{"2026-09-16":[1000.0,1000.0,17500000000,17000000,1]}},{"name":"Boshqa sotuvchilar (79 ta)","d":{"2026-09-03":[8455.92,1003.0,19151212188,21046395,55],"2026-09-07":[9945.33,1435.6,27329901600,20723392,50],"2026-09-08":[9251.73,246.99,4762889650,20755523,41],"2026-09-15":[9463.24,1000.0,17020000000,20111914,40],"2026-09-18":[10818.73,138.21,2343895975,20194689,41],"2026-09-02":[8152.92,342.0,6516458880,21362773,52],"2026-09-09":[9878.73,239.0,4615701000,20405718,38],"2026-09-21":[9356.82,1497.37,26950133250,19088325,38],"2026-09-04":[8463.81,821.48,16267609975,20698562,51],"2026-09-10":[9709.73,0.0,0,20519265,42],"2026-09-11":[10330.61,841.0,14479000000,20312017,46],"2026-09-14":[8907.61,85.29,1476560050,19691533,38],"2026-09-17":[11149.9,878.0,15646900000,20363043,46],"2026-09-16":[7610.69,700.0,12392163008,20525279,39]}}]}],"dates":["2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-12","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21"],"monthly":[{"sub":"Дизельное топливо","name":"Dizel yoqilgʻisi","months":[{"m":1,"off":84956,"sold":63916,"amt":863143219844,"price":13504384,"start":13410388,"n":103,"hhi":4797,"top":"OILPRO INVEST PLUS MCHJ","topShare":0.675},{"m":2,"off":121496,"sold":71642,"amt":940120635686,"price":13122397,"start":13003897,"n":108,"hhi":2649,"top":"OILPRO INVEST PLUS MCHJ","topShare":0.449},{"m":3,"off":161300,"sold":97712,"amt":1297746314044,"price":13281278,"start":15661137,"n":134,"hhi":1748,"top":"OILPRO INVEST PLUS MCHJ","topShare":0.285},{"m":4,"off":291102,"sold":152229,"amt":2056750365085,"price":13510881,"start":13150537,"n":111,"hhi":3422,"top":"\"UZBEKISTAN GTL\" mas`uliyati cheklangan jamiyati","topShare":0.549},{"m":5,"off":205584,"sold":140827,"amt":1954152917463,"price":13876249,"start":13639387,"n":109,"hhi":3665,"top":"\"UZBEKISTAN GTL\" mas`uliyati cheklangan jamiyati","topShare":0.581},{"m":6,"off":188128,"sold":159848,"amt":2234430677173,"price":13978490,"start":14153927,"n":109,"hhi":2054,"top":"\"UZBEKISTAN GTL\" mas`uliyati cheklangan jamiyati","topShare":0.351},{"m":7,"off":160930,"sold":153659,"amt":2344190322779,"price":15255803,"start":15349234,"n":100,"hhi":2876,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.417},{"m":8,"off":133342,"sold":124817,"amt":2092034631192,"price":16760814,"start":14376403,"n":95,"hhi":2217,"top":"\"UZBEKISTAN GTL\" mas`uliyati cheklangan jamiyati","topShare":0.308},{"m":9,"off":189712,"sold":165895,"amt":2802837694865,"price":16895295,"start":15823163,"n":104,"hhi":3074,"top":"\"UZBEKISTAN GTL\" mas`uliyati cheklangan jamiyati","topShare":0.484}]},{"sub":"Бензин автомобильный","name":"Avtobenzin","months":[{"m":1,"off":89075,"sold":79064,"amt":1012115875192,"price":12801202,"start":12663689,"n":57,"hhi":9386,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.969},{"m":2,"off":55020,"sold":42751,"amt":544444986909,"price":12735394,"start":12720437,"n":62,"hhi":9148,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.956},{"m":3,"off":68085,"sold":52302,"amt":653558802016,"price":12495932,"start":12773390,"n":67,"hhi":8987,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.948},{"m":4,"off":44040,"sold":35560,"amt":462470748646,"price":13005523,"start":14109819,"n":65,"hhi":7581,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.869},{"m":5,"off":57195,"sold":43708,"amt":552540525843,"price":12641622,"start":14331966,"n":62,"hhi":8512,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.922},{"m":6,"off":95621,"sold":80090,"amt":1079497835875,"price":13478545,"start":14205955,"n":69,"hhi":8709,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.933},{"m":7,"off":242541,"sold":138640,"amt":1709546320121,"price":12330868,"start":11209896,"n":62,"hhi":6143,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.754},{"m":8,"off":194125,"sold":112872,"amt":1396213989984,"price":12369908,"start":11300741,"n":56,"hhi":5250,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.693},{"m":9,"off":99269,"sold":93367,"amt":1272638324441,"price":13630502,"start":14266355,"n":52,"hhi":8754,"top":"ООО \"Бухарский нефтеперерабатывающий завод\"","topShare":0.935}]},{"sub":"Цемент","name":"Sement (barcha markalar)","months":[{"m":1,"off":399645,"sold":170189,"amt":101541382286,"price":596640,"start":646180,"n":30,"hhi":1652,"top":"TOSHKENT CONCH CEMENT MCHJ QK","topShare":0.269},{"m":2,"off":750464,"sold":680356,"amt":406193212405,"price":597031,"start":607586,"n":33,"hhi":1341,"top":"SHANGFENG-BRIDGE OF FRIENDSHIP МАЪСУЛИЯТИ ЧЕКЛАНГАН ЖАМИЯТИ","topShare":0.19},{"m":3,"off":607344,"sold":524999,"amt":340641301065,"price":648842,"start":659125,"n":38,"hhi":1098,"top":"TOSHKENT CONCH CEMENT MCHJ QK","topShare":0.196},{"m":4,"off":761237,"sold":556506,"amt":365673726600,"price":657088,"start":677523,"n":31,"hhi":1253,"top":"SHANGFENG-BRIDGE OF FRIENDSHIP МАЪСУЛИЯТИ ЧЕКЛАНГАН ЖАМИЯТИ","topShare":0.195},{"m":5,"off":698378,"sold":397649,"amt":254977317580,"price":641211,"start":657578,"n":32,"hhi":1424,"top":"SHANGFENG-BRIDGE OF FRIENDSHIP МАЪСУЛИЯТИ ЧЕКЛАНГАН ЖАМИЯТИ","topShare":0.217},{"m":6,"off":698573,"sold":593034,"amt":385356503405,"price":649805,"start":647105,"n":36,"hhi":1471,"top":"\"OHANGARONSEMENT\" MCHJ","topShare":0.253},{"m":7,"off":828624,"sold":667565,"amt":422905431047,"price":633505,"start":636539,"n":31,"hhi":1105,"top":"\"OHANGARONSEMENT\" MCHJ","topShare":0.163},{"m":8,"off":653084,"sold":529331,"amt":336440012423,"price":635595,"start":631051,"n":29,"hhi":1502,"top":"\"OHANGARONSEMENT\" MCHJ","topShare":0.254},{"m":9,"off":714681,"sold":616362,"amt":386077120715,"price":626380,"start":626516,"n":31,"hhi":1300,"top":"\"OHANGARONSEMENT\" MCHJ","topShare":0.196}]},{"sub":"Сжиженный газ","name":"Suyultirilgan gaz","months":[{"m":1,"off":36357,"sold":34471,"amt":271739644440,"price":7883138,"start":7198522,"n":24,"hhi":1320,"top":"\"O`ZBEKNEFTGAZ\" AJ","topShare":0.225},{"m":2,"off":31018,"sold":29901,"amt":228151851717,"price":7630242,"start":6996491,"n":29,"hhi":1267,"top":"\"O`ZBEKNEFTGAZ\" AJ","topShare":0.238},{"m":3,"off":39312,"sold":38115,"amt":280184015572,"price":7351017,"start":6817762,"n":27,"hhi":1327,"top":"\"O`ZBEKNEFTGAZ\" AJ","topShare":0.247},{"m":4,"off":51638,"sold":49080,"amt":341547599793,"price":6958998,"start":6689410,"n":27,"hhi":1943,"top":"\"O`ZBEKNEFTGAZ\" AJ","topShare":0.327},{"m":5,"off":31531,"sold":31080,"amt":229754589877,"price":7392361,"start":6819088,"n":14,"hhi":2059,"top":"\"O`ZBEKNEFTGAZ\" AJ","topShare":0.313},{"m":6,"off":43769,"sold":43519,"amt":316512123953,"price":7272964,"start":6624457,"n":13,"hhi":2102,"top":"\"O`ZBEKNEFTGAZ\" AJ","topShare":0.307},{"m":7,"off":35148,"sold":34329,"amt":248490735426,"price":7238508,"start":6565833,"n":17,"hhi":1897,"top":"LUKOIL Overseas Supply and Trading Ltd","topShare":0.29},{"m":8,"off":26442,"sold":26245,"amt":199493834325,"price":7601213,"start":6911794,"n":12,"hhi":2589,"top":"\"O`ZBEKNEFTGAZ\" AJ","topShare":0.409},{"m":9,"off":26543,"sold":26334,"amt":257295232320,"price":9770458,"start":6867885,"n":21,"hhi":1631,"top":"OOO  PLANETA NEFT GAZ INVEST","topShare":0.226}]},{"sub":"Битум","name":"Bitum","months":[{"m":1,"off":5090,"sold":1308,"amt":8258688000,"price":6313982,"start":6105021,"n":28,"hhi":3359,"top":"FISH PETROLEUM GOLD MCHJ","topShare":0.482},{"m":2,"off":6215,"sold":4611,"amt":27234707864,"price":5906465,"start":5780177,"n":17,"hhi":4003,"top":"ИП ООО \"PM DEVELOPMENT\"","topShare":0.564},{"m":3,"off":3115,"sold":2096,"amt":12126885744,"price":5784348,"start":5906602,"n":18,"hhi":6070,"top":"ИП ООО \"PM DEVELOPMENT\"","topShare":0.773},{"m":4,"off":6739,"sold":4347,"amt":28817260496,"price":6629840,"start":6537220,"n":35,"hhi":2452,"top":"OILTECH SERVICE MCHJ QK","topShare":0.46},{"m":5,"off":8362,"sold":5358,"amt":33890026620,"price":6325362,"start":6392999,"n":32,"hhi":1422,"top":"\"RISE OIL TERMINAL\" MChJ QK","topShare":0.28},{"m":6,"off":9247,"sold":5479,"amt":36543012600,"price":6669894,"start":6642651,"n":39,"hhi":1040,"top":"ООО OILCHEM","topShare":0.208},{"m":7,"off":13702,"sold":10102,"amt":72351098009,"price":7162340,"start":7081754,"n":42,"hhi":1070,"top":"\"FARGONA NEFTNI QAYTA ISHLASH ZAVODI \" mas uliyati cheklangan jamiyati","topShare":0.189},{"m":8,"off":13505,"sold":10290,"amt":76705319114,"price":7454573,"start":7103787,"n":29,"hhi":2764,"top":"\"FARGONA NEFTNI QAYTA ISHLASH ZAVODI \" mas uliyati cheklangan jamiyati","topShare":0.434},{"m":9,"off":15735,"sold":11233,"amt":81807033657,"price":7282871,"start":7021704,"n":31,"hhi":2354,"top":"\"FARGONA NEFTNI QAYTA ISHLASH ZAVODI \" mas uliyati cheklangan jamiyati","topShare":0.423}]},{"sub":"Минеральные удобрения","name":"Mineral oʻgʻitlar","months":[{"m":1,"off":279725,"sold":129985,"amt":451884115870,"price":3476425,"start":3131301,"n":7,"hhi":3559,"top":"АО Navoiyazot","topShare":0.531},{"m":2,"off":307484,"sold":209348,"amt":730694953613,"price":3490340,"start":3305809,"n":6,"hhi":3088,"top":"АО Navoiyazot","topShare":0.447},{"m":3,"off":440057,"sold":283967,"amt":1004419161055,"price":3537101,"start":3346860,"n":8,"hhi":3148,"top":"Maxam-Chirchiq AJ","topShare":0.406},{"m":4,"off":462659,"sold":349182,"amt":1300812207345,"price":3725315,"start":3516231,"n":8,"hhi":2840,"top":"Maxam-Chirchiq AJ","topShare":0.382},{"m":5,"off":271645,"sold":228667,"amt":843179162594,"price":3687370,"start":3439901,"n":8,"hhi":2971,"top":"АО Navoiyazot","topShare":0.387},{"m":6,"off":346106,"sold":316680,"amt":1269768161556,"price":4009621,"start":3718179,"n":8,"hhi":3028,"top":"АО Navoiyazot","topShare":0.387},{"m":7,"off":261668,"sold":238079,"amt":972537446139,"price":4084936,"start":3811258,"n":11,"hhi":2705,"top":"АО Navoiyazot","topShare":0.34},{"m":8,"off":169161,"sold":149541,"amt":650412519880,"price":4349404,"start":4131872,"n":11,"hhi":2551,"top":"АО Navoiyazot","topShare":0.355},{"m":9,"off":155292,"sold":133018,"amt":655420688428,"price":4927298,"start":4734410,"n":12,"hhi":2307,"top":"АО Navoiyazot","topShare":0.37}]},{"sub":"Хлопковое волокно","name":"Paxta tolasi","months":[{"m":1,"off":35239,"sold":23241,"amt":407441972136,"price":17530810,"start":17276618,"n":78,"hhi":665,"top":"ИП ООО INDORAMA AGRO","topShare":0.148},{"m":2,"off":44275,"sold":32498,"amt":565892771432,"price":17412954,"start":17117704,"n":109,"hhi":592,"top":"ИП ООО INDORAMA AGRO","topShare":0.175},{"m":3,"off":49142,"sold":34018,"amt":606920553474,"price":17841398,"start":18055292,"n":124,"hhi":663,"top":"ИП ООО INDORAMA AGRO","topShare":0.182},{"m":4,"off":49009,"sold":38212,"amt":761258387998,"price":19922046,"start":19888463,"n":122,"hhi":515,"top":"ИП ООО INDORAMA AGRO","topShare":0.139},{"m":5,"off":49443,"sold":32182,"amt":681846388927,"price":21187197,"start":20937100,"n":105,"hhi":524,"top":"OOO BOBUR-QISHLOQ-XO`JALIGI","topShare":0.139},{"m":6,"off":60510,"sold":35875,"amt":728960177234,"price":20319651,"start":19926376,"n":86,"hhi":665,"top":"KATTAKURGAN G`ALLA CLUSTER MCHJ","topShare":0.153},{"m":7,"off":52987,"sold":28289,"amt":538683418424,"price":19042157,"start":19417225,"n":115,"hhi":471,"top":"KATTAKURGAN G`ALLA CLUSTER MCHJ","topShare":0.116},{"m":8,"off":180950635,"sold":32620,"amt":616246629669,"price":18891685,"start":20999543,"n":108,"hhi":432,"top":"PORCELAIN KRISTOFF MCHJ QK","topShare":0.092},{"m":9,"off":60813,"sold":38349,"amt":702998405837,"price":18331453,"start":18662038,"n":104,"hhi":675,"top":"ИП ООО INDORAMA AGRO","topShare":0.212}]}]};
+"use strict";
+const {useState, useMemo, useEffect, useRef} = React;
+const html = htm.bind(React.createElement);
+
+/* ---------- Formatlash ---------- */
+const MONTHS=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+const MSH=["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"];
+const fmtD=iso=>iso.slice(8,10)+"."+iso.slice(5,7)+"."+iso.slice(0,4);
+const fmtDL=iso=>`${iso.slice(0,4)}-yil ${+iso.slice(8,10)}-${MONTHS[+iso.slice(5,7)-1]}`;
+const fmtDS=iso=>`${+iso.slice(8,10)} ${MSH[+iso.slice(5,7)-1]}`;
+function fmt(n,dec=0){ if(n==null||!isFinite(n)) return "—"; const s=Math.abs(n).toFixed(dec); let [a,b]=s.split("."); a=a.replace(/\B(?=(\d{3})+(?!\d))/g," "); return (n<0&&+s!==0?"−":"")+a+(b?","+b:""); }
+const pct=(x,dec=1,sign=true)=> x==null||!isFinite(x)?"—":(sign&&x>0.00005?"+":"")+fmt(x*100,dec)+"%";
+function fmtS(v){ if(v==null||!isFinite(v)) return "—"; const a=Math.abs(v);
+  if(a>=1e12) return fmt(v/1e12,2)+" trln"; if(a>=1e9) return fmt(v/1e9,2)+" mlrd"; if(a>=1e6) return fmt(v/1e6,2)+" mln"; if(a>=1e5) return fmt(v/1e3,0)+" ming"; return fmt(v,a<100?1:0); }
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,isFinite(x)?x:0));
+const mean=a=>{let s=0,n=0;for(const v of a){if(v!=null&&isFinite(v)){s+=v;n++}}return n?s/n:null};
+const sum=a=>a.reduce((x,y)=>x+(y||0),0);
+function pearson(a,b){const n=a.length;let ma=0,mb=0;for(let i=0;i<n;i++){ma+=a[i];mb+=b[i]}ma/=n;mb/=n;let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;sa+=x*x;sb+=y*y;sab+=x*y}return sa>0&&sb>0?sab/Math.sqrt(sa*sb):null}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const U=c=>c.unit||"t"; const PU=c=>c.pu||"soʻm/t";
+
+/* ---------- Birjalar ---------- */
+const EXCH={
+  uzex:{short:"UZEX",name:"Oʻzbekiston Respublikasi tovar-xomashyo birjasi",mkt:"Tovar bozori",url:"https://uzex.uz/uz/pages/public-data",urlT:"uzex.uz/uz/pages/public-data"},
+  uzse:{short:"Toshkent RFB",name:"“Toshkent” respublika fond birjasi",mkt:"Moliya bozori: qimmatli qogʻozlar",url:"https://uzse.uz/?locale=uz",urlT:"uzse.uz"},
+  uzrvb:{short:"UzRVB",name:"Oʻzbekiston respublika valyuta birjasi",mkt:"Moliya bozori: valyuta",url:"https://www.uzrvb.uz/oz/o-birzhe/ochiq-malumotlar/",urlT:"uzrvb.uz/oz/o-birzhe/ochiq-malumotlar"},
+  user:{short:"Yuklangan",name:"Foydalanuvchi qoʻshgan maʼlumotlar",mkt:"Har qanday bozor"},
+};
+const SRC={demo:"Demo",real:"Real",user:"Yuklangan"};
+
+/* ---------- Savdo kunlari ---------- */
+const DAYS=(()=>{const s=new Set(REAL?REAL.dates:[]);for(let t=Date.UTC(2026,5,1);t<=Date.UTC(2026,10,30);t+=864e5){const d=new Date(t);const w=d.getUTCDay();if(w>0&&w<6)s.add(d.toISOString().slice(0,10))}return [...s].sort()})();
+const DIDX=Object.fromEntries(DAYS.map((d,i)=>[d,i]));
+const dIdx=iso=>DAYS.findIndex(x=>x>=iso);
+const LAST=DAYS.length-1;
+
+/* ---------- Demo mahsulotlar (sintetik) ---------- */
+const COMM=[
+ {id:"sement",ex:"uzex",name:"Sement M400",dom:780000,w:52,wsd:.004,wdr:0,lot:[200,1400],src0:"Qora dengiz / Eron eksport FOB sement narxi",costShare:.35,costSrc:"energiya tariflari indeksi",seas:{6:1,7:.8,8:.5,9:.3,10:0,11:-.5},
+  sellers:["Tosh-Sement Savdo MChJ","Orol Qurilish Materiallari AJ","Navroʻz Sement MChJ","Jayhun Industrial MChJ","Sirdaryo Beton Savdo XK"]},
+ {id:"armatura",ex:"uzex",name:"Armatura A500C Ø12",dom:8900000,w:565,wsd:.006,wdr:.0001,lot:[60,400],src0:"LME Steel Rebar FOB Turkiya",costShare:.6,costSrc:"metallolom (jahon narxiga bogʻliq)",costWorld:true,seas:{6:.5,7:.5,8:.3,9:.2,11:-.3},
+  sellers:["Poʻlat Invest MChJ","Metall Trade Group MChJ","Qoʻrgʻon Metall MChJ","Armatek Savdo MChJ","Sharq Prokat XK"]},
+ {id:"shakar",ex:"uzex",name:"Oq shakar",dom:11800000,w:520,wsd:.007,wdr:0,lot:[60,300],src0:"ICE White Sugar No.5 (London)",costShare:.7,costSrc:"xom shakar (jahon narxiga bogʻliq)",costWorld:true,seas:{9:.2,10:.3,11:.3},
+  sellers:["Shirin Diyor MChJ","Oq Kristal AJ","Shakarli Vodiy MChJ","Sweet Line Trade MChJ","Zarafshon Qand MChJ"]},
+ {id:"un",ex:"uzex",name:"Bugʻdoy uni (1-nav)",dom:4900000,w:285,wsd:.005,wdr:.0002,lot:[60,500],src0:"Qozogʻiston un eksport narxi FCA",costShare:.75,costSrc:"bugʻdoy narxi indeksi",seas:{7:-1,8:-1,9:-.5,11:.5},
+  sellers:["Oltin Boshoq MChJ","Don Mahsulotlari Savdo AJ","Non Bazasi MChJ","Vodiy Un Savdo XK","Ravon Tegirmon MChJ"]},
+ {id:"yog",ex:"uzex",name:"Paxta yogʻi (rafinatsiyalangan)",dom:17500000,w:1180,wsd:.006,wdr:0,lot:[20,120],src0:"Rotterdam oʻsimlik yogʻlari indeksi",costShare:.65,costSrc:"paxta chigiti narxi",costDrift:{from:"2026-09-01",d:.0025},seas:{10:.5,11:.8},
+  sellers:["Paxta Moy Invest MChJ","Oltin Tomchi AJ","Yogʻ-Moy Savdo MChJ","Chinor Moy XK","Gulzor Oil MChJ"]},
+ {id:"benzin",ex:"uzex",name:"Benzin AI-92",dom:13600000,w:760,wsd:.009,wdr:0,lot:[60,300],src0:"Platts CIF Oʻrta yer dengizi benzin",costShare:.6,costSrc:"xom neft (jahon narxiga bogʻliq)",costWorld:true,seas:{6:.5,7:.8,8:.8,9:.2,11:-.3},
+  sellers:["Neft Savdo Markazi MChJ","Yoqilgʻi Trade MChJ","Energiya Taʼminot AJ","Petro Sharq MChJ","Avto Yoqilgʻi XK"]},
+ {id:"polietilen",ex:"uzex",name:"Polietilen HDPE",dom:15200000,w:1010,wsd:.006,wdr:0,lot:[20,150],src0:"ICIS Xitoy CFR HDPE",costShare:.5,costSrc:"tabiiy gaz / nafta",costWorld:true,
+  sellers:["Polimer Savdo MChJ","Plastik Invest AJ","Kimyo Granula MChJ","Polytex Trade XK","Yangi Polimer MChJ"]},
+ {id:"aksiya",ex:"uzse",name:"«Sharq Sement» AJ oddiy aksiyasi",unit:"dona",pu:"soʻm/dona",cur:"UZS",dom:18500,w:1000,wsd:.006,wdr:.0002,lot:[2000,20000],nsd:.008,msd:.004,bench:"Sektor indeksi",src0:"Toshkent RFB «Qurilish» sektor indeksi (demo)",
+  sellers:["Zenit Broker MChJ","Kapital Invest Broker MChJ","Qoʻrgʻon Qimmatli Qogʻozlar MChJ","Orient Broker XK","Sayhun Fond MChJ"]},
+ {id:"obligatsiya",ex:"uzse",name:"«Yoʻl Qurilish» korporativ obligatsiyasi, 2028",unit:"dona",pu:"soʻm/dona",cur:"UZS",dom:1012000,w:1000,wsd:.0015,wdr:.00005,lot:[50,600],nsd:.002,msd:.001,offs:.2,bench:"Obligatsiyalar daromadlilik indeksi",src0:"Davlat obligatsiyalari daromadlilik egri chizigʻi (demo)",
+  plant:{start:"2026-11-02",members:[0,1,2,3],step:.015,every:3,steps:6,sd:.0003,prem:.01},
+  sellers:["Zenit Broker MChJ","Kapital Invest Broker MChJ","Qoʻrgʻon Qimmatli Qogʻozlar MChJ","Orient Broker XK","Sayhun Fond MChJ"]},
+ {id:"usd",ex:"uzrvb",name:"USD/UZS (spot, birjaviy savdo)",unit:"USD",pu:"soʻm/USD",cur:"UZS",benchFx:true,dom:12150,w:1,wsd:0,lot:[200000,3000000],nsd:.0015,msd:.0008,offs:.2,bench:"MB rasmiy kursi",src0:"Markaziy bank rasmiy kursi (demo)",
+  plant:{start:"2026-11-09",members:[0,1,2,3],step:.008,every:2,steps:8,sd:.0002,prem:.02},
+  sellers:["Zarhal Bank","Oqtosh Moliya Bank","Yangi Asr Bank","Ufq Kapital Bank","Navbahor Bank"]},
+];
+const OFF=[-.02,-.01,0,.01,.025];
+const EV={sement:dIdx("2026-09-14"),shakar:dIdx("2026-10-05"),yog:dIdx("2026-09-01"),armatura:dIdx("2026-10-12"),polietilen:dIdx("2026-11-02"),un:dIdx("2026-08-19")};
+
+function finishComm(c){
+  const S=c.sellers.length;
+  c.mk=DAYS.map((_,i)=>{let vol=0,amt=0,off=0,n=0;const ps=[];for(let s=0;s<S;s++){const a=c.agg[s][i];vol+=a.vol;amt+=a.amt;off+=a.off;n+=a.n;if(a.vol>0)ps.push(a.amt/a.vol)}
+    let cv=null; if(ps.length>=3){const mu=ps.reduce((x,y)=>x+y,0)/ps.length;cv=Math.sqrt(ps.reduce((x,y)=>x+(y-mu)**2,0)/ps.length)/mu}
+    return {vol,amt,off,n,price:vol?amt/vol:null,cv}});
+  c.ps=c.sellers.map((_,s)=>{let last=null;return DAYS.map((_,i)=>{const a=c.agg[s][i];if(a.vol>0)last=a.amt/a.vol;return last})});
+  c.first=c.mk.findIndex(m=>m.n>0); if(c.first<0)c.first=0;
+  let l=LAST; while(l>0&&!c.mk[l].n) l--; c.last=l;
+  return c;
+}
+
+function genData(){
+  const r=mulberry32(20261202);
+  const rn=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const Un=(a,b)=>a+(b-a)*r();
+  const nD=DAYS.length;
+  const fx=DAYS.map((d,i)=>Math.round(12150*(1+.00011*i)+(r()-.5)*18));
+  const lots=[]; let seq=0;
+  const comm=COMM.map(c0=>{
+    const c={src:"demo",bench:"Import pariteti",...c0};
+    let w=c.w; const world=[];
+    for(let i=0;i<nD;i++){ let dr=c.wdr;
+      if(c.id==="shakar"&&i>=EV.shakar) dr=-.0018;
+      if(c.id==="yog"&&i>=EV.yog) dr=.0028;
+      if(i>0) w=w*(1+dr+c.wsd*rn()); world.push(c.benchFx?fx[i]:w); }
+    const mult=i=>c.cur==="UZS"?1:fx[i];
+    const k=c.dom/(world[0]*mult(0))-1;
+    const parity=world.map((x,i)=>x*mult(i)*(1+k));
+    let ci=100; const cost=[]; const cd=c.costDrift?dIdx(c.costDrift.from):1e9;
+    for(let i=0;i<nD;i++){ if(c.costWorld) cost.push(world[i]/world[0]*100*(1+.004*rn())); else { if(i>0) ci=ci*(1+(i>=cd?c.costDrift.d:0)+.002*rn()); cost.push(ci) } }
+    const S=c.sellers.length;
+    const agg=c.sellers.map(()=>DAYS.map(()=>({vol:0,amt:0,off:0,n:0})));
+    let m=0, cartelBase=null, plantBase=null; const pI=c.plant?dIdx(c.plant.start):1e9;
+    for(let i=0;i<nD;i++){
+      m=.85*m+(c.msd||.005)*rn();
+      let extra=0; if(c.id==="shakar"&&i>=EV.shakar) extra=Math.min(.3,.007*(i-EV.shakar+1));
+      const base=parity[i]*(1+m+extra);
+      if(c.id==="sement"&&i===EV.sement) cartelBase=base*1.005;
+      if(i===pI) plantBase=base*(1+(c.plant.prem||0));
+      for(let s=0;s<S;s++){
+        let p=base*(1+OFF[s]*(c.offs||1))*(1+(c.nsd||.011)*rn()); let offMul=1; let active=r()<.78;
+        if(c.id==="sement"&&i>=EV.sement){ const steps=Math.min(6,Math.floor((i-EV.sement)/10)+1); const cp=cartelBase*Math.pow(1.045,steps);
+          if(s<4){p=cp*(1+.0025*rn()); active=r()<.95} else {p=cp*.98*(1+.006*rn()); active=r()<.3} }
+        if(c.plant&&i>=pI&&c.plant.members.includes(s)){ const st=Math.min(c.plant.steps,Math.floor((i-pI)/c.plant.every)+1); p=plantBase*Math.pow(1+c.plant.step,st)*(1+c.plant.sd*rn()); active=r()<.95 }
+        if(c.id==="polietilen"&&i>=EV.polietilen&&s<4){ p*=1+Math.min(.18,.009*(i-EV.polietilen+1)); offMul=.45 }
+        if(DAYS[i]==="2026-09-12") active=active&&r()<.3;
+        if(!active) continue;
+        const rnd5=c.unit==="USD"?1000:c.unit==="dona"?(c.lot[1]>5000?100:10):5;
+        const offered=Math.max(rnd5,Math.round(Un(c.lot[0],c.lot[1])*offMul/rnd5)*rnd5);
+        const pr=c.cur==="UZS"?(p>100000?100:p>1000?10:.01):100;
+        p=Math.round(p/pr)*pr;
+        let t;
+        const plantA=c.id==="armatura"&&(s===1||s===3)&&i>=EV.armatura&&r()<.6;
+        const plantP=c.id==="polietilen"&&s===1&&i>=EV.polietilen&&r()<.3;
+        const plantU=c.id==="un"&&s===2&&i===EV.un;
+        if(plantA||plantP||plantU){ const q1=Math.round(offered*Un(.66,.74)); const j=plantA?Un(.08,.2):plantP?Un(.06,.12):.09;
+          t=[{q:q1,p},{q:offered-q1,p:Math.round(p*(1+j)/100)*100}];
+        } else { const sold=Math.max(rnd5,Math.round(offered*Un(.82,1)/rnd5)*rnd5);
+          if(c.ex==="uzex"&&r()<.35){ const q1=Math.round(sold*Un(.4,.85)); const j=r()<.02?Un(.02,.06):.012*rn(); t=[{q:q1,p},{q:sold-q1,p:Math.round(p*(1+j)/100)*100}] }
+          else t=[{q:sold,p}] }
+        seq++;
+        const lot={id:`${c.ex==="uzex"?"UZX":c.ex==="uzse"?"TSE":"RVB"}-${DAYS[i].slice(2).replace(/-/g,"")}-${String(seq).padStart(5,"0")}`,d:i,c:c.id,s,offered,t};
+        lots.push(lot);
+        const a=agg[s][i]; a.off+=offered; a.n++; t.forEach(x=>{a.vol+=x.q;a.amt+=x.q*x.p});
+      }
+    }
+    return finishComm({...c,world,parity,k,cost,agg});
+  });
+  return {fx,comm,lots};
+}
+const D=genData();
+const CBY={}; const reindex=()=>{D.comm.forEach(c=>{CBY[c.id]=c})}; reindex();
+
+/* ---------- Real va yuklangan maʼlumotlardan mahsulot qurish ---------- */
+function buildComm({id,name,ex,src,rows,unit="t",pu="soʻm/t",note}){
+  const tot={}; rows.forEach(r=>{tot[r.s]=(tot[r.s]||0)+(r.sold||0)});
+  const order=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]); const top=order.slice(0,7); const rest=order.length-top.length;
+  const sellers=[...top]; if(rest>0) sellers.push(`Boshqa sotuvchilar (${rest} ta)`);
+  const sIdx=n=>{const k=top.indexOf(n);return k>=0?k:top.length};
+  const agg=sellers.map(()=>DAYS.map(()=>({vol:0,amt:0,off:0,n:0})));
+  const wsum=DAYS.map(()=>[0,0]);
+  rows.forEach(r=>{const a=agg[sIdx(r.s)][r.i];a.off+=r.off||0;a.vol+=r.sold||0;a.amt+=(r.sold||0)*(r.price||0);a.n+=r.n||1;if(r.w){wsum[r.i][0]+=r.w;wsum[r.i][1]++}});
+  const c=finishComm({id,name,ex,src,unit,pu,sellers,agg,note,lot:[0,0]});
+  const hasW=wsum.some(x=>x[1]);
+  const fp=mean(c.mk.slice(c.first,c.first+8).map(m=>m.price).slice(0,3).concat(c.mk.slice(c.first).map(m=>m.price).filter(Boolean).slice(0,3)))||1;
+  if(hasW){ let last=null; const wr=wsum.map(x=>x[1]?x[0]/x[1]:null); const firstW=wr.find(v=>v!=null);
+    c.world=wr.map(v=>{if(v!=null)last=v;return last??firstW}); c.k=fp/(c.world[c.first]*D.fx[c.first])-1;
+    c.parity=c.world.map((v,i)=>v*D.fx[i]*(1+c.k)); c.bench="Import pariteti"; c.src0="Foydalanuvchi bergan jahon narxi";
+  } else { c.world=null; c.k=0; c.parity=DAYS.map(()=>fp); c.bench="Bazaviy narx (davr boshi)"; }
+  return c;
+}
+if(REAL){ REAL.daily.forEach((x,k)=>{
+  const rows=[]; x.sellers.forEach(s=>Object.entries(s.d).forEach(([d,v])=>{const i=DIDX[d]; if(i==null) return; rows.push({i,s:s.name,off:v[0],sold:v[1],price:v[1]?v[2]/v[1]:v[3],n:v[4]})}));
+  const c=buildComm({id:"real_"+k,name:x.name+" (real)",ex:"uzex",src:"real",rows,note:`UZEX kunlik hisoboti, 02–21.09.2026. Jami ${x.nSellers} ta sotuvchi, eng yiriklari alohida koʻrsatilgan.`});
+  c.nSellers=x.nSellers; D.comm.push(c);
+}); reindex(); }
+
+/* ---------- Tahlil algoritmlari ---------- */
+const DEF_P={mid:45,high:65,gapThr:15,jumpThr:5,shareThr:60,season:true,cost:true};
+const lotJump=l=>l.t.length===2?l.t[1].p/l.t[0].p-1:0;
+const isFlag=(l,P)=>l.t.length===2&&l.t[0].q/l.offered>=P.shareThr/100&&lotJump(l)>=P.jumpThr/100;
+const lotOver=l=>l.t.length===2?Math.max(0,(l.t[1].p-l.t[0].p)*l.t[1].q):0;
+const IND=[
+ {k:"cv",w:.2,name:"Narxlar bir xilligi (variatsiya koeffitsienti pasayishi)"},
+ {k:"corr",w:.2,name:"Parallel narx harakati (oʻzaro korrelyatsiya)"},
+ {k:"growth",w:.2,name:"Taqqoslash bazasiga nisbatan ortiqcha oʻsish"},
+ {k:"gap",w:.15,name:"Taqqoslash bazasidan (paritetdan) yuqori tafovut"},
+ {k:"supply",w:.1,name:"Taklif hajmining sunʼiy qisqarishi"},
+ {k:"lot",w:.15,name:"Lot ichida narx sakrashi (70/30 namuna ssenariysi)"},
+];
+const levelOf=(score,P)=>score>=P.high?"hi":score>=P.mid?"mid":"lo";
+const LVL={hi:"Yuqori xavf",mid:"Oʻrta xavf",lo:"Past xavf"};
+const LAWREF={m19a:"19-modda, 2-qism: narxlarni sunʼiy belgilash/saqlab turish",m19b:"19-modda, 2-qism: taklif hajmini sunʼiy oʻzgartirish",m19c:"19-modda, 2-qism: birjalarda narxlarni oshirish",m4:"4-modda: muvofiqlashtirilgan harakatlar",m29:"29-modda: birja savdolarida taqiqlar"};
+const LAWTXT={
+ m19a:"“…narxlarni (tariflarni), chegirmalarni, ustamalarni, qoʻshimcha toʻlovlarni yoki ustama narxlarni sunʼiy ravishda belgilash yoki saqlab turish, erkin bozor narxlarining qaror topishiga toʻsqinlik qilish” taqiqlanadi.",
+ m19b:"“…taklif hajmini sunʼiy ravishda oʻzgartirish maqsadida ishlab chiqarish hajmlarini kelishib olish…” taqiqlanadi.",
+ m19c:"“…tenderlarda, auksionlarda, birjalarda va boshqa savdolarda … narxlarni oshirish, pasaytirish yoki saqlab turish” taqiqlanadi.",
+ m4:"Muvofiqlashtirilgan harakatlar: “…birining harakatlari boshqasiga maʼlum boʻlgan … oʻzaro kelishilmagan harakatlari”. Yozma kelishuv shart emas.",
+ m29:"“…birja savdolari ishtirokchilarining muvofiqlashtirilgan harakatlari natijasida joriy birja narxlarining keskin oshishiga yoki qatʼiy belgilanishiga olib keladigan harakatlar” taqiqlanadi.",
+};
+
+function analyze(c,i,P,flagged){
+  const f=c.first||0, n=i-f+1, minN=c.src==="demo"?40:10;
+  if(n<minN) return null;
+  const W=Math.min(20,Math.floor(n/2)),w0=i-W+1,b0=Math.max(f,i-79),b1=w0-1,k=Math.min(5,Math.max(2,Math.ceil(W/3)));
+  const rng=(a,b,fn)=>{const o=[];for(let j=a;j<=b;j++)o.push(fn(j));return o};
+  if(!sum(rng(w0,i,j=>c.mk[j].vol))) return null;
+  const S=c.sellers.length, all=[...Array(S).keys()];
+  const cvW=mean(rng(w0,i,j=>c.mk[j].cv)), cvB=mean(rng(b0,b1,j=>c.mk[j].cv));
+  const sc={};
+  sc.cv=cvB&&cvW!=null?clamp((1-cvW/cvB)/.6):0;
+  const act=all.map(s=>sum(rng(w0,i,j=>c.agg[s][j].vol>0?1:0)));
+  const ok=all.filter(s=>act[s]>=Math.max(4,Math.round(W*.6)));
+  const ch={}; ok.forEach(s=>{ch[s]=rng(w0,i,j=>{const a=c.ps[s][j-1],b=c.ps[s][j];return a&&b?Math.log(b/a):0})});
+  const scorr={}; let tot=0,np=0;
+  ok.forEach(s=>{let t=0,nn=0;ok.forEach(u=>{if(u!==s){const v=pearson(ch[s],ch[u]);if(v!=null){t+=v;nn++}}});scorr[s]=nn?t/nn:null;tot+=t;np+=nn});
+  const corr=np?tot/np:null;
+  sc.corr=corr==null?0:clamp((corr-.3)/.5);
+  const pA=mean(rng(w0,w0+k-1,j=>c.mk[j].price)), pB=mean(rng(i-k+1,i,j=>c.mk[j].price));
+  const wA=mean(rng(w0,w0+k-1,j=>c.parity[j])), wB=mean(rng(i-k+1,i,j=>c.parity[j]));
+  const gD=pA&&pB?pB/pA-1:0, gW=wB/wA-1;
+  const mon=+DAYS[i].slice(5,7);
+  const seas=P.season&&c.seas?(c.seas[mon]||0)/100*(W/21):0;
+  let expd=gW,costAdj=0;
+  if(P.cost&&c.costShare&&c.cost){const gC=mean(rng(i-k+1,i,j=>c.cost[j]))/mean(rng(w0,w0+k-1,j=>c.cost[j]))-1;expd=(1-c.costShare)*gW+c.costShare*gC;costAdj=expd-gW}
+  const ex=gD-expd-seas;
+  sc.growth=clamp(ex/.12);
+  const gap=pB?pB/wB-1:0;
+  const gapBase=mean(rng(b0,b1,j=>c.mk[j].price?c.mk[j].price/c.parity[j]-1:null))||0;
+  sc.gap=clamp((gap-.03)/(P.gapThr/100-.03));
+  const offW=mean(rng(w0,i,j=>c.mk[j].off)), offB=mean(rng(b0,b1,j=>c.mk[j].off));
+  const drop=offB?1-offW/offB:0;
+  sc.supply=clamp(drop/.4)*(ex>.02?1:.4);
+  const fl=flagged.filter(l=>l.d>=w0&&l.d<=i);
+  sc.lot=clamp(fl.length/6);
+  const vals=IND.map(x=>sc[x.k]);
+  const base=sum(IND.map(x=>x.w*sc[x.k]));
+  const mx=Math.max(...vals), topK=IND[vals.indexOf(mx)];
+  const score=Math.round(100*(.5*mx+.5*base));
+  const lvl0=levelOf(score,P), lowN=W<15, level=lowN&&lvl0==="hi"?"mid":lvl0;
+  const sus={}; const add=(s,t)=>{(sus[s]=sus[s]||[]).push(t)};
+  if(sc.cv>=.5||sc.corr>=.5) ok.forEach(s=>{if(scorr[s]>=.6) add(s,`parallel narx, r=${fmt(scorr[s],2)}`)});
+  const bySel={}; fl.forEach(l=>{bySel[l.s]=(bySel[l.s]||0)+1}); Object.entries(bySel).forEach(([s,nn])=>add(+s,`lot ichida sakrash: ${nn} ta lot`));
+  if(sc.supply>=.5) all.forEach(s=>{const a=mean(rng(w0,i,j=>c.agg[s][j].off)),b=mean(rng(b0,b1,j=>c.agg[s][j].off));if(b&&1-a/b>=.3) add(s,`taklif ${pct(a/b-1,0)}`)});
+  if(sc.growth>=.5||sc.gap>=.5) all.forEach(s=>{const a=mean(rng(w0,w0+k-1,j=>c.agg[s][j].vol?c.agg[s][j].amt/c.agg[s][j].vol:null)),b=mean(rng(i-k+1,i,j=>c.agg[s][j].vol?c.agg[s][j].amt/c.agg[s][j].vol:null));
+    if(a&&b&&b/a-1>=gW+.06) add(s,`narx ${pct(b/a-1)}`)});
+  const susList=Object.keys(sus).map(Number).sort((a,b)=>a-b).map(s=>({s,name:c.sellers[s],why:sus[s]}));
+  const rev=sum(susList.map(x=>sum(rng(w0,i,j=>c.agg[x.s][j].amt))));
+  const priceHarm=(sc.growth>=.5||sc.gap>=.5||sc.cv>=.5)?sum(rng(w0,i,j=>c.mk[j].price?Math.max(0,c.mk[j].price-c.parity[j]*(1+gapBase))*c.mk[j].vol:0)):0;
+  const lotHarm=sum(fl.map(lotOver));
+  const B=c.bench.toLowerCase();
+  const txt=[];
+  if(sc.cv>=.5) txt.push(`Ishtirokchilar narxlari orasidagi tafovut (variatsiya koeffitsienti) bazaviy davrdagi ${pct(cvB,2,false)} dan ${pct(cvW,2,false)} gacha qisqargan. Raqobat sharoitida narxlar bunchalik bir xil boʻlishi kam uchraydi.`);
+  if(sc.corr>=.5) txt.push(`Kunlik narx oʻzgarishlari oʻrtasidagi oʻrtacha korrelyatsiya ${fmt(corr,2)} ga teng: narxlar bir kunda va bir xil qadam bilan oʻzgartirilmoqda (parallel narx siyosati).`);
+  if(sc.growth>=.5) txt.push(`Soʻnggi ${W} savdo kunida birja narxi ${pct(gD)} oʻzgargan, taqqoslash bazasi (${B}) esa ${pct(gW)}. Mavsum va xomashyo omillari chiqarilgandan keyin ortiqcha oʻsish ${fmt(ex*100,1)} foiz punkt.`);
+  if(sc.gap>=.5) txt.push(`Joriy narx taqqoslash bazasidan (${B}) ${pct(gap)} yuqori, bazaviy davrda farq ${pct(gapBase)} edi.`);
+  if(sc.supply>=.5) txt.push(`Savdoga qoʻyilgan hajm bazaviy davrga nisbatan ${pct(-drop)} ga kamaygan, narx esa oshgan. Bu taklifni sunʼiy cheklash belgisi boʻlishi mumkin.`);
+  if(fl.length) txt.push(`${fl.length} ta lotda hajmning kamida ${P.shareThr}% qismi sotilgach, qolgan qism oʻrtacha ${pct(mean(fl.map(lotJump)))} qimmatroq sotilgan (lot ichida narx sakrashi, 70/30 namuna ssenariysi).`);
+  if(gD>.05&&ex<.03) txt.push(`Narx ${pct(gD)} oshgan, biroq bu taqqoslash bazasi (${B}) va xomashyo narxidagi oʻsish bilan asoslangan. Kartel belgisi sifatida baholanmadi.`);
+  const filt=[]; if(Math.abs(seas)>.0015) filt.push(`mavsumiy omil ${seas>0?"+":"−"}${fmt(Math.abs(seas)*100,1)} p.p.`); if(Math.abs(costAdj)>.0015) filt.push(`xomashyo narxi (${c.costSrc}) ${costAdj>0?"+":"−"}${fmt(Math.abs(costAdj)*100,1)} p.p.`);
+  if(c.src==="demo"&&c.cur!=="UZS") filt.push("valyuta kursi paritet orqali hisobga olingan");
+  let concl;
+  if(level==="hi") concl="Narxlarni kelishib olish (kartel yoki muvofiqlashtirilgan harakat) ehtimoli yuqori. Qoʻmitaga signal yuborish, ishtirokchilardan tushuntirish soʻrash va birja bitimlarini chuqur tekshirish tavsiya etiladi.";
+  else if(level==="mid") concl="Raqobatga zid harakat belgilari bor, ammo yetarli emas. Kunlik monitoringni kuchaytirish va koʻrsatilgan ishtirokchilar bitimlarini kuzatish tavsiya etiladi.";
+  else concl="Raqobatga zid harakatning sezilarli belgilari aniqlanmadi. Odatdagi monitoring davom ettiriladi.";
+  if(c.src==="real"&&level!=="lo") concl+=" Bu real birja maʼlumotiga asoslangan skrining natijasi: ayblov emas, qoʻshimcha oʻrganish uchun asos.";
+  const law=[];
+  if(sc.cv>=.5||sc.corr>=.5){law.push("m19a","m4")}
+  if(sc.growth>=.5||sc.gap>=.5){if(!law.includes("m19a"))law.push("m19a");law.push("m19c")}
+  if(sc.supply>=.5) law.push("m19b");
+  if(fl.length&&!law.includes("m19c")) law.push("m19c");
+  if(law.length) law.push("m29");
+  return {i,date:DAYS[i],cid:c.id,sc,score,level,lowN,lvl0,mx,base,topK,cvW,cvB,corr,gD,gW,ex,seas,costAdj,filt,gap,gapBase,drop,fl,sus:susList,rev,fine:rev*.05,harm:priceHarm+lotHarm,txt,concl,law,w0,W};
+}
+
+/* ---------- Grafiklar ---------- */
+function useWidth(){const ref=useRef(null);const [w,setW]=useState(720);
+  useEffect(()=>{const el=ref.current;if(!el)return;const set=()=>setW(Math.max(260,el.clientWidth));set();const ro=new ResizeObserver(set);ro.observe(el);return()=>ro.disconnect()},[]);return [ref,w]}
+function niceStep(r,n){const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function LineChart({labels,series,height=260,yFmt=fmtS,shade,vline,unit=""}){
+  const [ref,w]=useWidth(); const [hov,setHov]=useState(null);
+  const padL=58,padR=10,padT=10,padB=24,n=labels.length;
+  const ys=[];series.forEach(s=>s.data.forEach(v=>{if(v!=null&&isFinite(v))ys.push(v)}));
+  if(!ys.length||n<2) return html`<div ref=${ref} class="muted">Tanlangan davr uchun maʼlumot yoʻq.</div>`;
+  let lo=Math.min(...ys),hi=Math.max(...ys);const pd=(hi-lo)*.08||Math.abs(hi)*.05||1;lo-=pd;hi+=pd;
+  const st=niceStep(hi-lo,4);const ticks=[];for(let t=Math.ceil(lo/st)*st;t<=hi;t+=st)ticks.push(t);
+  const X=i=>padL+i/(n-1)*(w-padL-padR), Y=v=>padT+(1-(v-lo)/(hi-lo))*(height-padT-padB);
+  const path=d=>{let s="",pen=false;d.forEach((v,i)=>{if(v==null||!isFinite(v)){pen=false;return}s+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});return s};
+  const xt=[];const k=Math.max(1,Math.round((n-1)/Math.max(2,Math.floor(w/110))));for(let i=0;i<n;i+=k)xt.push(i);
+  const onMove=e=>{const b=e.currentTarget.getBoundingClientRect();const x=(e.clientX-b.left)*(w/b.width);const i=Math.round((x-padL)/(w-padL-padR)*(n-1));setHov(i>=0&&i<n?i:null)};
+  return html`<div class="chart" ref=${ref}>
+    <svg width=${w} height=${height} onMouseMove=${onMove} onMouseLeave=${()=>setHov(null)} role="img" aria-label="Narx grafigi">
+      ${shade&&html`<rect x=${X(shade[0])} y=${padT} width=${Math.max(0,X(shade[1])-X(shade[0]))} height=${height-padT-padB} style=${{fill:"var(--shade)"}}/>`}
+      ${ticks.map(t=>html`<g key=${"t"+t}><line x1=${padL} x2=${w-padR} y1=${Y(t)} y2=${Y(t)} style=${{stroke:"var(--line)"}}/><text x=${padL-6} y=${Y(t)+3.5} text-anchor="end">${yFmt(t)}</text></g>`)}
+      ${xt.map(i=>html`<text key=${"x"+i} x=${X(i)} y=${height-6} text-anchor="middle">${fmtDS(labels[i])}</text>`)}
+      ${vline!=null&&vline>=0&&vline<n&&html`<line x1=${X(vline)} x2=${X(vline)} y1=${padT} y2=${height-padB} style=${{stroke:"var(--hi)",strokeDasharray:"4 3"}}/>`}
+      ${series.map((s,si)=>html`<path key=${"s"+si} d=${path(s.data)} style=${{fill:"none",stroke:s.color,strokeWidth:s.width||1.6,strokeDasharray:s.dash||"none",opacity:s.op||1,strokeLinejoin:"round"}}/>`)}
+      ${hov!=null&&html`<line x1=${X(hov)} x2=${X(hov)} y1=${padT} y2=${height-padB} style=${{stroke:"var(--muted)",strokeWidth:1}}/>`}
+      ${hov!=null&&series.map((s,si)=>s.data[hov]!=null&&html`<circle key=${"c"+si} cx=${X(hov)} cy=${Y(s.data[hov])} r="3.5" style=${{fill:s.color,stroke:"var(--panel)",strokeWidth:1.5}}/>`)}
+    </svg>
+    ${hov!=null&&html`<div class="tip" style=${{left:Math.min(Math.max(0,X(hov)+12),w-190)+"px",top:"8px"}}>
+      <div class="t">${fmtD(labels[hov])}</div>
+      ${series.filter(s=>s.data[hov]!=null).map((s,si)=>html`<div class="r" key=${si}><span><i style=${{display:"inline-block",width:8,height:8,borderRadius:2,background:s.color,marginRight:5}}></i>${s.name}</span><span>${fmt(s.data[hov],s.dec||0)}${unit}</span></div>`)}
+    </div>`}
+    <div class="legend">${series.map((s,si)=>html`<span key=${si}><i style=${{background:s.color}}></i>${s.name}</span>`)}</div>
+  </div>`;
+}
+function BarChart({labels,values,height=90,color="var(--c1)",unit="t"}){
+  const [ref,w]=useWidth(); const [hov,setHov]=useState(null);
+  const padL=58,padR=10,padT=6,padB=6,n=labels.length; const mx=Math.max(1,...values);
+  const bw=Math.max(1,(w-padL-padR)/n-1);
+  const X=i=>padL+i*(w-padL-padR)/n;
+  return html`<div class="chart" ref=${ref}><svg width=${w} height=${height} onMouseLeave=${()=>setHov(null)}>
+    <text x=${padL-6} y=${padT+8} text-anchor="end">${fmtS(mx)}</text><text x=${padL-6} y=${height-padB} text-anchor="end">0</text>
+    ${values.map((v,i)=>html`<rect key=${i} x=${X(i)} width=${bw} y=${height-padB-(v/mx)*(height-padT-padB)} height=${(v/mx)*(height-padT-padB)} onMouseEnter=${()=>setHov(i)} style=${{fill:hov===i?"var(--c2)":color}}/>`)}
+  </svg>${hov!=null&&html`<div class="tip" style=${{left:Math.min(X(hov)+10,w-180)+"px",top:"0px"}}><div class="t">${fmtD(labels[hov])}</div><div class="r"><span>Sotilgan hajm</span><span>${fmt(values[hov])} ${unit}</span></div></div>`}</div>`;
+}
+const SCOL=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--par)","var(--muted)","var(--mk)"];
+
+/* ---------- Umumiy komponentlar ---------- */
+const Pill=({l})=>html`<span class=${"pill "+l}>${LVL[l]}</span>`;
+const SrcTag=({c})=>html`<span class=${"src "+c.src}>${SRC[c.src]}</span>`;
+const Kpi=({l,v,d,cls})=>html`<div class="kpi"><div class="l">${l}</div><div class=${"v "+(cls||"")}>${v}</div>${d&&html`<div class="d">${d}</div>`}</div>`;
+const Assume=({children})=>html`<div class="assume"><b>Faraz:</b> ${children}</div>`;
+function DateRange({i0,i1,set}){
+  const pre=[["1 oy",21],["3 oy",64],["Butun davr",999]];
+  return html`<div class="row">
+    <div class="field"><label for="d-from">Sana (dan)</label><input id="d-from" type="date" min=${DAYS[0]} max=${DAYS[LAST]} value=${DAYS[i0]} onChange=${e=>{const i=dIdx(e.target.value);if(i>=0&&i<=i1)set(i,i1)}}/></div>
+    <div class="field"><label for="d-to">Sana (gacha)</label><input id="d-to" type="date" min=${DAYS[0]} max=${DAYS[LAST]} value=${DAYS[i1]} onChange=${e=>{let i=dIdx(e.target.value);if(i<0)i=LAST;if(DAYS[i]>e.target.value&&i>0)i--;if(i>=i0)set(i0,i)}}/></div>
+    <div class="row" style=${{gap:"6px"}}>${pre.map(([t,n])=>html`<button key=${t} class="btn sm" aria-pressed=${i1===LAST&&i0===Math.max(0,LAST-n)} onClick=${()=>set(Math.max(0,LAST-n),LAST)}>${t}</button>`)}</div>
+  </div>`;
+}
+const PeriodBar=({i0,i1,extra})=>html`<div class="period"><span><b>Tanlangan davr:</b> ${fmtD(DAYS[i0])} – ${fmtD(DAYS[i1])}</span><span class="muted">${i1-i0+1} savdo kuni</span>${extra&&html`<span class="muted">${extra}</span>`}</div>`;
+function DateMatrix({days,rows,firstHead,note,unit="t"}){
+  const ref=useRef(null);
+  useEffect(()=>{const el=ref.current;if(el)el.scrollLeft=el.scrollWidth},[days.length,days[0],rows.length]);
+  if(!rows.length||!days.length) return html`<p class="muted">Tanlangan davr va filtr boʻyicha maʼlumot yoʻq.</p>`;
+  const SUB=[`Taklif (${unit})`,`Sotilgan (${unit})`,"Oʻrtacha narx","Oʻsish (%)"];
+  return html`<div class="tbl mx" ref=${ref} style=${{maxHeight:"520px"}}><table><thead>
+      <tr><th class="stk" rowspan="2">${firstHead}</th>${days.map(i=>html`<th key=${i} class="dg" colspan="4" title=${fmtDL(DAYS[i])}>${DAYS[i].slice(8,10)+"."+DAYS[i].slice(5,7)}</th>`)}</tr>
+      <tr>${days.map(i=>SUB.map((t,k)=>html`<th key=${i+"-"+k} class=${"n"+(k===0?" dl":"")}>${t}</th>`))}</tr>
+    </thead><tbody>
+      ${rows.map(r=>html`<tr key=${r.key} class=${r.total?"total":""}><td class="stk"><div>${r.label}</div>${r.sub&&html`<div class="muted" style=${{fontSize:"11.5px"}}>${r.sub}</div>`}</td>
+        ${days.map(i=>{const x=r.cell(i);if(!x)return SUB.map((_,k)=>html`<td key=${i+"-"+k} class=${"n muted"+(k===0?" dl":"")}>·</td>`);
+          return [html`<td key=${i+"a"} class="n dl">${fmt(x.off)}</td>`,html`<td key=${i+"b"} class="n">${fmt(x.vol)}</td>`,html`<td key=${i+"c"} class="n">${fmt(x.price)}</td>`,html`<td key=${i+"d"} class=${"n "+(x.ch>.03?"up":x.ch<-.03?"down":"")}>${pct(x.ch)}</td>`]})}
+      </tr>`)}
+    </tbody></table></div>${note&&html`<p class="note" style=${{marginTop:"6px"}}>${note}</p>`}`;
+}
+const mkCell=(m,prevP)=>m.n?{off:m.off,vol:m.vol,price:m.price,ch:prevP&&m.price?m.price/prevP-1:null}:null;
+function prevMk(cc,i){for(let j=i-1;j>=0;j--)if(cc.mk[j].price)return cc.mk[j].price;return null}
+function sellerCell(c,s,i){const a=c.agg[s][i];if(!a.n)return null;const p=a.vol?a.amt/a.vol:null;const pp=i>0?c.ps[s][i-1]:null;return {off:a.off,vol:a.vol,price:p,ch:p&&pp?p/pp-1:null}}
+const SCOPE_TOTAL=74;
+
+/* ---------- 1. Monitoring ---------- */
+function Monitoring({analyses,go,vis,preset}){
+  const [i0,setI0]=useState(LAST-64),[i1,setI1]=useState(LAST);
+  const [cid,setCid]=useState("sement"); const [sel,setSel]=useState("all");
+  const [more,setMore]=useState(30); const [mode,setMode]=useState("sel");
+  useEffect(()=>{if(preset&&preset.tab==="monitoring"){if(preset.cid)setCid(preset.cid);if(preset.i0!=null){setI0(preset.i0);setI1(preset.i1)}setSel("all")}},[preset]);
+  useEffect(()=>{if(cid!=="all"&&!vis.some(c=>c.id===cid))setCid("all")},[vis]);
+  const c=cid==="all"||!CBY[cid]?null:CBY[cid];
+  const idx=useMemo(()=>{const o=[];for(let i=i0;i<=i1;i++)o.push(i);return o},[i0,i1]);
+  const labels=idx.map(i=>DAYS[i]);
+  const setR=(a,b)=>{setI0(a);setI1(b);setMore(30)};
+  const firstLast=arr=>{const f=arr.find(v=>v!=null),l=[...arr].reverse().find(v=>v!=null);return [f,l]};
+  const uzexN=D.comm.filter(x=>x.ex==="uzex").length;
+  let body;
+  if(!c){
+    const rows=vis.map(cc=>{const vol=sum(idx.map(i=>cc.mk[i].vol)),amt=sum(idx.map(i=>cc.mk[i].amt));const [f,l]=firstLast(idx.map(i=>cc.mk[i].price));
+      return {cc,vol,amt,avg:vol?amt/vol:null,f,l,g:f&&l?l/f-1:null,a:analyses[cc.id][i1]}});
+    const series=rows.map((r,k)=>{let b=null;return {name:r.cc.name,color:SCOL[k%SCOL.length],data:idx.map(i=>{const p=r.cc.mk[i].price;if(p==null)return null;if(b==null)b=p;return p/b*100}),dec:1}});
+    body=html`<div class="kpis">
+        <${Kpi} l="Jami savdo summasi" v=${fmtS(sum(rows.map(r=>r.amt)))+" soʻm"}/>
+        <${Kpi} l="Lotlar / bitimlar soni" v=${fmt(sum(vis.map(cc=>sum(idx.map(i=>cc.mk[i].n)))))}/>
+        <${Kpi} l="UZEX mahsulotlari koʻlami" v=${SCOPE_TOTAL+" ta"} d="soʻnggi birja savdosidagi mahsulotlar"/>
+        <${Kpi} l="UZEXdan tahlil qilinmoqda" v=${uzexN+" / "+SCOPE_TOTAL} d=${"qamrov "+pct(uzexN/SCOPE_TOTAL,1,false)+" (demo + real)"}/>
+        <${Kpi} l="Yuqori xavfli instrumentlar" v=${rows.filter(r=>r.a&&r.a.level==="hi").length} cls="up" d=${"tahlil sanasi: "+fmtD(DAYS[i1])}/>
+      </div>
+      <${Assume}>soʻnggi birja savdosida UZEXda ${SCOPE_TOTAL} ta mahsulot savdoga qoʻyilgan (jamoa maʼlumoti). Prototipda ulardan ${uzexN} tasi tahlil qilinadi: ${D.comm.filter(x=>x.ex==="uzex"&&x.src==="demo").length} tasi sintetik demo, ${D.comm.filter(x=>x.src==="real").length} tasi yuklangan real hisobotdan. Algoritm mahsulotga bogʻliq emas: maʼlumot ulanganda barcha ${SCOPE_TOTAL} ta mahsulot xuddi shu tartibda tahlil qilinadi.<//>
+      <div class="panel"><h3>Narx indeksi (davr boshi = 100)</h3><${LineChart} labels=${labels} series=${series} yFmt=${v=>fmt(v,0)}/></div>
+      <div><h3>Sanalar kesimida: instrumentlar</h3><${PeriodBar} i0=${i0} i1=${i1} extra="Barcha ishtirokchilar (umumiy)"/>
+        <${DateMatrix} days=${idx} unit="birlik" firstHead="Mahsulot / instrument" rows=${vis.map(cc=>({key:cc.id,label:cc.name,sub:EXCH[cc.ex].short+" · "+SRC[cc.src]+" · "+U(cc),cell:i=>mkCell(cc.mk[i],prevMk(cc,i))}))} note="Jadval ichida gorizontal aylantiring. Eng soʻnggi sanalar oʻngda. Oʻsish: oldingi savdo kunidagi oʻrtacha narxga nisbatan."/></div>
+      <div class="tbl"><table><thead><tr><th>Mahsulot / instrument</th><th>Birja</th><th class="n">Sotilgan hajm</th><th class="n">Savdo summasi, soʻm</th><th class="n">Oʻrtacha narx</th><th class="n">Davr boshi</th><th class="n">Davr oxiri</th><th class="n">Narx oʻsishi</th><th>Kartel xavfi</th></tr></thead><tbody>
+        ${rows.map(r=>html`<tr key=${r.cc.id} class="click" onClick=${()=>{setCid(r.cc.id);setSel("all")}}><td>${r.cc.name} <${SrcTag} c=${r.cc}/></td><td>${EXCH[r.cc.ex].short}</td><td class="n">${fmt(r.vol)} ${U(r.cc)}</td><td class="n">${fmtS(r.amt)}</td><td class="n">${fmt(r.avg)}</td><td class="n">${fmt(r.f)}</td><td class="n">${fmt(r.l)}</td><td class=${"n "+(r.g>.05?"up":r.g<-.02?"down":"")}>${pct(r.g)}</td><td>${r.a?html`<${Pill} l=${r.a.level}/> <span class="mono muted">${r.a.score}</span>`:"—"}</td></tr>`)}
+      </tbody></table></div>
+      <p class="note">Qatorni bosing: instrument boʻyicha batafsil monitoring ochiladi.</p>`;
+  } else {
+    const S=c.sellers.length; const ss=sel==="all"?[...Array(S).keys()]:[+sel];
+    const price=i=>sel==="all"?c.mk[i].price:(c.agg[+sel][i].vol?c.agg[+sel][i].amt/c.agg[+sel][i].vol:null);
+    const vol=i=>sel==="all"?c.mk[i].vol:c.agg[+sel][i].vol;
+    const amt=i=>sel==="all"?c.mk[i].amt:c.agg[+sel][i].amt;
+    const V=sum(idx.map(vol)),A=sum(idx.map(amt)),N=sum(idx.map(i=>sel==="all"?c.mk[i].n:c.agg[+sel][i].n));
+    const [f,l]=firstLast(idx.map(price));
+    const mktV=sum(idx.map(i=>c.mk[i].vol));
+    const series=sel==="all"
+      ? [...c.sellers.map((nm,s)=>({name:nm,color:SCOL[s%SCOL.length],width:1.1,op:.75,data:idx.map(i=>c.agg[s][i].vol?c.agg[s][i].amt/c.agg[s][i].vol:null)})),{name:"Bozor oʻrtacha (VWAP)",color:"var(--mk)",width:2.6,data:idx.map(i=>c.mk[i].price)}]
+      : [{name:c.sellers[+sel],color:"var(--c2)",width:2.4,data:idx.map(price)},{name:"Bozor oʻrtacha (VWAP)",color:"var(--mk)",width:1.4,dash:"5 4",data:idx.map(i=>c.mk[i].price)}];
+    const rows=ss.map(s=>{const v=sum(idx.map(i=>c.agg[s][i].vol)),a=sum(idx.map(i=>c.agg[s][i].amt));const pr=idx.map(i=>c.agg[s][i].vol?c.agg[s][i].amt/c.agg[s][i].vol:null);const [ff,ll]=firstLast(pr);
+      let mxd=null,prev=null;pr.forEach(p=>{if(p!=null){if(prev!=null){const d=p/prev-1;if(mxd==null||d>mxd)mxd=d}prev=p}});
+      return {s,v,a,n:sum(idx.map(i=>c.agg[s][i].n)),avg:v?a/v:null,ff,ll,g:ff&&ll?ll/ff-1:null,mxd,share:mktV?v/mktV:0}});
+    const daily=[];for(let k=idx.length-1;k>=0&&daily.length<more;k--){const i=idx[k];ss.forEach(s=>{const a=c.agg[s][i];if(!a.vol)return;let j=i-1;while(j>=0&&!c.agg[s][j].vol)j--;const pp=j>=0?c.agg[s][j].amt/c.agg[s][j].vol:null;daily.push({i,s,a,p:a.amt/a.vol,ch:pp?a.amt/a.vol/pp-1:null})})}
+    const a=analyses[c.id][i1];
+    const ls=mode==="lot"?D.lots.filter(l=>l.c===c.id&&l.d>=i0&&l.d<=i1&&ss.includes(l.s)).sort((x,y)=>y.d-x.d||x.s-y.s).slice(0,80):[];
+    body=html`<div class="row" style=${{gap:"8px"}}><span class="chip"><b>${EXCH[c.ex].short}</b> ${EXCH[c.ex].mkt}</span><span class="chip">Manba: <b>${SRC[c.src]}</b></span>${c.note&&html`<span class="muted" style=${{fontSize:"12.5px"}}>${c.note}</span>`}</div>
+      ${c.src==="real"&&html`<${Assume}>real maʼlumotlar foydalanuvchi yuklagan UZEX hisobotidan olingan va 02–21.09.2026 davrini qamraydi. Davr filtrini sentabrga qoʻying. Kompaniya nomlari hisobotdagidek; skrining natijasi ayblov emas.<//>`}
+      <div class="kpis">
+        <${Kpi} l="Sotilgan hajm" v=${fmt(V)+" "+U(c)} d=${fmt(N)+" ta lot / bitim"}/>
+        <${Kpi} l="Savdo summasi" v=${fmtS(A)+" soʻm"}/>
+        <${Kpi} l="Oʻrtacha tortilgan narx" v=${fmt(V?A/V:null)} d=${PU(c)}/>
+        <${Kpi} l="Narx oʻsishi (davr)" v=${pct(f&&l?l/f-1:null)} cls=${f&&l&&l/f-1>.05?"up":""} d=${fmt(f)+" → "+fmt(l)}/>
+        ${a&&html`<${Kpi} l=${"Kartel xavfi, "+fmtD(a.date)} v=${html`${a.score} <span style=${{fontSize:"13px"}}><${Pill} l=${a.level}/></span>`} d=${html`<a href="#signallar" onClick=${e=>{e.preventDefault();go("signallar",{day:a.i,cid:c.id})}} style=${{color:"var(--accent)"}}>Signal tafsilotlari</a>`}/>`}
+      </div>
+      <div class="panel"><h3>Narx dinamikasi, ${PU(c)}</h3><${LineChart} labels=${labels} series=${series} unit=" soʻm"/>
+        <h3 style=${{marginTop:"12px"}}>Kunlik sotilgan hajm, ${U(c)}</h3><${BarChart} labels=${labels} values=${idx.map(vol)} unit=${U(c)}/></div>
+      <div><h3>Ishtirokchilar kesimida</h3><div class="tbl"><table><thead><tr><th>Ishtirokchi (sotuvchi)</th><th class="n">Lotlar</th><th class="n">Sotilgan, ${U(c)}</th><th class="n">Bozor ulushi</th><th class="n">Oʻrtacha narx</th><th class="n">Davr boshi</th><th class="n">Davr oxiri</th><th class="n">Narx oʻsishi</th><th class="n">Eng katta kunlik oʻsish</th></tr></thead><tbody>
+        ${rows.map(r=>html`<tr key=${r.s} class="click" onClick=${()=>setSel(sel==="all"?String(r.s):"all")}><td>${c.sellers[r.s]}</td><td class="n">${r.n}</td><td class="n">${fmt(r.v)}</td><td class="n">${pct(r.share,1,false)}</td><td class="n">${fmt(r.avg)}</td><td class="n">${fmt(r.ff)}</td><td class="n">${fmt(r.ll)}</td><td class=${"n "+(r.g>.05?"up":"")}>${pct(r.g)}</td><td class=${"n "+(r.mxd>.04?"up":"")}>${pct(r.mxd)}</td></tr>`)}
+        ${sel==="all"&&html`<tr class="total"><td>Barcha ishtirokchilar (umumiy)</td><td class="n">${N}</td><td class="n">${fmt(V)}</td><td class="n">100%</td><td class="n">${fmt(V?A/V:null)}</td><td class="n">${fmt(f)}</td><td class="n">${fmt(l)}</td><td class="n">${pct(f&&l?l/f-1:null)}</td><td class="n"></td></tr>`}
+      </tbody></table></div></div>
+      <div><div class="row" style=${{justifyContent:"space-between",alignItems:"center",marginBottom:"6px"}}><h3 style=${{margin:0}}>Sanalar kesimida: ${c.name}</h3>
+          <div class="row" style=${{gap:"6px"}}>${[["sel","Ishtirokchilar"],["lot","Lotlar"]].map(([k,t])=>html`<button key=${k} class="btn sm" aria-pressed=${mode===k} onClick=${()=>setMode(k)}>${t}</button>`)}</div></div>
+        <${PeriodBar} i0=${i0} i1=${i1} extra=${sel==="all"?"Barcha ishtirokchilar":c.sellers[+sel]}/>
+        ${mode==="sel"
+          ? html`<${DateMatrix} unit=${U(c)} days=${idx} firstHead="Ishtirokchi" rows=${[...ss.map(s=>({key:"s"+s,label:c.sellers[s],cell:i=>sellerCell(c,s,i)})),...(sel==="all"?[{key:"tot",total:true,label:"Barcha ishtirokchilar (umumiy)",cell:i=>mkCell(c.mk[i],prevMk(c,i))}]:[])]} note="Jadval ichida gorizontal aylantiring. Eng soʻnggi sanalar oʻngda. Oʻsish: ishtirokchining oldingi savdo kunidagi narxiga nisbatan."/>`
+          : c.src!=="demo" ? html`<p class="muted">Bu maʼlumot manbasida lot (shartnoma) darajasidagi tafsilot kunlik yigʻindiga birlashtirilgan. Lotlar kesimi demo instrumentlarda koʻrinadi.</p>`
+          : html`<${DateMatrix} unit=${U(c)} days=${[...new Set(ls.map(l=>l.d))].sort((x,y)=>x-y)} firstHead="Lot / ishtirokchi" rows=${ls.map(l=>({key:l.id,label:l.id,sub:c.sellers[l.s]+(l.t.length===2?` · 2 qismda (${pct(lotJump(l))})`:""),cell:i=>{if(i!==l.d)return null;const v=sum(l.t.map(x=>x.q)),am=sum(l.t.map(x=>x.q*x.p));const pp=l.d>0?c.ps[l.s][l.d-1]:null;return {off:l.offered,vol:v,price:am/v,ch:pp?am/v/pp-1:null}}}))} note=${`Davrdagi eng soʻnggi ${ls.length} ta lot koʻrsatilgan, faqat ular savdo qilingan sanalar ustun sifatida chiqadi.`}/>`}
+      </div>
+      <div><h3>Kunlik savdolar jurnali</h3><div class="tbl" style=${{maxHeight:"420px"}}><table><thead><tr><th>Sana</th><th>Ishtirokchi</th><th class="n">Lotlar</th><th class="n">Taklif, ${U(c)}</th><th class="n">Sotilgan, ${U(c)}</th><th class="n">Narx, ${PU(c)}</th><th class="n">Oldingi savdoga nisbatan</th></tr></thead><tbody>
+        ${daily.map((r,k)=>html`<tr key=${k}><td>${fmtD(DAYS[r.i])}</td><td>${c.sellers[r.s]}</td><td class="n">${r.a.n}</td><td class="n">${fmt(r.a.off)}</td><td class="n">${fmt(r.a.vol)}</td><td class="n">${fmt(r.p)}</td><td class=${"n "+(r.ch>.03?"up":r.ch<-.03?"down":"")}>${pct(r.ch)}</td></tr>`)}
+      </tbody></table></div>
+      <div style=${{marginTop:"8px"}}><button class="btn sm" onClick=${()=>setMore(more+40)}>Yana koʻrsatish</button></div></div>`;
+  }
+  return html`<div class="stack">
+    <div class="panel"><h2>Birja savdolari monitoringi</h2>
+      <p class="sub">Kunlik sotilgan mahsulot va instrumentlar, hajm, narx va narx oʻsishi. Davr, mahsulot turi va ishtirokchi boʻyicha filtrlang. Birjani tepadagi “Birja” tanlovidan almashtiring. UZEXda soʻnggi savdoda ${SCOPE_TOTAL} ta mahsulot boʻlgan.</p>
+      <${PeriodBar} i0=${i0} i1=${i1} extra=${(c?c.name:"Barcha mahsulotlar")+" · "+(c&&sel!=="all"?c.sellers[+sel]:"barcha ishtirokchilar")}/>
+      <div class="row" style=${{marginTop:"10px"}}>
+        <${DateRange} i0=${i0} i1=${i1} set=${setR}/>
+        <div class="field"><label for="f-c">Mahsulot / instrument</label><select id="f-c" value=${c?cid:"all"} onChange=${e=>{setCid(e.target.value);setSel("all")}}><option value="all">Barcha mahsulotlar</option>${vis.map(cc=>html`<option key=${cc.id} value=${cc.id}>${cc.name} · ${EXCH[cc.ex].short}</option>`)}</select></div>
+        <div class="field"><label for="f-s">Ishtirokchi</label><select id="f-s" value=${sel} disabled=${!c} onChange=${e=>setSel(e.target.value)}><option value="all">${c?"Barcha ishtirokchilar (umumiy)":"Avval mahsulotni tanlang"}</option>${c&&c.sellers.map((nm,s)=>html`<option key=${s} value=${String(s)}>${nm}</option>`)}</select></div>
+      </div></div>
+    ${body}
+  </div>`;
+}
+
+/* ---------- Davlat tizimlari (demo) ---------- */
+const GOV=[
+ {k:"soliq",name:"Davlat soliq qoʻmitasi",data:"Elektron hisob-fakturalar (e-faktura), ETTN, tushum",use:"Birjadan keyingi qayta sotish narxi va ustamani koʻrsatadi; 42-modda boʻyicha jarima uchun tushum summasini aniqlaydi."},
+ {k:"bojxona",name:"Bojxona qoʻmitasi",data:"Import va eksport bojxona deklaratsiyalari (TN VED kodi, kontrakt narxi)",use:"Jahon indekslari oʻrniga haqiqiy import narxini paritet sifatida beradi."},
+ {k:"reyestr",name:"Yuridik shaxslar yagona davlat reyestri",data:"Taʼsischilar, rahbarlar, yakuniy benefitsiarlar",use:"Shubhali ishtirokchilar oʻrtasidagi affillanganlikni (shaxslar guruhi, 10-modda) aniqlaydi."},
+ {k:"mb",name:"Markaziy bank",data:"Valyuta rasmiy kursi (ochiq API)",use:"Jahon narxini soʻmga oʻtkazish va kurs taʼsirini signaldan chiqarish."},
+ {k:"stat",name:"Milliy statistika qoʻmitasi",data:"Ishlab chiqaruvchi narxlari indeksi, xomashyo narxlari",use:"Xomashyo va mavsumiy omillarni hisobga olib, yolgʻon signallarni kamaytiradi."},
+ {k:"qomita",name:"Raqobat qoʻmitasi ish yuritish tizimi",data:"Signal, xat va ish holatlari",use:"Signalni avtomatik roʻyxatga olish va natijasini qaytarish (kalibrlash uchun)."},
+];
+function govCheck(c,a){
+  if(c.src!=="demo") return {real:true};
+  const h=hash(c.id+a.date); const sus=a.sus; const pr=c.mk[a.i].price||c.parity[a.i];
+  const pair=sus.length>=2?[sus[0].name,sus[1].name]:null;
+  const linked=pair&&(["sement","obligatsiya","usd"].includes(c.id)||h%3===0);
+  return {
+    soliq:sus.length?`Shubhali ishtirokchilardan xarid qilgan ${3+h%9} ta korxona tovarni oʻrtacha ${pct(.04+(h%9)/100)} ustama bilan qayta sotgan. ${a.W} kunlik tushum: ${fmtS(a.rev)} soʻm.`:"Shubhali ishtirokchi aniqlanmagan, soʻrov yuborilmadi.",
+    bojxona:c.world?`Shu TN VED kodi boʻyicha oʻrtacha import narxi ${fmt(c.parity[a.i]*(1-.02-(h%4)/100))} ${PU(c)} (birja narxi ${fmt(pr)}).`:"Import analogi yoʻq: moliya instrumenti yoki ichki bozor.",
+    reyestr:pair?(linked?`${pair[0]} va ${pair[1]} bitta yakuniy benefitsiar orqali bogʻliq (demo yozuv).`:`${pair[0]} va ${pair[1]} oʻrtasida umumiy taʼsischi topilmadi.`):"Tekshirish uchun kamida 2 ta shubhali ishtirokchi kerak.",
+    linked};
+}
+function GovBlock({c,a}){
+  const g=govCheck(c,a);
+  if(g.real) return html`<div class="gov"><b>Davlat tizimlaridan tekshiruv:</b> real kompaniyalar uchun soliq, bojxona va reyestr soʻrovlari faqat rasmiy ulanishdan keyin bajariladi. Prototipda ular uchun maʼlumot toʻqib chiqarilmaydi.</div>`;
+  return html`<div class="gov"><div class="row" style=${{justifyContent:"space-between",alignItems:"baseline",gap:"6px"}}><b>Davlat tizimlaridan tekshiruv</b><span class="src demo">demo (mock)</span></div>
+    <ul class="m" style=${{margin:"6px 0 0"}}><li><b>Soliq (e-faktura):</b> ${g.soliq}</li><li><b>Bojxona:</b> ${g.bojxona}</li><li><b>Reyestr:</b> ${g.reyestr}</li></ul></div>`;
+}
+
+/* ---------- 2. Signallar ---------- */
+function Indicators({a}){
+  const val={cv:`${pct(a.cvW,2,false)} / baza ${pct(a.cvB,2,false)}`,corr:`r = ${fmt(a.corr,2)}`,growth:`${pct(a.gD)} / baza ${pct(a.gW)}`,gap:pct(a.gap),supply:pct(-a.drop),lot:`${a.fl.length} ta lot`};
+  return html`<div class="ind">${IND.map(x=>{const s=a.sc[x.k];return html`<${React.Fragment} key=${x.k}><span>${x.name}</span><span class="val">${val[x.k]}</span><div class="bar" title=${"ball: "+fmt(s*100)}><i class=${s>=.8?"hi":s>=.5?"mid":""} style=${{width:Math.max(2,s*100)+"%"}}></i></div><//>`})}</div>`;
+}
+function HowScore({a}){
+  return html`<details class="how"><summary>Indeks qanday hisoblandi?</summary>
+    <ol class="m" style=${{marginTop:"8px"}}>
+      <li>Har bir koʻrsatkich 0 dan 1 gacha ball oladi (yuqoridagi chiziqlar).</li>
+      <li>Eng kuchli belgi: <b>${a.topK.name}</b>, ball ${fmt(a.mx,2)}. Uning yarmi olinadi: ${fmt(a.mx,2)} × 0,5 = <b>${fmt(a.mx*.5,3)}</b>.</li>
+      <li>Hamma belgilar vazn bilan qoʻshiladi: ${IND.map(x=>`${fmt(x.w,2)}×${fmt(a.sc[x.k],2)}`).join(" + ")} = ${fmt(a.base,3)}. Uning yarmi: <b>${fmt(a.base*.5,3)}</b>.</li>
+      <li>Indeks = 100 × (${fmt(a.mx*.5,3)} + ${fmt(a.base*.5,3)}) = <b>${a.score}</b>. Chegaralar: ${"≥"}45 oʻrta, ${"≥"}65 yuqori xavf.</li>
+    </ol>
+    <p class="muted" style=${{margin:"4px 0 0"}}>Oddiy qilib aytganda: bitta kuchli belgi indeksni oʻrtacha darajaga koʻtaradi, bir nechta belgi birga kelsa, yuqori xavf chiqadi.</p></details>`;
+}
+function SignalCard({a,c,open,setOpen,status,onSend,go,P}){
+  const lo=Math.max(c.first||0,a.i-59),idx=[];for(let i=lo;i<=a.i;i++)idx.push(i);
+  return html`<article class=${"scard "+a.level} id=${"card-"+c.id}>
+    <div class="hd"><div><h3>${c.name} <${SrcTag} c=${c}/></h3><div class="muted" style=${{fontSize:"12px"}}>${EXCH[c.ex].short} · tahlil oynasi: ${fmtD(DAYS[a.w0])} – ${fmtD(a.date)} (${a.W} savdo kuni)</div></div>
+      <div class="row" style=${{alignItems:"center",gap:"10px"}}><${Pill} l=${a.level}/><div class="score"><b>${a.score}</b><span class="muted">/100</span></div></div></div>
+    <div class="bd">
+      <${Indicators} a=${a}/>
+      <${HowScore} a=${a}/>
+      <div><h3 style=${{margin:"0 0 4px"}}>Avtomatik tahliliy xulosa</h3>
+        ${a.txt.length?html`<ul class="concl">${a.txt.map((t,k)=>html`<li key=${k}>${t}</li>`)}</ul>`:null}
+        <p style=${{margin:"6px 0 0",fontWeight:500}}>${a.concl}</p>
+        ${a.lowN&&html`<p class="note" style=${{marginTop:"6px"}}><b>Kam maʼlumot:</b> tahlil oynasi ${a.W} savdo kuni. Ishonchli xulosa uchun kamida 15 kun kerak, shuning uchun “Yuqori xavf” darajasi berilmaydi${a.lvl0==="hi"?" (indeks boʻyicha yuqori boʻlardi, holat “Oʻrta”ga tushirildi)":""}. Bu dastlabki skrining, ayblov emas.</p>`}
+        ${a.filt.length>0&&html`<p class="note" style=${{marginTop:"6px"}}>Yolgʻon signal filtrlari qoʻllandi: ${a.filt.join("; ")}.</p>`}</div>
+      ${a.sus.length>0&&html`<div><div class="muted" style=${{fontSize:"12px",marginBottom:"4px"}}>Shubhali ishtirokchilar</div><div class="sus">${a.sus.map(x=>html`<span key=${x.s}><b>${x.name}</b> · ${x.why.join("; ")}</span>`)}</div></div>`}
+      ${a.level!=="lo"&&html`<div class="kpis"><${Kpi} l="Isteʼmolchilarga taxminiy zarar" v=${fmtS(a.harm)+" soʻm"} d=${a.W+" kunlik oyna, bazaga nisbatan"}/><${Kpi} l="Ehtimoliy jarima (42-modda)" v=${fmtS(a.fine)+" soʻm"} d="shubhali ishtirokchilar tushumining 5%"/></div>`}
+      ${a.law.length>0&&html`<div class="lawbox"><div class="muted" style=${{fontSize:"12px"}}>Huquqiy asos: “Raqobat toʻgʻrisida”gi Qonun (OʻRQ-850)</div>
+        ${a.law.map(k=>html`<div key=${k} class="lawrow"><a href="#huquq" onClick=${e=>{e.preventDefault();go("huquq")}}>${LAWREF[k]}</a><span>${LAWTXT[k]}</span></div>`)}</div>`}
+      ${a.level!=="lo"&&html`<${GovBlock} c=${c} a=${a}/>`}
+      ${open&&html`<${LineChart} height=${200} labels=${idx.map(i=>DAYS[i])} shade=${[a.w0-lo,a.i-lo]} series=${[...c.sellers.map((nm,s)=>({name:nm,color:SCOL[s%SCOL.length],width:1,op:.7,data:idx.map(i=>c.agg[s][i].vol?c.agg[s][i].amt/c.agg[s][i].vol:null)})),{name:c.bench,color:"var(--par)",width:2,dash:"6 4",data:idx.map(i=>c.parity[i])}]} unit=" soʻm"/>`}
+      <div class="acts">
+        <button class="btn sm" onClick=${()=>setOpen(!open)}>${open?"Grafikni yopish":"Grafikni koʻrsatish"}</button>
+        ${a.level!=="lo"&&html`<button class="btn sm pri" onClick=${onSend}>Qoʻmitaga xabarnoma tayyorlash</button>`}
+        ${status&&html`<span class="chip"><b>Holat:</b> ${status}</span>`}
+      </div>
+    </div></article>`;
+}
+function letterText(a,c,no){
+  const g=govCheck(c,a);
+  return `OʻZBEKISTON RESPUBLIKASI RAQOBATNI RIVOJLANTIRISH VA ISTEʼMOLCHILAR HUQUQLARINI HIMOYA QILISH QOʻMITASIGA
+
+AVTOMATIK KARTEL SKRININGI XABARNOMASI № ${no}
+Sana: ${fmtD(a.date)}
+Manba: ${EXCH[c.ex].name} savdolari (${SRC[c.src].toLowerCase()} maʼlumot), kunlik avtomatik tahlil (prototip)
+
+Mahsulot / instrument: ${c.name}
+Tahlil davri: ${fmtD(DAYS[a.w0])} – ${fmtD(a.date)} (${a.W} savdo kuni)
+Kartel xavfi indeksi: ${a.score}/100 (${LVL[a.level]})
+
+Aniqlangan belgilar:
+${a.txt.map((t,k)=>`${k+1}. ${t}`).join("\n")}
+${a.filt.length?`Yolgʻon signal filtrlari: ${a.filt.join("; ")}.\n`:""}
+Shubhali ishtirokchilar:
+${a.sus.length?a.sus.map(x=>`- ${x.name}: ${x.why.join("; ")}`).join("\n"):"- aniqlanmadi"}
+${g.real?"":`
+Davlat tizimlari maʼlumotlari (demo):
+- Soliq: ${g.soliq}
+- Bojxona: ${g.bojxona}
+- Reyestr: ${g.reyestr}
+`}
+Isteʼmolchilarga taxminiy zarar: ${fmt(a.harm)} soʻm
+Ehtimoliy moliyaviy sanksiya (42-modda, tushumning 5%): ${fmt(a.fine)} soʻm
+
+Huquqiy asos: "Raqobat toʻgʻrisida"gi Qonun (OʻRQ-850, 03.07.2023), ${a.law.map(k=>LAWREF[k]).join("; ")}.
+
+Xulosa: ${a.concl}
+
+Izoh: mazkur xabarnoma skrining natijasi boʻlib, huquqbuzarlik isboti hisoblanmaydi. Yakuniy xulosa Qoʻmita tomonidan oʻrganish natijasida chiqariladi.`;
+}
+function Params({P,setP}){
+  const F=(k,label,min,max,step,u)=>html`<div class="field"><label for=${"p-"+k}>${label}</label><input id=${"p-"+k} type="range" min=${min} max=${max} step=${step} value=${P[k]} onChange=${e=>setP({...P,[k]:+e.target.value})}/><span>${P[k]}${u}</span></div>`;
+  const T=(k,label)=>html`<label class="tog"><input type="checkbox" checked=${P[k]} onChange=${e=>setP({...P,[k]:e.target.checked})}/> ${label}</label>`;
+  return html`<div class="prm">
+    ${F("mid","Oʻrta xavf chegarasi",20,80,1,"")}${F("high","Yuqori xavf chegarasi",30,95,1,"")}
+    ${F("gapThr","Bazadan tafovut chegarasi",5,40,1,"%")}${F("jumpThr","Lot ichida sakrash: narx chegarasi",1,20,0.5,"%")}${F("shareThr","Lot ichida sakrash: birinchi qism ulushi",40,90,5,"%")}
+    <div class="field"><label>Yolgʻon signal filtrlari</label>${T("season","Mavsumiylikni hisobga olish")}${T("cost","Xomashyo narxini hisobga olish")}<span class="muted" style=${{fontFamily:"var(--f-body)"}}>Valyuta kursi paritet orqali doim hisobga olinadi</span></div>
+  </div>`;
+}
+function Signals({P,setP,analyses,journal,status,setStatus,day,setDay,focus,go,vis,letterReq}){
+  const [open,setOpen]=useState({}); const [modal,setModal]=useState(null); const [jf,setJf]=useState("all"); const [ran,setRan]=useState(null); const [showP,setShowP]=useState(false);
+  const list=vis.map(c=>({c,a:analyses[c.id][day]})).filter(x=>x.a).sort((x,y)=>(focus===y.c.id)-(focus===x.c.id)||y.a.score-x.a.score);
+  const cnt={hi:0,mid:0,lo:0};list.forEach(x=>cnt[x.a.level]++);
+  const visIds=new Set(vis.map(c=>c.id));
+  const jl=journal.filter(j=>visIds.has(j.cid)&&(jf==="all"||j.type===jf));
+  useEffect(()=>{if(focus){const el=document.getElementById("card-"+focus);if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}},[focus,day]);
+  const send=(a,c)=>{const id=`KS-${a.date.replace(/-/g,"")}-${c.id}`;setModal({a,c,id,no:`KS-${a.date.slice(2).replace(/-/g,"")}-${String(D.comm.indexOf(c)+1).padStart(2,"0")}`});setStatus(id,status[id]||"Koʻrib chiqilmoqda")};
+  useEffect(()=>{if(letterReq&&focus){const c=CBY[focus],a=c&&analyses[c.id][day];if(a)send(a,c)}},[letterReq]);
+  const hasReal=vis.some(c=>c.src==="real");
+  return html`<div class="stack">
+    <div class="panel"><h2>Avtomatik kunlik nazorat va kartel signallari</h2>
+      <p class="sub">Tizim har bir savdo kuni yakunida barcha tanlangan birjalardagi instrumentlar boʻyicha oltita skrining koʻrsatkichini hisoblaydi va kartel xavfi indeksini (0–100) chiqaradi. Chegaradan oshsa, Qoʻmita uchun xabarnoma va qisqa xulosa tayyorlanadi.</p>
+      <div class="row">
+        <div class="field"><label for="an-d">Tahlil sanasi</label><input id="an-d" type="date" min=${DAYS[0]} max=${DAYS[LAST]} value=${DAYS[day]} onChange=${e=>{let i=dIdx(e.target.value);if(i<0)i=LAST;if(DAYS[i]>e.target.value&&i>0)i--;if(i>=0)setDay(i)}}/></div>
+        <button class="btn pri" onClick=${()=>setRan(new Date())}>Kunlik tahlilni ishga tushirish</button>
+        <button class="btn" aria-pressed=${showP} onClick=${()=>setShowP(!showP)}>Chegaralar va filtrlar</button>
+        ${hasReal&&html`<button class="btn" onClick=${()=>setDay(DIDX["2026-09-21"])}>Real maʼlumot sanasi (21.09)</button>`}
+        <span class="chip"><b>${cnt.hi}</b> yuqori</span><span class="chip"><b>${cnt.mid}</b> oʻrta</span><span class="chip"><b>${cnt.lo}</b> past</span>
+      </div>
+      ${ran&&html`<p class="note" style=${{marginTop:"10px"}}>Tahlil ${ran.toLocaleTimeString("uz-UZ")} da qayta bajarildi: ${vis.length} ta instrument, ${fmt(sum(vis.map(c=>c.mk[day].n)))} ta lot (${fmtD(DAYS[day])}).</p>`}
+      ${showP&&html`<div style=${{marginTop:"14px"}}><${Params} P=${P} setP=${setP}/><div style=${{marginTop:"10px"}}><${Assume}>chegaralar va mavsumiy/xomashyo koeffitsientlari demo uchun tanlangan. Real tizimda ular Qoʻmita tomonidan isbotlangan holatlar va statistika maʼlumotlari asosida kalibrlanadi.<//></div></div>`}
+      ${list.length===0&&html`<p class="muted" style=${{marginTop:"10px"}}>Bu sana uchun tahlilga yetarli tarix yoʻq (demo uchun 40, real va yuklangan maʼlumot uchun 10 savdo kuni kerak).</p>`}
+    </div>
+    <div class="cards">${list.map(({c,a})=>html`<${SignalCard} key=${c.id} a=${a} c=${c} P=${P} open=${!!open[c.id]} setOpen=${v=>setOpen({...open,[c.id]:v})} status=${status[`KS-${a.date.replace(/-/g,"")}-${c.id}`]} onSend=${()=>send(a,c)} go=${go}/>`)}</div>
+    <div class="panel"><h2>Signallar jurnali</h2><p class="sub">Butun davr boʻyicha avtomatik chiqarilgan ogohlantirishlar. Xavf darajasi oshgan kun yangi signal yoziladi. Qatorni bosing: oʻsha kundagi tahlil ochiladi.</p>
+      <div class="row" style=${{marginBottom:"10px"}}>${[["all","Barchasi"],["kartel","Kartel xavfi indeksi"],["lot","Lot ichida narx sakrashi"]].map(([k,t])=>html`<button key=${k} class="btn sm" aria-pressed=${jf===k} onClick=${()=>setJf(k)}>${t} (${journal.filter(j=>visIds.has(j.cid)&&(k==="all"||j.type===k)).length})</button>`)}</div>
+      <div class="tbl" style=${{maxHeight:"460px"}}><table><thead><tr><th>Sana</th><th>Instrument</th><th>Birja</th><th>Signal turi</th><th>Daraja</th><th class="n">Koʻrsatkich</th><th>Tafsilot</th><th>Holat</th></tr></thead><tbody>
+        ${jl.map(j=>{const c=CBY[j.cid];return html`<tr key=${j.id} class=${"click"+(j.i===day&&focus===c.id?" sel":"")} onClick=${()=>{if(j.type==="lot")go("lot",{cid:c.id,lot:j.lotId});else go("signallar",{day:j.i,cid:c.id})}}>
+          <td>${fmtD(DAYS[j.i])}</td><td>${c.name}</td><td>${EXCH[c.ex].short}</td><td>${j.type==="lot"?"Lot ichida narx sakrashi (70/30)":"Kartel xavfi indeksi"}</td><td><${Pill} l=${j.level}/></td><td class="n">${j.type==="lot"?pct(j.v):j.v+"/100"}</td><td class="muted" style=${{whiteSpace:"normal",minWidth:"220px"}}>${j.det}</td>
+          <td onClick=${e=>e.stopPropagation()}><select aria-label="Signal holati" value=${status[j.id]||"Yangi"} onChange=${e=>setStatus(j.id,e.target.value)}>${["Yangi","Koʻrib chiqilmoqda","Qoʻmitaga yuborildi","Asossiz, yopildi"].map(s=>html`<option key=${s}>${s}</option>`)}</select></td></tr>`})}
+      </tbody></table></div></div>
+    ${modal&&html`<div class="modal" onClick=${()=>setModal(null)}><div class="box" onClick=${e=>e.stopPropagation()} role="dialog" aria-label="Qoʻmitaga xabarnoma">
+      <h2 style=${{margin:0,fontFamily:"var(--f-cond)"}}>Qoʻmitaga xabarnoma loyihasi</h2>
+      <pre id="letter">${letterText(modal.a,modal.c,modal.no)}</pre>
+      <p class="note">Prototipda xabarnoma haqiqatda yuborilmaydi. Matnni nusxalab, rasmiy kanal orqali joʻnating va holatni belgilang.</p>
+      <div class="acts"><button class="btn" onClick=${e=>{const t=letterText(modal.a,modal.c,modal.no);const b=e.currentTarget;const done=()=>{b.textContent="Nusxalandi"};try{navigator.clipboard.writeText(t).then(done,()=>{selectPre()})}catch(_){selectPre()}}}>Matnni nusxalash</button>
+        <button class="btn pri" onClick=${()=>{setStatus(modal.id,"Qoʻmitaga yuborildi");setModal(null)}}>Yuborildi deb belgilash</button>
+        <button class="btn" onClick=${()=>setModal(null)}>Yopish</button></div></div></div>`}
+  </div>`;
+}
+function selectPre(){const el=document.getElementById("letter");if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+/* ---------- 3. Jahon narxlari ---------- */
+function World({P,analyses,vis,preset}){
+  const wl=vis.filter(c=>c.world&&c.cur!=="UZS");
+  const [cid,setCid]=useState("shakar");
+  useEffect(()=>{if(preset&&preset.tab==="jahon"&&preset.cid)setCid(preset.cid)},[preset]);
+  const c=wl.find(x=>x.id===cid)||wl[0];
+  if(!c) return html`<div class="panel"><h2>Jahon bozori narxlari bilan solishtirish</h2><p class="sub">Tanlangan birjada jahon narxi bilan solishtiriladigan tovar yoʻq. Moliya instrumentlari (aksiya, obligatsiya, valyuta) oʻz taqqoslash bazasi bilan Signallar boʻlimida solishtiriladi.</p></div>`;
+  const idx=DAYS.map((_,i)=>i);
+  const st=(a)=>!a?"lo":a.gap>=P.gapThr/100||a.ex>=.08?"hi":a.gap>=P.gapThr/200||a.ex>=.04?"mid":"lo";
+  const a=analyses[c.id][LAST];
+  const months=[...new Set(DAYS.map(d=>d.slice(0,7)))].map(m=>{const ii=idx.filter(i=>DAYS[i].startsWith(m));const dom=mean(ii.map(i=>c.mk[i].price)),par=mean(ii.map(i=>c.parity[i]));
+    return {m,dom,w:mean(ii.map(i=>c.world[i])),fx:mean(ii.map(i=>D.fx[i])),par,gap:dom&&par?dom/par-1:null}});
+  const lvl=st(a);
+  return html`<div class="stack">
+    <div class="panel"><h2>Jahon bozori narxlari bilan solishtirish</h2>
+      <p class="sub">Birja narxi jahon narxidan hisoblangan <b>import pariteti</b> bilan solishtiriladi: jahon narxi (USD/t) × MB kursi × (1 + logistika, boj va soliqlar ustamasi). Ichki narx paritetdan chegaradan ortiq uzoqlashsa yoki jahon narxiga qaraganda tezroq oʻssa, ogohlantirish chiqadi.</p>
+      <div class="tbl"><table><thead><tr><th>Mahsulot</th><th>Jahon narxi manbasi</th><th class="n">Jahon, USD/t</th><th class="n">Paritet, soʻm/t</th><th class="n">Birja, soʻm/t</th><th class="n">Tafovut</th><th class="n">Oʻsish: birja / jahon</th><th>Holat</th></tr></thead><tbody>
+        ${wl.map(cc=>{const aa=analyses[cc.id][LAST];const l=st(aa);return html`<tr key=${cc.id} class=${"click"+(cc.id===c.id?" sel":"")} onClick=${()=>setCid(cc.id)}><td>${cc.name}</td><td class="muted">${cc.src0}</td><td class="n">${fmt(cc.world[LAST])}</td><td class="n">${fmt(cc.parity[LAST])}</td><td class="n">${fmt(cc.mk[cc.last].price)}</td><td class=${"n "+(aa&&aa.gap>P.gapThr/100?"up":"")}>${pct(aa&&aa.gap)}</td><td class="n">${pct(aa&&aa.gD)} / ${pct(aa&&aa.gW)}</td><td><span class=${"pill "+l}>${l==="hi"?"Ogohlantirish":l==="mid"?"Kuzatuv":"Meʼyorda"}</span></td></tr>`})}
+      </tbody></table></div>
+      <div style=${{marginTop:"10px"}}><${Assume}>demo jahon narxlari va valyuta kursi sintetik. Real tizimda manbalar: LME, ICE, Platts, ICIS, FAO, MB rasmiy kursi va Bojxona qoʻmitasining import narxlari. Paritet koeffitsienti (logistika, boj, aksiz, QQS) har bir mahsulot uchun iyun oyi narxlari boʻyicha kalibrlangan. Real UZEX hisobotida jahon narxi yoʻq, shuning uchun u bu yerda chiqmaydi.<//></div>
+    </div>
+    ${a&&html`<div class="panel"><div class="row" style=${{justifyContent:"space-between"}}><h2 style=${{margin:0}}>${c.name}</h2>
+      <div class="field"><label for="w-c">Mahsulot</label><select id="w-c" value=${c.id} onChange=${e=>setCid(e.target.value)}>${wl.map(cc=>html`<option key=${cc.id} value=${cc.id}>${cc.name}</option>`)}</select></div></div>
+      <div class=${"alert "+lvl} style=${{margin:"12px 0"}}><h4>${lvl==="hi"?"Ogohlantirish: gʻayritabiiy oʻsish yoki tafovut":lvl==="mid"?"Kuzatuv talab etiladi":"Narx jahon bozori bilan mos"}</h4>
+        <div>Birja narxi ${fmt(c.mk[c.last].price)} soʻm/t, import pariteti ${fmt(c.parity[LAST])} soʻm/t (tafovut ${pct(a.gap)}). Soʻnggi ${a.W} savdo kunida birja ${pct(a.gD)}, jahon pariteti ${pct(a.gW)} oʻzgargan${a.ex>.03?`, mavsum va xomashyo hisobga olingandan keyin ortiqcha oʻsish ${fmt(a.ex*100,1)} foiz punkt`:""}.${a.gD>.05&&a.ex<.03?" Oʻsish jahon bozori va xomashyo narxi bilan asoslangan.":""}</div></div>
+      <div class="kpis"><${Kpi} l="Jahon narxi" v=${fmt(c.world[LAST])+" $"} d=${"birinchi kun: "+fmt(c.world[0])+" $"}/><${Kpi} l="MB kursi (faraz)" v=${fmt(D.fx[LAST])} d="soʻm / USD"/><${Kpi} l="Paritet ustamasi" v=${pct(c.k,0)} d="logistika, boj, soliqlar"/><${Kpi} l="Tafovut" v=${pct(a.gap)} cls=${a.gap>P.gapThr/100?"up":""} d=${"chegara: "+P.gapThr+"%"}/></div>
+      <h3 style=${{marginTop:"14px"}}>Birja narxi va import pariteti, soʻm/t</h3>
+      <${LineChart} labels=${DAYS} series=${[{name:"Birja oʻrtacha narxi",color:"var(--mk)",width:2.2,data:idx.map(i=>c.mk[i].price)},{name:"Import pariteti (jahon narxi asosida)",color:"var(--par)",width:2,dash:"6 4",data:c.parity},{name:`Paritet + ${P.gapThr}% (chegara)`,color:"var(--hi)",width:1,dash:"2 4",data:c.parity.map(v=>v*(1+P.gapThr/100))}]} unit=" soʻm"/>
+      <div class="grid2" style=${{marginTop:"14px"}}>
+        <div><h3>Jahon narxi, USD/t</h3><${LineChart} height=${180} labels=${DAYS} series=${[{name:c.src0,color:"var(--c3)",data:c.world,dec:1}]} yFmt=${v=>fmt(v,0)} unit=" $"/></div>
+        <div><h3>Oylar kesimida</h3><div class="tbl"><table><thead><tr><th>Oy</th><th class="n">Birja</th><th class="n">Jahon, $</th><th class="n">Kurs</th><th class="n">Paritet</th><th class="n">Tafovut</th></tr></thead><tbody>
+          ${months.map(r=>html`<tr key=${r.m}><td>${MONTHS[+r.m.slice(5)-1]}</td><td class="n">${fmt(r.dom)}</td><td class="n">${fmt(r.w,1)}</td><td class="n">${fmt(r.fx)}</td><td class="n">${fmt(r.par)}</td><td class=${"n "+(r.gap>P.gapThr/100?"up":"")}>${pct(r.gap)}</td></tr>`)}
+        </tbody></table></div></div>
+      </div>
+    </div>`}
+  </div>`;
+}
+
+/* ---------- 4. Lot ichida narx sakrashi ---------- */
+function Lots({P,setP,flagged,lotFocus,cidFocus,vis}){
+  const lc=vis.filter(c=>c.src==="demo"&&c.ex==="uzex");
+  const [cid,setCid]=useState(cidFocus||"all"); const [sel,setSel]=useState("all"); const [pick,setPick]=useState(lotFocus||null);
+  useEffect(()=>{if(lotFocus){setPick(lotFocus);setCid(cidFocus||"all");setSel("all")}},[lotFocus]);
+  const c=cid==="all"?null:CBY[cid];
+  const ids=new Set(lc.map(x=>x.id));
+  const rows=flagged.filter(l=>ids.has(l.c)&&(cid==="all"||l.c===cid)&&(sel==="all"||l.s===+sel)).sort((a,b)=>b.d-a.d);
+  const L=pick?D.lots.find(l=>l.id===pick):rows[0];
+  const twoT=D.lots.filter(l=>l.t.length===2&&ids.has(l.c)&&(cid==="all"||l.c===cid)).length;
+  const over=sum(rows.map(lotOver));
+  const Lc=L&&CBY[L.c];
+  return html`<div class="stack">
+    <div class="panel"><h2>Lot ichida narx sakrashi (70/30 namuna ssenariysi)</h2>
+      <p class="sub">Bitta lot ichida hajmning bir qismi bir narxda sotilib, qolgan qismi keskin qimmat narxda sotilsa, tizim xabar beradi va qolgan hajm eski narxda sotilishi talab etilishi haqida signal chiqaradi.</p>
+      <div class="alert mid" style=${{marginBottom:"12px"}}><h4>70/30 bu qoida emas, amaliy misol</h4><div>“70/30” faqat namuna ssenariysi: 100 tonnalik lotning 70 tonnasi sotilib, qolgan 30 tonnaga oʻtganda narx oshadi. Tizim buni bitta indikator sifatida ishlatadi va istalgan nisbatda ishlaydi: birinchi qism ulushi va narx sakrashi chegarasi pastda sozlanadi. Indikator yolgʻiz oʻzi kartel isboti emas, u kartel xavfi indeksining 6 ta koʻrsatkichidan biri (vazni 0,15).</div></div>
+      <div class="prm">
+        <div class="field"><label for="l-sh">Birinchi qism ulushi (kamida)</label><input id="l-sh" type="range" min="40" max="90" step="5" value=${P.shareThr} onChange=${e=>setP({...P,shareThr:+e.target.value})}/><span class="mono">${P.shareThr}% sotilgandan keyin</span></div>
+        <div class="field"><label for="l-j">Narx sakrashi chegarasi</label><input id="l-j" type="range" min="1" max="20" step="0.5" value=${P.jumpThr} onChange=${e=>setP({...P,jumpThr:+e.target.value})}/><span class="mono">≥ ${P.jumpThr}%</span></div>
+        <div class="field"><label for="l-c">Mahsulot</label><select id="l-c" value=${cid} onChange=${e=>{setCid(e.target.value);setSel("all");setPick(null)}}><option value="all">Barcha mahsulotlar</option>${lc.map(cc=>html`<option key=${cc.id} value=${cc.id}>${cc.name}</option>`)}</select></div>
+        <div class="field"><label for="l-s">Ishtirokchi</label><select id="l-s" value=${sel} disabled=${!c} onChange=${e=>{setSel(e.target.value);setPick(null)}}><option value="all">${c?"Barcha ishtirokchilar":"Avval mahsulotni tanlang"}</option>${c&&c.sellers.map((nm,s)=>html`<option key=${s} value=${String(s)}>${nm}</option>`)}</select></div>
+      </div>
+      <div style=${{marginTop:"12px"}}><${Assume}>“qolgan hajm eski narxda sotilishi shart” qoidasi mentor tomonidan taklif etilgan nazorat mexanizmi va amaldagi birja qoidalari bilan tasdiqlanishi kerak. Qonunda unga eng yaqin norma 29-moddadagi birja savdolaridagi taqiqlar. Lot ichidagi qismlar boʻyicha maʼlumot faqat demo UZEX lotlarida bor: real hisobot kunlik yigʻindi koʻrinishida.<//></div>
+    </div>
+    <div class="kpis"><${Kpi} l="Ikki qismda sotilgan lotlar" v=${fmt(twoT)}/><${Kpi} l="Signal berilgan lotlar" v=${fmt(rows.length)} cls=${rows.length?"up":""}/><${Kpi} l="Qimmat sotilgan hajm" v=${fmt(sum(rows.map(l=>l.t[1].q)))+" t"}/><${Kpi} l="Xaridorlarning ortiqcha toʻlovi" v=${fmtS(over)+" soʻm"} cls=${over?"up":""}/></div>
+    ${L&&isFlag(L,P)&&html`<div class="alert hi"><h4>Signal: ${L.id} lotida narx oʻzgarishi</h4>
+      <div class="stack" style=${{gap:"10px"}}>
+        <div>${Lc.name}, ${Lc.sellers[L.s]}, ${fmtDL(DAYS[L.d])}. Lot hajmi ${fmt(L.offered)} t. Hajmning ${pct(L.t[0].q/L.offered,0,false)} qismi (${fmt(L.t[0].q)} t) <b>${fmt(L.t[0].p)} soʻm/t</b> narxda sotilgan. Qolgan ${fmt(L.t[1].q)} t <b>${fmt(L.t[1].p)} soʻm/t</b> narxda sotilgan (${pct(lotJump(L))}).</div>
+        <div class="lotviz"><div class="a" style=${{flex:L.t[0].q}}>${fmt(L.t[0].q)} t · ${fmtS(L.t[0].p)}</div><div class="b" style=${{flex:L.t[1].q}}>${fmt(L.t[1].q)} t · ${fmtS(L.t[1].p)}</div></div>
+        <div><b>Talab:</b> qolgan ${fmt(L.t[1].q)} t hajm eski narxda (${fmt(L.t[0].p)} soʻm/t) sotilishi kerak. Xaridorlarning ortiqcha toʻlovi: <b>${fmt(lotOver(L))} soʻm</b>.</div>
+      </div></div>`}
+    <div class="tbl" style=${{maxHeight:"520px"}}><table><thead><tr><th>Lot</th><th>Sana</th><th>Mahsulot</th><th>Ishtirokchi</th><th class="n">Lot hajmi, t</th><th class="n">1-qism, t</th><th class="n">1-qism narxi</th><th class="n">2-qism, t</th><th class="n">2-qism narxi</th><th class="n">Oʻsish</th><th class="n">Ortiqcha toʻlov, soʻm</th></tr></thead><tbody>
+      ${rows.length===0&&html`<tr><td colspan="11" class="muted">Tanlangan chegaralarda signal yoʻq.</td></tr>`}
+      ${rows.map(l=>{const cc=CBY[l.c];return html`<tr key=${l.id} class=${"click"+(L&&L.id===l.id?" sel":"")} onClick=${()=>setPick(l.id)}><td class="mono">${l.id}</td><td>${fmtD(DAYS[l.d])}</td><td>${cc.name}</td><td>${cc.sellers[l.s]}</td><td class="n">${fmt(l.offered)}</td><td class="n">${fmt(l.t[0].q)} (${pct(l.t[0].q/l.offered,0,false)})</td><td class="n">${fmt(l.t[0].p)}</td><td class="n">${fmt(l.t[1].q)}</td><td class="n up">${fmt(l.t[1].p)}</td><td class="n up">${pct(lotJump(l))}</td><td class="n">${fmt(lotOver(l))}</td></tr>`})}
+    </tbody></table></div>
+  </div>`;
+}
+
+/* ---------- 5. Maʼlumot qoʻshish ---------- */
+const COLS={
+ date:[/^sana/,/^date/,/^дата/,/^период/,/^день/],
+ product:[/^mahsulot/,/^instrument/,/^tovar/,/^product/,/подгрупп/,/^наименование товара/],
+ seller:[/^ishtirokchi/,/^sotuvchi/,/^seller/,/^продавец$/],
+ off:[/^taklif/,/^offered/,/^выст по коэфф/,/^выст \(тн\)/],
+ sold:[/^sotilgan/,/^sold/,/^реал\. по коэфф/,/^реал\. \(тн\)/],
+ price:[/^narx/,/^price/,/^средняя цена/],
+ amt:[/^реал\. \(млн/,/^summa/,/^amount/],
+ world:[/^jahon/,/^world/],
+};
+function mapHeader(h){const H=h.map(x=>String(x==null?"":x).trim().toLowerCase());const m={};
+  for(const k in COLS){for(const re of COLS[k]){const j=H.findIndex(x=>re.test(x));if(j>=0){m[k]=j;break}}}
+  m.priceMul=m.price!=null&&/тыс|ming/.test(H[m.price])?1000:1; m.amtMul=m.amt!=null&&/млн|mln/.test(H[m.amt])?1e6:1; return m}
+function pDate(v){ if(v==null||v==="") return null;
+  if(v instanceof Date){const d=new Date(v.getTime()+12*3600e3);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+  if(typeof v==="number"&&v>30000&&v<60000) return new Date(Date.UTC(1899,11,30)+v*864e5).toISOString().slice(0,10);
+  const s=String(v); let m=s.match(/(\d{4})-(\d{2})-(\d{2})/); if(m) return m[0];
+  m=s.match(/(\d{1,2})[./](\d{1,2})[./](\d{4})/); if(m) return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`; return null }
+const num=v=>{if(v==null||v==="")return 0;if(typeof v==="number")return v;const x=parseFloat(String(v).replace(/\s| /g,"").replace(",","."));return isFinite(x)?x:0};
+function parseCSV(t){const first=t.split(/\r?\n/)[0]||"";const del=[";","\t",","].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+  return t.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const o=[];let cur="",q=false;for(const ch of l){if(ch==='"'){q=!q}else if(ch===del&&!q){o.push(cur);cur=""}else cur+=ch}o.push(cur);return o.map(x=>x.trim())})}
+function loadXLSX(){ if(window.XLSX) return Promise.resolve(); return new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=res;s.onerror=()=>rej(new Error("Excel oʻqish kutubxonasi yuklanmadi. Faylni CSV koʻrinishida saqlab yuklang."));document.head.appendChild(s)})}
+async function readTable(file){
+  const n=file.name.toLowerCase();
+  if(/\.(csv|txt)$/.test(n)) return parseCSV(await file.text());
+  await loadXLSX(); const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:true});
+  return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null});
+}
+function tableToRecs(t){
+  let hi=-1,m=null; for(let r=0;r<Math.min(12,t.length);r++){const mm=mapHeader(t[r]||[]);const ok=["date","product","seller"].every(k=>mm[k]!=null)&&(mm.sold!=null||mm.off!=null);if(ok){hi=r;m=mm;break}}
+  if(hi<0) throw new Error("Sarlavha topilmadi. Kerakli ustunlar: Sana, Mahsulot, Ishtirokchi, Taklif, Sotilgan, Narx (yoki UZEX hisobotidagi Продавец, Наименование подгруппы, Выст, Реал., Средняя цена, Период).");
+  const g={}; let bad=0,out=0,tot=0;
+  for(let r=hi+1;r<t.length;r++){const row=t[r];if(!row)continue;tot++;
+    const d=pDate(row[m.date]),p=row[m.product],s=row[m.seller]; if(!d||!p||!s){bad++;continue}
+    if(DIDX[d]==null){out++;continue}
+    const sold=m.sold!=null?num(row[m.sold]):0, off=m.off!=null?num(row[m.off]):sold;
+    let price=m.price!=null?num(row[m.price])*m.priceMul:0; if(!price&&m.amt!=null&&sold) price=num(row[m.amt])*m.amtMul/sold;
+    if(!off&&!sold){bad++;continue}
+    const k=p+"|"+s+"|"+d; const a=g[k]||(g[k]={p:String(p).trim(),s:String(s).trim(),d,off:0,sold:0,amt:0,w:0,wn:0,n:0});
+    a.off+=off;a.sold+=sold;a.amt+=sold*price;a.n++; if(m.world!=null&&num(row[m.world])){a.w+=num(row[m.world]);a.wn++}
+  }
+  const recs=Object.values(g).map(a=>({p:a.p,s:a.s,d:a.d,off:+a.off.toFixed(3),sold:+a.sold.toFixed(3),price:a.sold?Math.round(a.amt/a.sold):0,w:a.wn?a.w/a.wn:0,n:a.n}));
+  return {recs,bad,out,tot};
+}
+function recsToComms(recs,ex,unit,tag){
+  const byP={}; recs.forEach(r=>{(byP[r.p]=byP[r.p]||[]).push(r)});
+  const prods=Object.keys(byP).sort((a,b)=>sum(byP[b].map(r=>r.sold*r.price))-sum(byP[a].map(r=>r.sold*r.price))).slice(0,12);
+  return prods.map((p,k)=>buildComm({id:`user_${tag}_${k}`,name:p,ex,src:"user",unit,pu:"soʻm/"+unit,rows:byP[p].map(r=>({i:DIDX[r.d],s:r.s,off:r.off,sold:r.sold,price:r.price,w:r.w,n:r.n})),note:`Foydalanuvchi yuklagan maʼlumot, ${byP[p].length} ta kunlik yozuv.`}));
+}
+function sampleRecs(){
+  const r=mulberry32(77); const sellers=["Sizning Korxona A","Sizning Korxona B","Sizning Korxona C","Sizning Korxona D"]; const out=[];
+  const i0=dIdx("2026-10-01"); for(let i=i0;i<=LAST;i++){const d=DAYS[i];const t=i-i0;
+    sellers.forEach((s,k)=>{if(r()<.2)return;let p=4200000*(1+(k-1.5)*.015+.01*(r()-.5)*2); if(t>=22) p=4200000*1.03*Math.pow(1.025,Math.min(6,Math.floor((t-22)/3)+1))*(k<3?1:.995)*(1+.002*(r()-.5)); const off=Math.round(80+r()*200);out.push({p:"Mineral oʻgʻit (namuna)",s,d,off,sold:Math.round(off*(.85+r()*.15)),price:Math.round(p/100)*100,w:330*(1+.0005*t),n:1})})}
+  return out;
+}
+function Upload({onAdd,userSets,onRemove}){
+  const [recs,setRecs]=useState([]); const [msg,setMsg]=useState(null); const [busy,setBusy]=useState(false);
+  const [ex,setEx]=useState("uzex"); const [unit,setUnit]=useState("t");
+  const [f,setF]=useState({d:DAYS[LAST],p:"",s:"",off:"",sold:"",price:"",w:""});
+  const onFile=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;setBusy(true);setMsg({t:"info",m:`“${file.name}” oʻqilmoqda…`});
+    try{const t=await readTable(file);const r=tableToRecs(t);setRecs(x=>x.concat(r.recs));setMsg({t:"ok",m:`${fmt(r.tot)} ta qatordan ${fmt(r.recs.length)} ta kunlik yozuv olindi (mahsulot × ishtirokchi × kun). ${r.out?fmt(r.out)+" ta qator prototip davridan tashqarida (01.06–30.11.2026) boʻlgani uchun olinmadi. ":""}${r.bad?fmt(r.bad)+" ta qator toʻliq emas.":""}`})}
+    catch(err){setMsg({t:"err",m:err.message})} setBusy(false); e.target.value=""};
+  const addManual=e=>{e.preventDefault();if(!f.p||!f.s||!f.sold||!f.price){setMsg({t:"err",m:"Mahsulot, ishtirokchi, sotilgan hajm va narxni toʻldiring."});return}
+    const i=dIdx(f.d); if(i<0||DAYS[i]!==f.d){setMsg({t:"err",m:"Sana savdo kuni boʻlishi va 01.06–30.11.2026 oraligʻida boʻlishi kerak."});return}
+    setRecs(x=>x.concat([{p:f.p.trim(),s:f.s.trim(),d:f.d,off:num(f.off)||num(f.sold),sold:num(f.sold),price:num(f.price),w:num(f.w),n:1}]));setMsg({t:"ok",m:"Yozuv qoʻshildi."});setF({...f,sold:"",off:"",price:""})};
+  const prods=[...new Set(recs.map(r=>r.p))];
+  const commit=()=>{if(!recs.length)return;const cs=recsToComms(recs,ex,unit,Date.now().toString(36));onAdd(cs,{recs,ex,unit});setRecs([]);setMsg({t:"ok",m:`${cs.length} ta mahsulot tahlilga qoʻshildi. Monitoring va Signallar boʻlimida “${EXCH[ex].short}” birjasi ostida “Yuklangan” belgisi bilan koʻrinadi.`})};
+  const tmpl="Sana;Mahsulot;Ishtirokchi;Taklif (t);Sotilgan (t);Narx (soʻm/t);Jahon narxi (USD/t)\n2026-10-01;Sement M500;Korxona A;300;280;820000;55\n2026-10-01;Sement M500;Korxona B;250;250;815000;55";
+  return html`<div class="stack">
+    <div class="panel"><h2>Maʼlumot qoʻshish</h2>
+      <p class="sub">Oʻz maʼlumotlaringizni Excel/CSV fayl orqali yuklang yoki qoʻlda kiriting. Ular demo va real maʼlumotlar bilan bir xil algoritm orqali tahlil qilinadi: monitoring, sana-matritsa, kartel xavfi indeksi va signallar.</p>
+      <div class="grid2">
+        <div class="stack" style=${{gap:"10px"}}>
+          <h3>1. Fayl yuklash</h3>
+          <input id="u-file" type="file" accept=".xlsx,.xls,.csv,.txt" onChange=${onFile} disabled=${busy}/>
+          <p class="note">Qoʻllab-quvvatlanadi: oddiy jadval (Sana, Mahsulot, Ishtirokchi, Taklif, Sotilgan, Narx, ixtiyoriy Jahon narxi) va UZEXning “Выставление с реализацией” kunlik hisoboti (ruscha sarlavhalar avtomatik taniladi, тыс.сум soʻmga oʻtkaziladi).</p>
+          <details><summary>CSV namunasi</summary><pre class="code">${tmpl}</pre></details>
+          <div class="row"><button class="btn" onClick=${()=>{setRecs(x=>x.concat(sampleRecs()));setMsg({t:"ok",m:"Namuna maʼlumot qoʻshildi: 4 ta korxona, oktabr–noyabr, ichida rejalashtirilgan kelishuv bor."})}}>Namuna maʼlumot bilan sinash</button></div>
+        </div>
+        <form class="stack" style=${{gap:"8px"}} onSubmit=${addManual}>
+          <h3>2. Qoʻlda kiritish</h3>
+          <div class="prm">
+            <div class="field"><label for="m-d">Sana</label><input id="m-d" type="date" min=${DAYS[0]} max=${DAYS[LAST]} value=${f.d} onChange=${e=>setF({...f,d:e.target.value})}/></div>
+            <div class="field"><label for="m-p">Mahsulot</label><input id="m-p" class="inp" value=${f.p} onInput=${e=>setF({...f,p:e.target.value})} placeholder="Masalan: Sement M500"/></div>
+            <div class="field"><label for="m-s">Ishtirokchi</label><input id="m-s" class="inp" value=${f.s} onInput=${e=>setF({...f,s:e.target.value})} placeholder="Sotuvchi nomi"/></div>
+            <div class="field"><label for="m-o">Taklif</label><input id="m-o" class="inp" inputmode="decimal" value=${f.off} onInput=${e=>setF({...f,off:e.target.value})}/></div>
+            <div class="field"><label for="m-v">Sotilgan</label><input id="m-v" class="inp" inputmode="decimal" value=${f.sold} onInput=${e=>setF({...f,sold:e.target.value})}/></div>
+            <div class="field"><label for="m-pr">Narx, soʻm</label><input id="m-pr" class="inp" inputmode="decimal" value=${f.price} onInput=${e=>setF({...f,price:e.target.value})}/></div>
+            <div class="field"><label for="m-w">Jahon narxi, USD (ixtiyoriy)</label><input id="m-w" class="inp" inputmode="decimal" value=${f.w} onInput=${e=>setF({...f,w:e.target.value})}/></div>
+          </div>
+          <div><button class="btn" type="submit">Yozuvni qoʻshish</button></div>
+        </form>
+      </div>
+      ${msg&&html`<div class=${"alert "+(msg.t==="err"?"hi":msg.t==="ok"?"lo":"mid")} style=${{marginTop:"12px"}}>${msg.m}</div>`}
+    </div>
+    <div class="panel"><h3>3. Tekshirish va tahlilga qoʻshish</h3>
+      ${recs.length===0?html`<p class="muted">Hozircha yozuv yoʻq. Fayl yuklang, qoʻlda kiriting yoki namunani sinang.</p>`:html`
+        <p class="sub">${fmt(recs.length)} ta yozuv, ${prods.length} ta mahsulot: ${prods.slice(0,6).join(", ")}${prods.length>6?" …":""}. Eng yirik 12 ta mahsulot va har birida eng yirik 7 ta ishtirokchi alohida olinadi.</p>
+        <div class="row">
+          <div class="field"><label for="u-ex">Birja</label><select id="u-ex" value=${ex} onChange=${e=>setEx(e.target.value)}>${["uzex","uzse","uzrvb","user"].map(k=>html`<option key=${k} value=${k}>${EXCH[k].short}</option>`)}</select></div>
+          <div class="field"><label for="u-un">Oʻlchov birligi</label><select id="u-un" value=${unit} onChange=${e=>setUnit(e.target.value)}>${["t","dona","USD","m³","litr"].map(k=>html`<option key=${k}>${k}</option>`)}</select></div>
+          <button class="btn pri" onClick=${commit}>Tahlilga qoʻshish</button><button class="btn" onClick=${()=>setRecs([])}>Tozalash</button>
+        </div>
+        <div class="tbl" style=${{maxHeight:"300px",marginTop:"10px"}}><table><thead><tr><th>Sana</th><th>Mahsulot</th><th>Ishtirokchi</th><th class="n">Taklif</th><th class="n">Sotilgan</th><th class="n">Narx</th><th class="n">Jahon</th></tr></thead><tbody>
+          ${recs.slice(0,200).map((r,k)=>html`<tr key=${k}><td>${fmtD(r.d)}</td><td>${r.p}</td><td>${r.s}</td><td class="n">${fmt(r.off,1)}</td><td class="n">${fmt(r.sold,1)}</td><td class="n">${fmt(r.price)}</td><td class="n">${r.w?fmt(r.w,1):"—"}</td></tr>`)}
+        </tbody></table></div>${recs.length>200&&html`<p class="note">Birinchi 200 ta yozuv koʻrsatilgan.</p>`}`}
+    </div>
+    ${userSets.length>0&&html`<div class="panel"><h3>Tahlilga qoʻshilgan maʼlumotlar</h3><div class="tbl"><table><thead><tr><th>Mahsulot</th><th>Birja</th><th class="n">Ishtirokchilar</th><th>Davr</th><th></th></tr></thead><tbody>
+      ${userSets.map(c=>html`<tr key=${c.id}><td>${c.name}</td><td>${EXCH[c.ex].short}</td><td class="n">${c.sellers.length}</td><td>${fmtD(DAYS[c.first])} – ${fmtD(DAYS[c.last])}</td><td><button class="btn sm" onClick=${()=>onRemove(c.id)}>Olib tashlash</button></td></tr>`)}
+    </tbody></table></div><p class="note" style=${{marginTop:"8px"}}>Yuklangan maʼlumotlar faqat shu brauzerda saqlanadi va boshqa foydalanuvchilarga koʻrinmaydi.</p></div>`}
+  </div>`;
+}
+
+/* ---------- 6. Integratsiyalar ---------- */
+function Integr({vis,analyses,preset}){
+  const demo=D.comm.filter(c=>c.src==="demo");
+  const [cid,setCid]=useState("sement"); const [sys,setSys]=useState(null);
+  useEffect(()=>{if(preset&&preset.tab==="integratsiya"&&preset.cid){setCid(preset.cid);setSys("all")}},[preset]);
+  const c=CBY[cid]; const a=c&&analyses[c.id][Math.min(LAST,c.last)];
+  const g=c&&a?govCheck(c,a):null;
+  const exStat=k=>{const n=D.comm.filter(x=>x.ex===k);return `${n.length} ta instrument (${[...new Set(n.map(x=>SRC[x.src]))].join(", ")})`};
+  return html`<div class="stack">
+    <div class="panel"><h2>Birjalar</h2><p class="sub">Tizim Oʻzbekistondagi uchta birjaning ochiq maʼlumotlarini bitta modelga keltiradi. Raqobat toʻgʻrisidagi qonun “tovar yoki moliya bozori”ni qamraydi, shuning uchun fond va valyuta birjalari ham skrining qilinadi.</p>
+      <div class="tbl"><table><thead><tr><th>Birja</th><th>Bozor</th><th>Ochiq maʼlumotlar</th><th>Prototipda</th><th>Holat</th></tr></thead><tbody>
+        ${["uzex","uzse","uzrvb"].map(k=>html`<tr key=${k}><td><b>${EXCH[k].short}</b><div class="muted" style=${{fontSize:"12px",whiteSpace:"normal"}}>${EXCH[k].name}</div></td><td>${EXCH[k].mkt}</td><td><a class="lnk" href=${EXCH[k].url} target="_blank" rel="noopener">${EXCH[k].urlT}</a></td><td>${exStat(k)}</td><td><span class=${"src "+(k==="uzex"?"real":"demo")}>${k==="uzex"?"Real fayl + demo":"Demo"}</span></td></tr>`)}
+      </tbody></table></div>
+      <div style=${{marginTop:"10px"}}><${Assume}>fond va valyuta birjasi instrumentlari, ishtirokchilari va narxlari toʻqima. Real ulanishda ochiq maʼlumotlar sahifasidan kunlik yuklab olish yoki API ishlatiladi.<//></div>
+    </div>
+    <div class="panel"><h2>Davlat axborot tizimlari bilan integratsiya</h2><p class="sub">Birja maʼlumoti signal beradi, davlat tizimlari esa uni tasdiqlaydi yoki rad etadi. Prototipda ulanishlar <b>demo (mock)</b> rejimida: javoblar sintetik va faqat demo instrumentlar uchun chiqadi.</p>
+      <div class="cards3">${GOV.map(x=>html`<div key=${x.k} class="gcard"><div class="row" style=${{justifyContent:"space-between",alignItems:"baseline"}}><h3 style=${{margin:0}}>${x.name}</h3><span class="src demo">demo</span></div>
+        <div><span class="muted">Maʼlumot:</span> ${x.data}</div><div><span class="muted">Tahlilga hissasi:</span> ${x.use}</div></div>`)}</div>
+    </div>
+    <div class="panel"><h3>Sinov soʻrovi (demo)</h3>
+      <div class="row"><div class="field"><label for="g-c">Instrument</label><select id="g-c" value=${cid} onChange=${e=>{setCid(e.target.value);setSys(null)}}>${demo.map(x=>html`<option key=${x.id} value=${x.id}>${x.name} · ${EXCH[x.ex].short}</option>`)}</select></div>
+        <button class="btn pri" onClick=${()=>setSys("all")}>Soliq, bojxona va reyestrga soʻrov yuborish</button></div>
+      ${sys&&g&&!g.real&&html`<div class="stack" style=${{gap:"8px",marginTop:"12px"}}>
+        <div class="muted">${fmtD(a.date)} holatiga: shubhali ishtirokchilar ${a.sus.length?a.sus.map(x=>x.name).join(", "):"yoʻq"}.</div>
+        <pre class="code">${JSON.stringify({soʻrov:{instrument:c.name,sana:a.date,ishtirokchilar:a.sus.map(x=>x.name)},soliq:g.soliq,bojxona:g.bojxona,reyestr:g.reyestr,affillanganlik:!!g.linked},null,2)}</pre>
+        ${g.linked&&html`<div class="alert hi">Reyestr javobi shubhali ishtirokchilar bogʻliqligini koʻrsatmoqda: bu shaxslar guruhi (10-modda) yoki kelishuv ehtimolini oshiradi va xabarnomaga kiritiladi.</div>`}
+      </div>`}
+    </div>
+    ${REAL&&html`<${RealMonthly}/>`}
+  </div>`;
+}
+function RealMonthly(){
+  const [k,setK]=useState(0); const x=REAL.monthly[k];
+  const ms=x.months; const g=ms.length>1&&ms[0].price?ms[ms.length-1].price/ms[0].price-1:null;
+  return html`<div class="panel"><h2>Real UZEX maʼlumotlari: 2026-yil yanvar–sentabr</h2>
+    <p class="sub">Yuklangan oylik hisobotdan (ichki shartnomalar). Bozor konsentratsiyasi Herfindahl–Hirschman indeksi (HHI) bilan oʻlchanadi: 2500 dan yuqori qiymat yuqori konsentratsiyani bildiradi. Bu skrining koʻrsatkichi, ayblov emas.</p>
+    <div class="row" style=${{gap:"6px",marginBottom:"10px"}}>${REAL.monthly.map((m,j)=>html`<button key=${j} class="btn sm" aria-pressed=${j===k} onClick=${()=>setK(j)}>${m.name}</button>`)}</div>
+    <div class="kpis"><${Kpi} l="Narx oʻzgarishi (yanvar → sentabr)" v=${pct(g)} cls=${g>.1?"up":""}/><${Kpi} l="HHI (sentabr)" v=${fmt(ms[ms.length-1].hhi)} cls=${ms[ms.length-1].hhi>2500?"up":""} d=${ms[ms.length-1].hhi>2500?"yuqori konsentratsiya":ms[ms.length-1].hhi>1500?"oʻrtacha konsentratsiya":"past konsentratsiya"}/><${Kpi} l="Eng yirik sotuvchi ulushi (sentabr)" v=${pct(ms[ms.length-1].topShare,1,false)} d=${ms[ms.length-1].top}/></div>
+    <div class="tbl" style=${{marginTop:"10px"}}><table><thead><tr><th>Oy</th><th class="n">Qoʻyilgan, t</th><th class="n">Sotilgan, t</th><th class="n">Sotilish darajasi</th><th class="n">Boshlangʻich narx</th><th class="n">Oʻrtacha narx, soʻm/t</th><th class="n">Boshlangʻichga nisbatan</th><th class="n">Oyma-oy</th><th class="n">Sotuvchilar</th><th class="n">HHI</th><th>Eng yirik sotuvchi</th></tr></thead><tbody>
+      ${ms.map((m,j)=>{const pv=j?ms[j-1].price:null;return html`<tr key=${m.m}><td>${MONTHS[m.m-1]}</td><td class="n">${fmt(m.off)}</td><td class="n">${fmt(m.sold)}</td><td class="n">${pct(m.off?m.sold/m.off:null,0,false)}</td><td class="n">${fmt(m.start)}</td><td class="n">${fmt(m.price)}</td><td class="n">${pct(m.start&&m.price?m.price/m.start-1:null)}</td><td class=${"n "+(pv&&m.price/pv-1>.05?"up":"")}>${pct(pv&&m.price?m.price/pv-1:null)}</td><td class="n">${m.n}</td><td class=${"n "+(m.hhi>2500?"up":"")}>${fmt(m.hhi)}</td><td style=${{whiteSpace:"normal",minWidth:"180px"}}>${m.top} (${pct(m.topShare,0,false)})</td></tr>`})}
+    </tbody></table></div>
+    <p class="note" style=${{marginTop:"8px"}}>Manba: foydalanuvchi yuklagan UZEX “По месяцам 2026” hisoboti. Litr va boshqa birliklar hisobotdagi koeffitsient orqali tonnaga oʻtkazilgan.</p></div>`;
+}
+
+/* ---------- 7. Huquqiy asos ---------- */
+function Law(){
+  const map=[
+    ["Narxlar bir xilligi, parallel narx harakati","19-modda 2-qism: narxlarni sunʼiy ravishda belgilash yoki saqlab turish; 4-modda: muvofiqlashtirilgan harakatlar taʼrifi","Raqobatchilar kelishmasdan ham bir-birining harakatini bilib, bir xil narx siyosatini yuritishi muvofiqlashtirilgan harakat hisoblanadi."],
+    ["Bazaga (jahon narxiga) nisbatan ortiqcha oʻsish, paritetdan tafovut","19-modda 2-qism: erkin bozor narxlarining qaror topishiga toʻsqinlik qilish; birjalarda narxlarni oshirish; 29-modda: birja narxlarining keskin oshishi","Narx tashqi bozor, kurs, mavsum va xomashyo omillari bilan asoslanmagan holda oshsa, kartel ehtimolini koʻrsatadi."],
+    ["Taklif hajmining qisqarishi","19-modda 2-qism: taklif hajmini sunʼiy ravishda oʻzgartirish maqsadida ishlab chiqarish hajmlarini kelishib olish; 29-modda: mahsulotni kam hajmda qoʻyish, sotilmagan qismini takroran qoʻymaslik","Hajmni birgalikda kamaytirish narxni sunʼiy oshirish vositasi."],
+    ["Lot ichida narx sakrashi (70/30 namuna ssenariysi)","19-modda 2-qism: birjalarda narxlarni oshirish; 29-modda: birja savdolari jarayoniga taʼsir koʻrsatish, joriy birja narxlarining keskin oshishi","Bir nechta ishtirokchida takrorlansa, muvofiqlashtirilgan harakat belgisi sifatida baholanadi."],
+    ["Fond va valyuta birjasidagi kelishilgan kotirovkalar","19-modda: “tovar yoki moliya bozorida” kelishuvlar va muvofiqlashtirilgan harakatlar taqiqi","Moliya bozori ham 19-modda doirasida. Qimmatli qogʻozlar bozoridagi manipulyatsiya alohida qonunchilik bilan ham tartibga solinadi."],
+    ["Shubhali ishtirokchilar bogʻliqligi (reyestr)","10-modda: shaxslar guruhi","Bitta shaxslar guruhiga kiruvchi subyektlar bir subyekt sifatida baholanishi mumkin."],
+  ];
+  return html`<div class="stack">
+    <div class="panel"><h2>Huquqiy asos</h2>
+      <p class="sub">Oʻzbekiston Respublikasining “Raqobat toʻgʻrisida”gi Qonuni, 2023-yil 3-iyul, OʻRQ-850-son (2026-yil 21-apreldagi oʻzgartishlar bilan). Iqtiboslar loyiha fayllaridagi qonun matnidan olingan. Har bir signal kartochkasida tegishli modda matni signal yonida koʻrsatiladi.</p>
+      <h3>19-modda. Raqobatga qarshi kelishuvlarni va muvofiqlashtirilgan harakatlarni taqiqlash</h3>
+      <div class="stack" style=${{gap:"10px"}}>
+      <blockquote class="quote">Tovar yoki moliya bozorida ikki va undan ortiq tarafning raqobatni cheklashga yoki isteʼmolchilarning huquqlari va qonuniy manfaatlariga zarar yetkazilishiga olib keladigan yoxud olib kelishi mumkin boʻlgan, bitta yoki bir nechta hujjatda aks ettirilgan yozma shakldagi shartlashuvi, shuningdek ogʻzaki shakldagi shartlashuvi raqobatga qarshi kelishuvdir. <span class="muted">(1-qism)</span></blockquote>
+      <blockquote class="quote">Raqobatlashayotgan xoʻjalik yurituvchi subyektlar, shu jumladan potensial raqobatchilar oʻrtasidagi raqobatni cheklashga va (yoki) isteʼmolchilarning huquqlari va qonuniy manfaatlariga zarar yetkazilishiga olib keladigan hamda quyidagilarga qaratilgan raqobatga qarshi kelishuvlar va muvofiqlashtirilgan harakatlar taqiqlanadi hamda oʻz-oʻzidan haqiqiy emas deb topiladi:
+        <ul class="m" style=${{marginTop:"6px"}}>
+          <li><mark>narxlarni (tariflarni), chegirmalarni, ustamalarni, qoʻshimcha toʻlovlarni yoki ustama narxlarni sunʼiy ravishda belgilash yoki saqlab turish, erkin bozor narxlarining qaror topishiga toʻsqinlik qilish;</mark></li>
+          <li><mark>taklif hajmini sunʼiy ravishda oʻzgartirish maqsadida ishlab chiqarish hajmlarini kelishib olish</mark>, tovarlarni ishlab chiqarishni iqtisodiy yoki texnologik jihatdan asossiz ravishda kamaytirish va (yoki) tugatish yoxud texnologiyalar va investitsiyalarni cheklashni kelishib olish;</li>
+          <li>eng yaxshi takliflarni tanlashda, tenderlarda, auksionlarda, <mark>birjalarda va boshqa savdolarda</mark> (bundan buyon matnda savdolar deb yuritiladi) <mark>narxlarni oshirish, pasaytirish yoki saqlab turish;</mark></li>
+          <li>tovar yoki moliya bozorini hududiy prinsip boʻyicha, realizatsiya qilish yoki xaridlar hajmi boʻyicha, tovarlarning xillari boʻyicha yoxud tovarlarni sotuvchilar yoki sotib oluvchilar, tovar buyurtmachilari doirasi boʻyicha boʻlib olish yoxud mahsulot sotiladigan bozorlar ustidan nazorat oʻrnatish; …</li>
+        </ul><span class="muted">(2-qism, qisqartirilgan)</span></blockquote>
+      <blockquote class="quote">Raqobatga qarshi kelishuvlarni va muvofiqlashtirilgan harakatlarni aniqlash tartibi Oʻzbekiston Respublikasi Vazirlar Mahkamasi tomonidan belgilanadi. <span class="muted">(oxirgi qism)</span></blockquote>
+      <p class="note">Istisno: kelishuvlar ishlab chiqarishni takomillashtirish, texnika taraqqiyoti, innovatsiyalar, hajmlarni koʻpaytirish yoki tovarlarning jahon bozoridagi raqobatbardoshligini oshirishga qaratilgan boʻlsa, 19-modda taqiqlari tatbiq etilmaydi. Tekshiruvda bu asoslar hisobga olinadi.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>4-modda. Muvofiqlashtirilgan harakatlar</h3><blockquote class="quote">ikki yoki undan ortiq xoʻjalik yurituvchi subyektlarning ulardan har birining manfaatlarini qanoatlantiradigan, birining harakatlari boshqasiga maʼlum boʻlgan yoki ulardan har birining harakatlaridan kelib chiqqan holda bajariladigan, raqobatni cheklaydigan yoxud cheklashga … olib kelishi mumkin boʻlgan <mark>oʻzaro kelishilmagan harakatlari</mark></blockquote>
+        <p class="note" style=${{marginTop:"8px"}}>Shu sababli yozma kelishuv topilmasa ham, parallel narx harakati va narxlar bir xilligi dalil sifatida ahamiyatli.</p></div>
+      <div class="panel"><h3>29-modda. Birja savdolarida taqiqlar (koʻchirma)</h3><blockquote class="quote">Birja savdolarini oʻtkazish chogʻida … taqiqlanadi: <mark>birja savdolari ishtirokchilarining muvofiqlashtirilgan harakatlari natijasida joriy birja narxlarining keskin oshishiga yoki qatʼiy belgilanishiga olib keladigan harakatlar</mark>; … yuqori likvidli va (yoki) monopol mahsulotni … kam hajmda yoxud muvofiq boʻlmagan hajmda qoʻyish; … birja savdolarida realizatsiya qilinmagan … mahsulotlarning bir qismini takroran savdolarga qoʻymaslik.</blockquote></div>
+      <div class="panel"><h3>42-modda. Moliyaviy sanksiyalar</h3><blockquote class="quote">raqobatga qarshi kelishuvlar tuzganlik, muvofiqlashtirilgan harakatlarni sodir etganlik … uchun … xoʻjalik yurituvchi subyektlarga — … <mark>tovarni realizatsiya qilishdan olingan tushumi summasining 5 foizi miqdorida</mark> (buzilish davrida, biroq oxirgi uch yildan ortiq boʻlmagan davrda).</blockquote></div>
+      <div class="panel"><h3>20-modda. Javobgarlikdan ozod qilish</h3><blockquote class="quote">… vakolatli davlat organiga <mark>birinchi boʻlib ixtiyoriy ravishda ariza bilan murojaat qilgan</mark> … xoʻjalik yurituvchi subyekt … tegishincha maʼmuriy va moliyaviy javobgarlikdan ozod qilinadi.</blockquote>
+        <p class="note" style=${{marginTop:"8px"}}>Signal ishtirokchilarga yuborilganda bu norma haqida eslatish kartel aʼzolarini ixtiyoriy murojaatga undaydi.</p></div>
+    </div>
+    <div class="panel"><h3>Signal turlari va huquqiy normalar</h3><div class="tbl"><table><thead><tr><th>Aniqlangan belgi</th><th>Norma</th><th>Izoh</th></tr></thead><tbody>
+      ${map.map((r,k)=>html`<tr key=${k}><td style=${{whiteSpace:"normal",minWidth:"180px"}}><b>${r[0]}</b></td><td style=${{whiteSpace:"normal",minWidth:"260px"}}>${r[1]}</td><td style=${{whiteSpace:"normal",minWidth:"220px"}} class="muted">${r[2]}</td></tr>`)}
+    </tbody></table></div>
+    <p class="note" style=${{marginTop:"10px"}}>Tizim signali skrining natijasi hisoblanadi va huquqbuzarlik isboti emas. Yakuniy qaror Qoʻmita tomonidan ish qoʻzgʻatilib, dalillar oʻrganilgandan soʻng qabul qilinadi.</p></div>
+  </div>`;
+}
+
+/* ---------- 8. Metodika va keyingi qadamlar ---------- */
+function Method({P}){
+  return html`<div class="stack">
+    <div class="panel"><h2>Kartel xavfi indeksi oddiy tilda</h2>
+      <ol class="m">
+        <li><b>Narxlar juda bir xil boʻlib qoldimi?</b> Raqobatda sotuvchilar narxi bir-biridan farq qiladi. Farq birdan yoʻqolsa, bu kelishuv belgisi.</li>
+        <li><b>Narxlar bir kunda, bir xil qadam bilan oʻzgaryaptimi?</b> Bir nechta sotuvchi narxni bir vaqtda bir xil foizga oshirsa, bu parallel harakat.</li>
+        <li><b>Narx asossiz oʻsdimi?</b> Birja narxi jahon narxi (yoki fond va valyuta uchun mos baza), kurs, mavsum va xomashyo narxi bilan solishtiriladi. Faqat tushuntirib boʻlmaydigan qismi hisobga olinadi.</li>
+        <li><b>Narx bazadan qanchalik uzoq?</b> Import paritetidan sezilarli yuqori narx.</li>
+        <li><b>Taklif ataylab kamaytirildimi?</b> Hajm kamayib, narx oshsa.</li>
+        <li><b>Lot ichida narx sakradimi?</b> Hajmning katta qismi sotilgach, qolgani qimmat sotilsa (70/30 namuna ssenariysi).</li>
+      </ol>
+      <p>Har bir savol 0 dan 1 gacha ball oladi. <b>Indeks = 100 × (eng kuchli belgi × 0,5 + barcha belgilarning vaznli yigʻindisi × 0,5)</b>. 45 dan yuqori boʻlsa oʻrta, 65 dan yuqori boʻlsa yuqori xavf. Har bir signal kartochkasida “Indeks qanday hisoblandi?” tugmasi aniq raqamlarni koʻrsatadi.</p>
+    </div>
+    <div class="panel"><h2>Metodika</h2>
+    <p class="sub">Kartel xavfi indeksi xalqaro amaliyotdagi skrining usullariga asoslangan (narxlar dispersiyasi skrini, parallel narx tahlili, struktur sinishlar va tashqi benchmark bilan solishtirish).</p>
+    <div class="tbl"><table style=${{minWidth:"720px"}}><thead><tr><th>Koʻrsatkich</th><th class="n">Vazn</th><th>Hisoblash</th><th>Ball = 1 boʻladi, agar</th></tr></thead><tbody>
+      <tr><td>Narxlar bir xilligi</td><td class="n">0,20</td><td style=${{whiteSpace:"normal"}}>Ishtirokchilar kunlik narxlarining variatsiya koeffitsienti: tahlil oynasi (20 kun) va undan oldingi baza (60 kungacha)</td><td style=${{whiteSpace:"normal"}}>VK 60% va undan koʻp pasaysa</td></tr>
+      <tr><td>Parallel narx harakati</td><td class="n">0,20</td><td style=${{whiteSpace:"normal"}}>Ishtirokchilar kunlik narx oʻzgarishlarining juftlik Pirson korrelyatsiyasi oʻrtachasi</td><td style=${{whiteSpace:"normal"}}>r ≥ 0,8</td></tr>
+      <tr><td>Ortiqcha oʻsish</td><td class="n">0,20</td><td style=${{whiteSpace:"normal"}}>Birja narxi oʻsishi − kutilgan oʻsish. Kutilgan oʻsish = baza oʻsishi (kurs bilan), xomashyo ulushi boʻyicha tuzatish va mavsumiy omil</td><td style=${{whiteSpace:"normal"}}>farq ≥ 12 foiz punkt</td></tr>
+      <tr><td>Bazadan tafovut</td><td class="n">0,15</td><td style=${{whiteSpace:"normal"}}>Soʻnggi kunlardagi birja narxi / taqqoslash bazasi − 1</td><td style=${{whiteSpace:"normal"}}>tafovut ≥ ${P.gapThr}%</td></tr>
+      <tr><td>Taklif qisqarishi</td><td class="n">0,10</td><td style=${{whiteSpace:"normal"}}>Savdoga qoʻyilgan hajm: oyna va baza; narx oʻsmasa ball 0,4 ga koʻpaytiriladi</td><td style=${{whiteSpace:"normal"}}>hajm 40% ga kamaysa</td></tr>
+      <tr><td>Lot ichida narx sakrashi (70/30 namuna)</td><td class="n">0,15</td><td style=${{whiteSpace:"normal"}}>Oynadagi signal berilgan lotlar soni (≥ ${P.shareThr}% sotilgach ≥ ${P.jumpThr}% sakrash)</td><td style=${{whiteSpace:"normal"}}>6 va undan koʻp lot</td></tr>
+    </tbody></table></div>
+    <h3 style=${{marginTop:"14px"}}>Yolgʻon signallarni kamaytirish</h3>
+    <ul class="m">
+      <li><b>Valyuta kursi:</b> jahon narxi MB kursi boʻyicha soʻmga oʻtkaziladi, shuning uchun kurs oʻzgarishidan kelib chiqqan oʻsish kartel deb hisoblanmaydi.</li>
+      <li><b>Xomashyo narxi:</b> har bir mahsulot uchun xomashyo ulushi (masalan, shakar uchun xom shakar 70%, paxta yogʻi uchun chigit 65%) va uning narx indeksi hisobga olinadi. Paxta yogʻi namunasi shuni koʻrsatadi: narx oshgan, lekin chigit va jahon narxi ham oshgani uchun signal chiqmaydi.</li>
+      <li><b>Mavsumiylik:</b> qurilish mavsumida sement, yozda benzin kabi mavsumiy oʻzgarishlar oyma-oy koeffitsient bilan chiqariladi.</li>
+      <li><b>Kamida ikki belgi:</b> yuqori xavf odatda bir nechta belgi birga kelganda chiqadi; bitta belgi faqat oʻrta xavf beradi.</li>
+      <li><b>Kam maʼlumot:</b> tahlil oynasi 15 savdo kunidan qisqa boʻlsa (masalan, sentabrdagi 15 kunlik real fayl), “Yuqori xavf” berilmaydi, eng koʻpi “Oʻrta”.</li>
+      <li><b>Qayta aloqa:</b> “Asossiz, yopildi” deb belgilangan signallar kelajakda chegaralarni kalibrlash uchun ishlatiladi.</li>
+    </ul>
+    <p class="note" style=${{marginTop:"8px"}}>Filtrlarni Signallar boʻlimidagi “Chegaralar va filtrlar” orqali yoqib-oʻchirib, natija qanday oʻzgarishini koʻrish mumkin.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>Maʼlumotlar</h3><ul class="m">
+        <li>Davr: ${fmtD(DAYS[0])} – ${fmtD(DAYS[LAST])}, ${DAYS.length} savdo kuni.</li>
+        <li><b>Demo (sintetik):</b> UZEXda 7 ta tovar, Toshkent RFBda 2 ta va UzRVBda 1 ta instrument. Nomlar toʻqima.</li>
+        <li><b>Real:</b> foydalanuvchi yuklagan UZEX hisobotlari: 02–21.09.2026 kunlik (${REAL?REAL.daily.length:0} ta mahsulot) va 2026-yil yanvar–sentabr oylik.</li>
+        <li><b>Yuklangan:</b> “Maʼlumot qoʻshish” boʻlimi orqali Excel/CSV yoki qoʻlda.</li>
+        <li>Joylashtirilgan demo holatlar: Sement M400 (14-sentabrdan narxni bir xil qadamda oshirish), Oq shakar (jahon narxi tushganda ichki narx oʻsadi), Armatura (lot ichida sakrashlar), Polietilen (taklif qisqarishi), «Yoʻl Qurilish» obligatsiyasi va USD/UZS (kelishilgan kotirovkalar). Nazorat holati: Paxta yogʻi.</li>
+      </ul></div>
+      <div class="panel"><h3>Keyingi qadamlar</h3><ol class="m">
+        <li><b>API ulanishlar:</b> UZEX, Toshkent RFB va UzRVB ochiq maʼlumotlarini kunlik avtomatik yuklash (hozir fayl orqali).</li>
+        <li><b>74 ta mahsulotga kengaytirish:</b> UZEXdagi barcha mahsulotlar uchun bir xil indikatorlar; mahsulot guruhlari boʻyicha mavsum va xomashyo koeffitsientlari.</li>
+        <li><b>Qoʻmita integratsiyasi:</b> xabarnomalarni ish yuritish tizimiga avtomatik yuborish va natijani qaytarib olish.</li>
+        <li><b>Davlat tizimlari:</b> Soliq (e-faktura), Bojxona (import narxlari), reyestr (affillanganlik), MB kursi va statistika indekslarini real ulash.</li>
+        <li><b>Mashinaviy oʻrganish:</b> Qoʻmitaning yakunlangan ishlari asosida model (gradient boosting, Isolation Forest) va chegaralarni kalibrlash; xulosa matnini LLM bilan kengaytirish.</li>
+      </ol></div>
+    </div></div>`;
+}
+
+/* ---------- Demo ssenariy ---------- */
+function Tour({step,setStep,go,journal}){
+  const fh=journal.filter(j=>j.cid==="sement"&&j.type==="kartel"&&j.level==="hi").sort((a,b)=>a.i-b.i)[0];
+  const S=[
+    {t:"Monitoring: narx oʻsishi",d:"Sement M400, 01.09–30.11. Birja narxi taxminan +31% oshgan. Sana-matritsada 4 ta sotuvchi narxi deyarli bir xil ekani koʻrinadi.",run:()=>go("monitoring",{cid:"sement",i0:dIdx("2026-09-01"),i1:LAST})},
+    {t:"Avtomatik signal",d:`Tizim ${fh?fmtD(DAYS[fh.i]):"sentabr oxirida"} kuni kartel xavfi indeksini yuqori deb baholadi. Bu kuni hali hech kim shikoyat qilmagan.`,run:()=>go("signallar",{day:fh?fh.i:LAST,cid:"sement"})},
+    {t:"Signal tafsilotlari",d:"30.11 holati: narxlar bir xilligi, parallel harakat, paritetdan tafovut. “Indeks qanday hisoblandi?” raqamlarni ochib beradi, modda matni signal yonida.",run:()=>go("signallar",{day:LAST,cid:"sement"})},
+    {t:"Jahon bozori bilan solishtirish",d:"Jahon narxi deyarli oʻzgarmagan, ichki narx paritetdan ~25% yuqori. Kurs, mavsum va xomashyo omillari buni tushuntirmaydi.",run:()=>go("jahon",{cid:"sement"})},
+    {t:"Davlat tizimlaridan tekshiruv",d:"Soliq, bojxona va reyestrga sinov soʻrovi (demo): shubhali sotuvchilar bitta benefitsiar orqali bogʻliq.",run:()=>go("integratsiya",{cid:"sement"})},
+    {t:"Huquqiy asos",d:"19-modda 2-qism, 4-modda va 29-modda. Sanksiya: tushumning 5% (42-modda).",run:()=>go("huquq")},
+    {t:"Qoʻmitaga xabarnoma",d:"Tayyor xabarnoma loyihasi: belgilar, ishtirokchilar, zarar, huquqiy asos. Nusxalab yuboriladi va holati belgilanadi.",run:()=>go("signallar",{day:LAST,cid:"sement",letter:true})},
+  ];
+  useEffect(()=>{S[step].run()},[step]);
+  const s=S[step];
+  return html`<div class="tour" role="dialog" aria-label="Demo ssenariy">
+    <div class="row" style=${{justifyContent:"space-between",alignItems:"center",gap:"8px"}}><span class="muted" style=${{fontSize:"12px"}}>Demo ssenariy: ${step+1} / ${S.length}</span><button class="btn sm" onClick=${()=>setStep(null)}>Yopish</button></div>
+    <h3 style=${{margin:"4px 0"}}>${s.t}</h3><p style=${{margin:"0 0 10px"}}>${s.d}</p>
+    <div class="row" style=${{gap:"8px"}}><button class="btn sm" disabled=${step===0} onClick=${()=>setStep(step-1)}>Oldingi</button>${step<S.length-1?html`<button class="btn sm pri" onClick=${()=>setStep(step+1)}>Keyingi</button>`:html`<button class="btn sm pri" onClick=${()=>setStep(null)}>Tugatish</button>`}</div>
+  </div>`;
+}
+
+/* ---------- Ilova ---------- */
+const TABS=[["monitoring","Monitoring"],["signallar","Signallar / Ogohlantirishlar"],["jahon","Jahon narxlari"],["lot","Lot ichida narx sakrashi (70/30 namuna ssenariysi)"],["qoshish","Maʼlumot qoʻshish"],["integratsiya","Integratsiyalar"],["huquq","Huquqiy asos"],["metodika","Metodika va keyingi qadamlar"]];
+function store(k,v){try{if(v===undefined){const x=localStorage.getItem(k);return x?JSON.parse(x):null}localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}}
+(function restoreUser(){const sets=store("uzex-user3")||[];sets.forEach(s=>{try{recsToComms(s.recs,s.ex,s.unit,s.tag).forEach(c=>{c.setTag=s.tag;D.comm.push(c)})}catch(_){}});reindex()})();
+function App(){
+  const initTab=()=>{const h=(location.hash||"").slice(1);return TABS.some(t=>t[0]===h)?h:"signallar"};
+  const [tab,setTab]=useState(initTab);
+  const [P,setP]=useState(()=>({...DEF_P,...(store("uzex-p")||{})}));
+  const [status,setSt]=useState(()=>store("uzex-st")||{});
+  const [day,setDay]=useState(LAST); const [focus,setFocus]=useState(null); const [lotFocus,setLotFocus]=useState(null);
+  const [ex,setEx]=useState("all"); const [ver,setVer]=useState(0); const [preset,setPreset]=useState(null); const [letterReq,setLetterReq]=useState(0); const [tour,setTour]=useState(null);
+  useEffect(()=>{store("uzex-p",P)},[P]);
+  useEffect(()=>{const f=()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))setTab(h)};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
+  const setStatus=(id,v)=>setSt(s=>{const n={...s,[id]:v};store("uzex-st",n);return n});
+  const vis=useMemo(()=>D.comm.filter(c=>ex==="all"||c.ex===ex),[ex,ver]);
+  const flagged=useMemo(()=>D.lots.filter(l=>isFlag(l,P)),[P.shareThr,P.jumpThr]);
+  const analyses=useMemo(()=>{const o={};D.comm.forEach(c=>{const fl=flagged.filter(l=>l.c===c.id);const arr=DAYS.map((_,i)=>i<=c.last?analyze(c,i,P,fl):null);for(let i=c.last+1;i<DAYS.length;i++)arr[i]=arr[c.last];o[c.id]=arr});return o},[flagged,P.mid,P.high,P.gapThr,P.season,P.cost,ver]);
+  const journal=useMemo(()=>{const out=[];
+    D.comm.forEach(c=>{let cur=0,low=0;for(let i=0;i<=c.last;i++){const a=analyses[c.id][i];if(!a)continue;const L=a.level==="hi"?2:a.level==="mid"?1:0;
+      if(L>cur){const top=IND.map(x=>[x,a.sc[x.k]]).filter(x=>x[1]>=.5).sort((x,y)=>y[1]-x[1]).map(x=>x[0].name.split(" (")[0].toLowerCase());
+        out.push({id:`KS-${DAYS[i].replace(/-/g,"")}-${c.id}`,i,cid:c.id,type:"kartel",level:a.level,v:a.score,det:top.length?top.join(", "):"bir nechta oʻrtacha belgi"});cur=L;low=0}
+      else if(L===0){if(++low>=5)cur=0}else low=0}});
+    const g={};flagged.forEach(l=>{const k=l.c+"|"+l.s+"|"+l.d;(g[k]=g[k]||[]).push(l)});
+    Object.values(g).forEach(ls=>{const l=ls[0],c=CBY[l.c];out.push({id:"LT-"+l.id,lotId:l.id,i:l.d,cid:c.id,type:"lot",level:"mid",v:Math.max(...ls.map(lotJump)),det:`${c.sellers[l.s]}: ${ls.length} ta lot, qolgan ${fmt(sum(ls.map(x=>x.t[1].q)))} t qimmatroq sotilgan`})});
+    return out.sort((a,b)=>b.i-a.i||(a.type>b.type?1:-1))},[analyses,flagged]);
+  const go=(t,o={})=>{setTab(t);try{history.replaceState(null,"","#"+t)}catch(_){location.hash=t}
+    if(o.cid&&CBY[o.cid]&&ex!=="all"&&CBY[o.cid].ex!==ex) setEx("all");
+    if(t==="signallar"){if(o.day!=null)setDay(o.day);setFocus(o.cid||null);if(o.letter)setLetterReq(n=>n+1)}
+    if(t==="lot"){setLotFocus(o.lot||null);setFocus(o.cid||null)}
+    if(t==="monitoring"||t==="jahon"||t==="integratsiya") setPreset({tab:t,...o,n:Date.now()});
+    if(t!=="signallar") scrollTo(0,0)};
+  const addUser=(cs,meta)=>{const tag=cs[0]?cs[0].id.split("_")[1]:"x";cs.forEach(c=>{c.setTag=tag;D.comm.push(c)});reindex();
+    const sets=store("uzex-user3")||[];sets.push({tag,recs:meta.recs,ex:meta.ex,unit:meta.unit});store("uzex-user3",sets);setVer(v=>v+1)};
+  const removeUser=id=>{const c=CBY[id];const k=D.comm.indexOf(c);if(k>=0)D.comm.splice(k,1);delete CBY[id];
+    if(c&&c.setTag&&!D.comm.some(x=>x.setTag===c.setTag)){store("uzex-user3",(store("uzex-user3")||[]).filter(s=>s.tag!==c.setTag))}setVer(v=>v+1)};
+  const hiNow=vis.filter(c=>analyses[c.id][LAST]&&analyses[c.id][LAST].level==="hi").length;
+  return html`<${React.Fragment}>
+    <header class="top gut"><div class="wrap">
+      <div class="brand"><div class="mark">KS</div><div><h1>Birja kartel skriningi</h1><p>Narx til biriktirishini aniqlash · UZEX, Toshkent RFB, UzRVB · Raqobatga zid harakatlarga qarshi kurash xodimi uchun</p></div></div>
+      <div class="hdr-meta">
+        <label class="exsel"><span>Birja</span><select id="ex-sel" value=${ex} onChange=${e=>setEx(e.target.value)}><option value="all">Barcha birjalar</option>${["uzex","uzse","uzrvb","user"].map(k=>html`<option key=${k} value=${k}>${EXCH[k].short}</option>`)}</select></label>
+        <button class="btn pri sm" onClick=${()=>setTour(0)}>Demo ssenariy</button>
+        <span class="chip warn">Demo + real + yuklangan</span><span class="chip">Oxirgi savdo kuni <b>${fmtD(DAYS[LAST])}</b></span>
+      </div>
+    </div></header>
+    <nav class="tabs gut" aria-label="Boʻlimlar"><div class="wrap" role="tablist">${TABS.map(([k,t])=>html`<button key=${k} role="tab" aria-selected=${tab===k} onClick=${()=>go(k)}>${t}${k==="signallar"&&hiNow>0&&html`<span class="cnt">${hiNow}</span>`}</button>`)}</div></nav>
+    <main class="gut"><div class="wrap">
+      ${tab==="monitoring"&&html`<${Monitoring} analyses=${analyses} go=${go} vis=${vis} preset=${preset}/>`}
+      ${tab==="signallar"&&html`<${Signals} P=${P} setP=${setP} analyses=${analyses} journal=${journal} status=${status} setStatus=${setStatus} day=${day} setDay=${setDay} focus=${focus} go=${go} vis=${vis} letterReq=${letterReq}/>`}
+      ${tab==="jahon"&&html`<${World} P=${P} analyses=${analyses} vis=${vis} preset=${preset}/>`}
+      ${tab==="lot"&&html`<${Lots} P=${P} setP=${setP} flagged=${flagged} lotFocus=${lotFocus} cidFocus=${focus} vis=${vis}/>`}
+      ${tab==="qoshish"&&html`<${Upload} onAdd=${addUser} onRemove=${removeUser} userSets=${D.comm.filter(c=>c.src==="user")}/>`}
+      ${tab==="integratsiya"&&html`<${Integr} vis=${vis} analyses=${analyses} preset=${preset}/>`}
+      ${tab==="huquq"&&html`<${Law}/>`}
+      ${tab==="metodika"&&html`<${Method} P=${P}/>`}
+    </div></main>
+    ${tour!=null&&html`<${Tour} step=${tour} setStep=${setTour} go=${go} journal=${journal}/>`}
+  <//>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+
+</script>
