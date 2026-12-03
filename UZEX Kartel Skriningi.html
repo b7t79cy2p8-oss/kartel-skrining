@@ -1,0 +1,740 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>UZEX Kartel Skriningi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: operator console. Sticky tab bar, summary first, detail below; tables scroll inside their own frames. */
+:root{
+  --bg:#eef2f4; --panel:#ffffff; --panel-2:#f6f8f9; --ink:#132029; --muted:#586a76; --line:#d9e0e5;
+  --accent:#0a5a68; --accent-ink:#ffffff; --accent-soft:#dcecef;
+  --hi:#b4302a; --hi-bg:#fbe8e6; --mid:#a3600a; --mid-bg:#fdf0d9; --lo:#2b7a4b; --lo-bg:#e3f3e9;
+  --c1:#0a5a68; --c2:#d0612a; --c3:#6a4fb8; --c4:#2d8a57; --c5:#b0336f; --mk:#132029; --par:#8a6d00;
+  --shade:rgba(180,48,42,.08);
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1418; --panel:#151f25; --panel-2:#1a262d; --ink:#e3eaee; --muted:#93a4af; --line:#273640;
+  --accent:#5ec0cf; --accent-ink:#06262c; --accent-soft:#143840;
+  --hi:#ff8577; --hi-bg:#3b1d1a; --mid:#f2b453; --mid-bg:#382a12; --lo:#62cf90; --lo-bg:#15301f;
+  --c1:#5ec0cf; --c2:#f08a55; --c3:#a891f0; --c4:#62cf90; --c5:#ef7bb0; --mk:#e3eaee; --par:#e0c050;
+  --shade:rgba(255,133,119,.10); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0d1418; --panel:#151f25; --panel-2:#1a262d; --ink:#e3eaee; --muted:#93a4af; --line:#273640;
+  --accent:#5ec0cf; --accent-ink:#06262c; --accent-soft:#143840;
+  --hi:#ff8577; --hi-bg:#3b1d1a; --mid:#f2b453; --mid-bg:#382a12; --lo:#62cf90; --lo-bg:#15301f;
+  --c1:#5ec0cf; --c2:#f08a55; --c3:#a891f0; --c4:#62cf90; --c5:#ef7bb0; --mk:#e3eaee; --par:#e0c050;
+  --shade:rgba(255,133,119,.10); color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1260px;margin:0 auto}
+header.top{background:var(--panel);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.mark{width:38px;height:38px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-cond);font-weight:700;font-size:15px;letter-spacing:.02em;flex:none}
+.brand h1{font-family:var(--f-cond);font-weight:700;font-size:21px;margin:0;line-height:1.15;text-wrap:balance}
+.brand p{margin:0;color:var(--muted);font-size:12.5px}
+.hdr-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.chip.warn{border-color:var(--mid);color:var(--mid);background:var(--mid-bg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{font:inherit;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:11px 14px 9px;cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs .cnt{background:var(--hi);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;font-weight:600;line-height:18px}
+main{padding-block:20px 48px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.panel h2{font-family:var(--f-cond);font-size:18px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.panel h3{font-family:var(--f-cond);font-size:15.5px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:80ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+select,input[type=date],input[type=number]{font:inherit;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0;max-width:100%}
+input[type=range]{accent-color:var(--accent);width:100%}
+.btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:7px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-family:var(--f-mono);font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px;overflow-wrap:anywhere}
+.kpi .d{font-size:12px;color:var(--muted)}
+.up{color:var(--hi)} .down{color:var(--lo)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--panel-2);font-weight:600;font-size:12px;color:var(--muted);position:sticky;top:0}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:12.5px}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--accent-soft)}
+tr.sel td{background:var(--accent-soft)}
+tr.total td{font-weight:600;background:var(--panel-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.hi{color:var(--hi);background:var(--hi-bg)} .pill.mid{color:var(--mid);background:var(--mid-bg)} .pill.lo{color:var(--lo);background:var(--lo-bg)}
+.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0}
+.assume{font-size:12px;background:var(--mid-bg);color:var(--ink);border:1px dashed var(--mid);border-radius:7px;padding:7px 10px}
+.assume b{color:var(--mid)}
+.alert{border-radius:9px;padding:12px 14px;border:1px solid}
+.alert.hi{background:var(--hi-bg);border-color:var(--hi)} .alert.mid{background:var(--mid-bg);border-color:var(--mid)} .alert.lo{background:var(--lo-bg);border-color:var(--lo)}
+.alert h4{margin:0 0 4px;font-size:14px}
+.chart{position:relative;min-width:0}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--f-mono);font-size:10.5px;fill:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:3;min-width:170px}
+.tip .t{font-weight:600;margin-bottom:3px}
+.tip div.r{display:flex;justify-content:space-between;gap:12px}
+.tip .r span:last-child{font-family:var(--f-mono)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.scard.hi{border-color:var(--hi)} .scard.mid{border-color:var(--mid)}
+.scard .hd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.scard.hi .hd{background:var(--hi-bg)} .scard.mid .hd{background:var(--mid-bg)}
+.scard .hd h3{margin:0;font-family:var(--f-cond);font-size:16px}
+.score{display:flex;align-items:baseline;gap:4px;font-family:var(--f-mono)}
+.score b{font-size:24px;font-weight:500}
+.scard .bd{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.ind{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:4px 10px;align-items:center;font-size:12.5px}
+.ind .val{font-family:var(--f-mono);font-size:12px;text-align:right;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.hi{background:var(--hi)} .bar i.mid{background:var(--mid)}
+.concl{font-size:13px;margin:0;padding-left:18px}
+.concl li{margin-bottom:3px}
+.sus{display:flex;flex-wrap:wrap;gap:6px}
+.sus span{font-size:12px;border:1px solid var(--line);background:var(--panel-2);border-radius:6px;padding:2px 8px}
+.law{font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px}
+.law a{color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:6px;padding:1px 7px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quote{font-size:13.5px;border-left:3px solid var(--accent);background:var(--panel-2);padding:10px 14px;border-radius:0 8px 8px 0;margin:0}
+.quote mark{background:var(--mid-bg);color:inherit;padding:0 2px;border-radius:3px}
+.modal{position:fixed;inset:0;background:rgba(5,12,16,.55);z-index:20;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal .box{background:var(--panel);border-radius:12px;border:1px solid var(--line);width:min(760px,100%);max-height:100%;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.modal pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;user-select:text}
+.lotviz{display:flex;height:34px;border-radius:7px;overflow:hidden;border:1px solid var(--line);font-size:12px;font-family:var(--f-mono)}
+.lotviz div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 6px}
+.lotviz .a{background:var(--accent-soft);color:var(--accent)} .lotviz .b{background:var(--hi-bg);color:var(--hi)}
+.prm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 18px}
+.prm .field span{font-family:var(--f-mono);font-size:12px;color:var(--ink)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.boot{padding:40px 16px;text-align:center;color:var(--muted)}
+details summary{cursor:pointer;color:var(--accent);font-weight:500}
+ol.m,ul.m{margin:0;padding-left:20px} ol.m li,ul.m li{margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:560px){.brand h1{font-size:18px} .kpi .v{font-size:17px}}
+</style>
+
+<div id="root"><div class="boot">UZEX kartel skriningi yuklanmoqda…</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+"use strict";
+const {useState, useMemo, useEffect, useRef, useCallback} = React;
+const html = htm.bind(React.createElement);
+
+/* ---------- Formatlash ---------- */
+const MONTHS=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+const MSH=["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"];
+const fmtD=iso=>iso.slice(8,10)+"."+iso.slice(5,7)+"."+iso.slice(0,4);
+const fmtDL=iso=>`${iso.slice(0,4)}-yil ${+iso.slice(8,10)}-${MONTHS[+iso.slice(5,7)-1]}`;
+const fmtDS=iso=>`${+iso.slice(8,10)} ${MSH[+iso.slice(5,7)-1]}`;
+function fmt(n,dec=0){ if(n==null||!isFinite(n)) return "—"; const s=Math.abs(n).toFixed(dec); let [a,b]=s.split("."); a=a.replace(/\B(?=(\d{3})+(?!\d))/g," "); return (n<0&&+s!==0?"−":"")+a+(b?","+b:""); }
+const pct=(x,dec=1,sign=true)=> x==null||!isFinite(x)?"—":(sign&&x>0.00005?"+":"")+fmt(x*100,dec)+"%";
+function fmtS(v){ if(v==null||!isFinite(v)) return "—"; const a=Math.abs(v);
+  if(a>=1e12) return fmt(v/1e12,2)+" trln"; if(a>=1e9) return fmt(v/1e9,2)+" mlrd"; if(a>=1e6) return fmt(v/1e6,2)+" mln"; if(a>=1e3) return fmt(v/1e3,0)+" ming"; return fmt(v,0); }
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,isFinite(x)?x:0));
+const mean=a=>{let s=0,n=0;for(const v of a){if(v!=null&&isFinite(v)){s+=v;n++}}return n?s/n:null};
+const sum=a=>a.reduce((x,y)=>x+(y||0),0);
+function pearson(a,b){const n=a.length;let ma=0,mb=0;for(let i=0;i<n;i++){ma+=a[i];mb+=b[i]}ma/=n;mb/=n;let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;sa+=x*x;sb+=y*y;sab+=x*y}return sa>0&&sb>0?sab/Math.sqrt(sa*sb):null}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- Demo maʼlumotlar (sintetik) ---------- */
+const DAYS=(()=>{const o=[];for(let t=Date.UTC(2026,5,1);t<=Date.UTC(2026,10,30);t+=864e5){const d=new Date(t);const w=d.getUTCDay();if(w>0&&w<6)o.push(d.toISOString().slice(0,10))}return o})();
+const dIdx=iso=>DAYS.findIndex(x=>x>=iso);
+const COMM=[
+ {id:"sement",name:"Sement M400",dom:780000,w:52,wsd:.004,wdr:0,lot:[200,1400],src:"Qora dengiz / Eron eksport FOB sement narxi",
+  sellers:["Tosh-Sement Savdo MChJ","Orol Qurilish Materiallari AJ","Navroʻz Sement MChJ","Jayhun Industrial MChJ","Sirdaryo Beton Savdo XK"]},
+ {id:"armatura",name:"Armatura A500C Ø12",dom:8900000,w:565,wsd:.006,wdr:.0001,lot:[60,400],src:"LME Steel Rebar FOB Turkiya",
+  sellers:["Poʻlat Invest MChJ","Metall Trade Group MChJ","Qoʻrgʻon Metall MChJ","Armatek Savdo MChJ","Sharq Prokat XK"]},
+ {id:"shakar",name:"Oq shakar",dom:11800000,w:520,wsd:.007,wdr:0,lot:[60,300],src:"ICE White Sugar No.5 (London)",
+  sellers:["Shirin Diyor MChJ","Oq Kristal AJ","Shakarli Vodiy MChJ","Sweet Line Trade MChJ","Zarafshon Qand MChJ"]},
+ {id:"un",name:"Bugʻdoy uni (1-nav)",dom:4900000,w:285,wsd:.005,wdr:.0002,lot:[60,500],src:"Qozogʻiston un eksport narxi FCA",
+  sellers:["Oltin Boshoq MChJ","Don Mahsulotlari Savdo AJ","Non Bazasi MChJ","Vodiy Un Savdo XK","Ravon Tegirmon MChJ"]},
+ {id:"yog",name:"Paxta yogʻi (rafinatsiyalangan)",dom:17500000,w:1180,wsd:.006,wdr:0,lot:[20,120],src:"Rotterdam oʻsimlik yogʻlari indeksi",
+  sellers:["Paxta Moy Invest MChJ","Oltin Tomchi AJ","Yogʻ-Moy Savdo MChJ","Chinor Moy XK","Gulzor Oil MChJ"]},
+ {id:"benzin",name:"Benzin AI-92",dom:13600000,w:760,wsd:.009,wdr:0,lot:[60,300],src:"Platts CIF Oʻrta yer dengizi benzin",
+  sellers:["Neft Savdo Markazi MChJ","Yoqilgʻi Trade MChJ","Energiya Taʼminot AJ","Petro Sharq MChJ","Avto Yoqilgʻi XK"]},
+ {id:"polietilen",name:"Polietilen HDPE",dom:15200000,w:1010,wsd:.006,wdr:0,lot:[20,150],src:"ICIS Xitoy CFR HDPE",
+  sellers:["Polimer Savdo MChJ","Plastik Invest AJ","Kimyo Granula MChJ","Polytex Trade XK","Yangi Polimer MChJ"]},
+];
+const OFF=[-.02,-.01,0,.01,.025];
+const EV={sement:dIdx("2026-09-14"),shakar:dIdx("2026-10-05"),yog:dIdx("2026-09-01"),armatura:dIdx("2026-10-12"),polietilen:dIdx("2026-11-02"),un:dIdx("2026-08-19")};
+
+function genData(){
+  const r=mulberry32(20261202);
+  const rn=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const U=(a,b)=>a+(b-a)*r();
+  const nD=DAYS.length;
+  const fx=DAYS.map((d,i)=>Math.round(12150*(1+.00011*i)+(r()-.5)*18));
+  const lots=[]; let seq=0;
+  const comm=COMM.map(c=>{
+    let w=c.w; const world=[];
+    for(let i=0;i<nD;i++){ let dr=c.wdr;
+      if(c.id==="shakar"&&i>=EV.shakar) dr=-.0018;
+      if(c.id==="yog"&&i>=EV.yog) dr=.0028;
+      if(i>0) w=w*(1+dr+c.wsd*rn()); world.push(w); }
+    const k=c.dom/(world[0]*fx[0])-1;
+    const parity=world.map((x,i)=>x*fx[i]*(1+k));
+    const S=c.sellers.length;
+    const agg=c.sellers.map(()=>DAYS.map(()=>({vol:0,amt:0,off:0,n:0})));
+    let m=0, cartelBase=null;
+    for(let i=0;i<nD;i++){
+      m=.85*m+.005*rn();
+      let extra=0; if(c.id==="shakar"&&i>=EV.shakar) extra=Math.min(.3,.007*(i-EV.shakar+1));
+      const base=parity[i]*(1+m+extra);
+      if(c.id==="sement"&&i===EV.sement) cartelBase=base*1.005;
+      for(let s=0;s<S;s++){
+        let p=base*(1+OFF[s])*(1+.011*rn()); let offMul=1; let active=r()<.78;
+        if(c.id==="sement"&&i>=EV.sement){ const steps=Math.min(6,Math.floor((i-EV.sement)/10)+1); const cp=cartelBase*Math.pow(1.045,steps);
+          if(s<4){p=cp*(1+.0025*rn()); active=r()<.95} else {p=cp*.98*(1+.006*rn()); active=r()<.3} }
+        if(c.id==="polietilen"&&i>=EV.polietilen&&s<4){ p*=1+Math.min(.18,.009*(i-EV.polietilen+1)); offMul=.45 }
+        if(!active) continue;
+        const offered=Math.max(5,Math.round(U(c.lot[0],c.lot[1])*offMul/5)*5);
+        p=Math.round(p/100)*100;
+        let t;
+        const plantA=c.id==="armatura"&&(s===1||s===3)&&i>=EV.armatura&&r()<.6;
+        const plantP=c.id==="polietilen"&&s===1&&i>=EV.polietilen&&r()<.3;
+        const plantU=c.id==="un"&&s===2&&i===EV.un;
+        if(plantA||plantP||plantU){ const q1=Math.round(offered*U(.66,.74)); const j=plantA?U(.08,.2):plantP?U(.06,.12):.09;
+          t=[{q:q1,p},{q:offered-q1,p:Math.round(p*(1+j)/100)*100}];
+        } else { const sold=Math.max(5,Math.round(offered*U(.82,1)));
+          if(r()<.35){ const q1=Math.round(sold*U(.4,.85)); const j=r()<.02?U(.02,.06):.012*rn(); t=[{q:q1,p},{q:sold-q1,p:Math.round(p*(1+j)/100)*100}] }
+          else t=[{q:sold,p}] }
+        seq++;
+        const lot={id:`UZX-${DAYS[i].slice(2).replace(/-/g,"")}-${String(seq).padStart(5,"0")}`,d:i,c:c.id,s,offered,t};
+        lots.push(lot);
+        const a=agg[s][i]; a.off+=offered; a.n++; t.forEach(x=>{a.vol+=x.q;a.amt+=x.q*x.p});
+      }
+    }
+    const mk=DAYS.map((_,i)=>{let vol=0,amt=0,off=0,n=0;const ps=[];for(let s=0;s<S;s++){const a=agg[s][i];vol+=a.vol;amt+=a.amt;off+=a.off;n+=a.n;if(a.vol>0)ps.push(a.amt/a.vol)}
+      let cv=null; if(ps.length>=3){const mu=ps.reduce((x,y)=>x+y,0)/ps.length;cv=Math.sqrt(ps.reduce((x,y)=>x+(y-mu)**2,0)/ps.length)/mu}
+      return {vol,amt,off,n,price:vol?amt/vol:null,cv}});
+    const ps=c.sellers.map((_,s)=>{let last=null;return DAYS.map((_,i)=>{const a=agg[s][i];if(a.vol>0)last=a.amt/a.vol;return last})});
+    return {...c,world,parity,k,agg,mk,ps};
+  });
+  return {fx,comm,lots};
+}
+const D=genData();
+const CBY=Object.fromEntries(D.comm.map(c=>[c.id,c]));
+const LAST=DAYS.length-1;
+
+/* ---------- Tahlil algoritmlari ---------- */
+const DEF_P={mid:45,high:65,gapThr:15,jumpThr:5,shareThr:60};
+const lotJump=l=>l.t.length===2?l.t[1].p/l.t[0].p-1:0;
+const isFlag=(l,P)=>l.t.length===2&&l.t[0].q/l.offered>=P.shareThr/100&&lotJump(l)>=P.jumpThr/100;
+const lotOver=l=>l.t.length===2?Math.max(0,(l.t[1].p-l.t[0].p)*l.t[1].q):0;
+const IND=[
+ {k:"cv",w:.2,name:"Narxlar bir xilligi (variatsiya koeffitsienti pasayishi)"},
+ {k:"corr",w:.2,name:"Parallel narx harakati (oʻzaro korrelyatsiya)"},
+ {k:"growth",w:.2,name:"Jahon narxiga nisbatan ortiqcha oʻsish (20 kun)"},
+ {k:"gap",w:.15,name:"Import paritetidan yuqori tafovut"},
+ {k:"supply",w:.1,name:"Taklif hajmining sunʼiy qisqarishi"},
+ {k:"lot",w:.15,name:"70/30 lot narx sakrashlari"},
+];
+const levelOf=(score,P)=>score>=P.high?"hi":score>=P.mid?"mid":"lo";
+const LVL={hi:"Yuqori xavf",mid:"Oʻrta xavf",lo:"Past xavf"};
+const LAWREF={m19a:"19-modda, 2-qism: narxlarni sunʼiy belgilash/saqlab turish",m19b:"19-modda, 2-qism: taklif hajmini sunʼiy oʻzgartirish",m19c:"19-modda, 2-qism: birjalarda narxlarni oshirish",m4:"4-modda: muvofiqlashtirilgan harakatlar",m29:"29-modda: birja savdolarida taqiqlar"};
+
+function analyze(c,i,P,flagged){
+  if(i<39) return null;
+  const W=20,w0=i-W+1,b0=Math.max(0,i-79),b1=w0-1;
+  const rng=(a,b,f)=>{const o=[];for(let j=a;j<=b;j++)o.push(f(j));return o};
+  const S=c.sellers.length, all=[...Array(S).keys()];
+  const cvW=mean(rng(w0,i,j=>c.mk[j].cv)), cvB=mean(rng(b0,b1,j=>c.mk[j].cv));
+  const sc={};
+  sc.cv=cvB?clamp((1-cvW/cvB)/.6):0;
+  const act=all.map(s=>sum(rng(w0,i,j=>c.agg[s][j].vol>0?1:0)));
+  const ok=all.filter(s=>act[s]>=12);
+  const ch={}; ok.forEach(s=>{ch[s]=rng(w0,i,j=>{const a=c.ps[s][j-1],b=c.ps[s][j];return a&&b?Math.log(b/a):0})});
+  const scorr={}; let tot=0,np=0;
+  ok.forEach(s=>{let t=0,n=0;ok.forEach(u=>{if(u!==s){const v=pearson(ch[s],ch[u]);if(v!=null){t+=v;n++}}});scorr[s]=n?t/n:null;tot+=t;np+=n});
+  const corr=np?tot/np:null;
+  sc.corr=corr==null?0:clamp((corr-.3)/.5);
+  const pA=mean(rng(w0,w0+4,j=>c.mk[j].price)), pB=mean(rng(i-4,i,j=>c.mk[j].price));
+  const wA=mean(rng(w0,w0+4,j=>c.parity[j])), wB=mean(rng(i-4,i,j=>c.parity[j]));
+  const gD=pB/pA-1, gW=wB/wA-1, ex=gD-gW;
+  sc.growth=clamp(ex/.12);
+  const gap=pB/wB-1;
+  const gapBase=mean(rng(b0,b1,j=>c.mk[j].price?c.mk[j].price/c.parity[j]-1:null))||0;
+  sc.gap=clamp((gap-.03)/(P.gapThr/100-.03));
+  const offW=mean(rng(w0,i,j=>c.mk[j].off)), offB=mean(rng(b0,b1,j=>c.mk[j].off));
+  const drop=offB?1-offW/offB:0;
+  sc.supply=clamp(drop/.4)*(ex>.02?1:.4);
+  const fl=flagged.filter(l=>l.d>=w0&&l.d<=i);
+  sc.lot=clamp(fl.length/6);
+  const vals=IND.map(x=>sc[x.k]);
+  const base=sum(IND.map(x=>x.w*sc[x.k]));
+  const score=Math.round(100*(.5*Math.max(...vals)+.5*base));
+  const level=levelOf(score,P);
+  // shubhali ishtirokchilar
+  const sus={}; const add=(s,t)=>{(sus[s]=sus[s]||[]).push(t)};
+  if(sc.cv>=.5||sc.corr>=.5) ok.forEach(s=>{if(scorr[s]>=.6) add(s,`parallel narx, r=${fmt(scorr[s],2)}`)});
+  const bySel={}; fl.forEach(l=>{bySel[l.s]=(bySel[l.s]||0)+1}); Object.entries(bySel).forEach(([s,n])=>add(+s,`70/30: ${n} ta lot`));
+  if(sc.supply>=.5) all.forEach(s=>{const a=mean(rng(w0,i,j=>c.agg[s][j].off)),b=mean(rng(b0,b1,j=>c.agg[s][j].off));if(b&&1-a/b>=.3) add(s,`taklif ${pct(a/b-1,0)}`)});
+  if(sc.growth>=.5||sc.gap>=.5) all.forEach(s=>{const a=mean(rng(w0,w0+4,j=>c.agg[s][j].vol?c.agg[s][j].amt/c.agg[s][j].vol:null)),b=mean(rng(i-4,i,j=>c.agg[s][j].vol?c.agg[s][j].amt/c.agg[s][j].vol:null));
+    if(a&&b&&b/a-1>=gW+.06) add(s,`narx ${pct(b/a-1)}`)});
+  const susList=Object.keys(sus).map(Number).sort((a,b)=>a-b).map(s=>({s,name:c.sellers[s],why:sus[s]}));
+  const rev=sum(susList.map(x=>sum(rng(w0,i,j=>c.agg[x.s][j].amt))));
+  const priceHarm=(sc.growth>=.5||sc.gap>=.5||sc.cv>=.5)?sum(rng(w0,i,j=>c.mk[j].price?Math.max(0,c.mk[j].price-c.parity[j]*(1+gapBase))*c.mk[j].vol:0)):0;
+  const lotHarm=sum(fl.map(lotOver));
+  // xulosa matni
+  const txt=[];
+  if(sc.cv>=.5) txt.push(`Ishtirokchilar narxlari orasidagi tafovut (variatsiya koeffitsienti) bazaviy davrdagi ${pct(cvB,2,false)} dan ${pct(cvW,2,false)} gacha qisqargan. Raqobat sharoitida narxlar bunchalik bir xil boʻlishi kam uchraydi.`);
+  if(sc.corr>=.5) txt.push(`Kunlik narx oʻzgarishlari oʻrtasidagi oʻrtacha korrelyatsiya ${fmt(corr,2)} ga teng: narxlar bir kunda va bir xil qadam bilan oʻzgartirilmoqda (parallel narx siyosati).`);
+  if(sc.growth>=.5) txt.push(`Soʻnggi 20 savdo kunida birja narxi ${pct(gD)} oʻzgargan, jahon bozoriga asoslangan import pariteti esa ${pct(gW)}. Ortiqcha oʻsish ${fmt(ex*100,1)} foiz punktni tashkil etadi.`);
+  if(sc.gap>=.5) txt.push(`Joriy birja narxi import paritetidan ${pct(gap)} yuqori (bazaviy davrda ${pct(gapBase)}).`);
+  if(sc.supply>=.5) txt.push(`Savdoga qoʻyilgan hajm bazaviy davrga nisbatan ${pct(-drop)} ga kamaygan, narx esa oshgan. Bu taklifni sunʼiy cheklash belgisi boʻlishi mumkin.`);
+  if(fl.length) txt.push(`${fl.length} ta lotda hajmning kamida ${P.shareThr}% qismi sotilgach, qolgan qism oʻrtacha ${pct(mean(fl.map(lotJump)))} qimmatroq sotilgan (70/30 holati).`);
+  if(gD>.05&&ex<.03) txt.push(`Narx ${pct(gD)} oshgan, biroq bu jahon bozoridagi oʻsish (${pct(gW)}) bilan asoslangan. Kartel belgisi sifatida baholanmadi.`);
+  let concl;
+  if(level==="hi") concl="Narxlarni kelishib olish (kartel yoki muvofiqlashtirilgan harakat) ehtimoli yuqori. Qoʻmitaga signal yuborish, ishtirokchilardan tushuntirish soʻrash va birja bitimlarini chuqur tekshirish tavsiya etiladi.";
+  else if(level==="mid") concl="Raqobatga zid harakat belgilari bor, ammo yetarli emas. Kunlik monitoringni kuchaytirish va koʻrsatilgan ishtirokchilar bitimlarini kuzatish tavsiya etiladi.";
+  else concl="Raqobatga zid harakatning sezilarli belgilari aniqlanmadi. Odatdagi monitoring davom ettiriladi.";
+  const law=[];
+  if(sc.cv>=.5||sc.corr>=.5){law.push("m19a","m4")}
+  if(sc.growth>=.5||sc.gap>=.5){if(!law.includes("m19a"))law.push("m19a");law.push("m19c")}
+  if(sc.supply>=.5) law.push("m19b");
+  if(fl.length&&!law.includes("m19c")) law.push("m19c");
+  if(law.length) law.push("m29");
+  return {i,date:DAYS[i],cid:c.id,sc,score,level,cvW,cvB,corr,gD,gW,ex,gap,gapBase,drop,fl,sus:susList,rev,fine:rev*.05,harm:priceHarm+lotHarm,txt,concl,law,w0};
+}
+
+/* ---------- Grafiklar ---------- */
+function useWidth(){const ref=useRef(null);const [w,setW]=useState(720);
+  useEffect(()=>{const el=ref.current;if(!el)return;const set=()=>setW(Math.max(260,el.clientWidth));set();const ro=new ResizeObserver(set);ro.observe(el);return()=>ro.disconnect()},[]);return [ref,w]}
+function niceStep(r,n){const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function LineChart({labels,series,height=260,yFmt=fmtS,shade,vline,unit=""}){
+  const [ref,w]=useWidth(); const [hov,setHov]=useState(null);
+  const padL=58,padR=10,padT=10,padB=24,n=labels.length;
+  const ys=[];series.forEach(s=>s.data.forEach(v=>{if(v!=null&&isFinite(v))ys.push(v)}));
+  if(!ys.length||n<2) return html`<div ref=${ref} class="muted">Tanlangan davr uchun maʼlumot yoʻq.</div>`;
+  let lo=Math.min(...ys),hi=Math.max(...ys);const pd=(hi-lo)*.08||Math.abs(hi)*.05||1;lo-=pd;hi+=pd;
+  const st=niceStep(hi-lo,4);const ticks=[];for(let t=Math.ceil(lo/st)*st;t<=hi;t+=st)ticks.push(t);
+  const X=i=>padL+i/(n-1)*(w-padL-padR), Y=v=>padT+(1-(v-lo)/(hi-lo))*(height-padT-padB);
+  const path=d=>{let s="",pen=false;d.forEach((v,i)=>{if(v==null||!isFinite(v)){pen=false;return}s+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});return s};
+  const xt=[];const k=Math.max(1,Math.round((n-1)/Math.max(2,Math.floor(w/110))));for(let i=0;i<n;i+=k)xt.push(i);
+  const onMove=e=>{const b=e.currentTarget.getBoundingClientRect();const x=(e.clientX-b.left)*(w/b.width);const i=Math.round((x-padL)/(w-padL-padR)*(n-1));setHov(i>=0&&i<n?i:null)};
+  return html`<div class="chart" ref=${ref}>
+    <svg width=${w} height=${height} onMouseMove=${onMove} onMouseLeave=${()=>setHov(null)} role="img" aria-label="Narx grafigi">
+      ${shade&&html`<rect x=${X(shade[0])} y=${padT} width=${Math.max(0,X(shade[1])-X(shade[0]))} height=${height-padT-padB} style=${{fill:"var(--shade)"}}/>`}
+      ${ticks.map(t=>html`<g key=${"t"+t}><line x1=${padL} x2=${w-padR} y1=${Y(t)} y2=${Y(t)} style=${{stroke:"var(--line)"}}/><text x=${padL-6} y=${Y(t)+3.5} text-anchor="end">${yFmt(t)}</text></g>`)}
+      ${xt.map(i=>html`<text key=${"x"+i} x=${X(i)} y=${height-6} text-anchor="middle">${fmtDS(labels[i])}</text>`)}
+      ${vline!=null&&vline>=0&&vline<n&&html`<line x1=${X(vline)} x2=${X(vline)} y1=${padT} y2=${height-padB} style=${{stroke:"var(--hi)",strokeDasharray:"4 3"}}/>`}
+      ${series.map((s,si)=>html`<path key=${"s"+si} d=${path(s.data)} style=${{fill:"none",stroke:s.color,strokeWidth:s.width||1.6,strokeDasharray:s.dash||"none",opacity:s.op||1,strokeLinejoin:"round"}}/>`)}
+      ${hov!=null&&html`<line x1=${X(hov)} x2=${X(hov)} y1=${padT} y2=${height-padB} style=${{stroke:"var(--muted)",strokeWidth:1}}/>`}
+      ${hov!=null&&series.map((s,si)=>s.data[hov]!=null&&html`<circle key=${"c"+si} cx=${X(hov)} cy=${Y(s.data[hov])} r="3.5" style=${{fill:s.color,stroke:"var(--panel)",strokeWidth:1.5}}/>`)}
+    </svg>
+    ${hov!=null&&html`<div class="tip" style=${{left:Math.min(Math.max(0,X(hov)+12),w-190)+"px",top:"8px"}}>
+      <div class="t">${fmtD(labels[hov])}</div>
+      ${series.filter(s=>s.data[hov]!=null).map((s,si)=>html`<div class="r" key=${si}><span><i style=${{display:"inline-block",width:8,height:8,borderRadius:2,background:s.color,marginRight:5}}></i>${s.name}</span><span>${fmt(s.data[hov],s.dec||0)}${unit}</span></div>`)}
+    </div>`}
+    <div class="legend">${series.map((s,si)=>html`<span key=${si}><i style=${{background:s.color}}></i>${s.name}</span>`)}</div>
+  </div>`;
+}
+function BarChart({labels,values,height=90,color="var(--c1)"}){
+  const [ref,w]=useWidth(); const [hov,setHov]=useState(null);
+  const padL=58,padR=10,padT=6,padB=6,n=labels.length; const mx=Math.max(1,...values);
+  const bw=Math.max(1,(w-padL-padR)/n-1);
+  const X=i=>padL+i*(w-padL-padR)/n;
+  return html`<div class="chart" ref=${ref}><svg width=${w} height=${height} onMouseLeave=${()=>setHov(null)}>
+    <text x=${padL-6} y=${padT+8} text-anchor="end">${fmtS(mx)}</text><text x=${padL-6} y=${height-padB} text-anchor="end">0</text>
+    ${values.map((v,i)=>html`<rect key=${i} x=${X(i)} width=${bw} y=${height-padB-(v/mx)*(height-padT-padB)} height=${(v/mx)*(height-padT-padB)} onMouseEnter=${()=>setHov(i)} style=${{fill:hov===i?"var(--c2)":color}}/>`)}
+  </svg>${hov!=null&&html`<div class="tip" style=${{left:Math.min(X(hov)+10,w-180)+"px",top:"0px"}}><div class="t">${fmtD(labels[hov])}</div><div class="r"><span>Sotilgan hajm</span><span>${fmt(values[hov])} t</span></div></div>`}</div>`;
+}
+const SCOL=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--par)","var(--muted)"];
+
+/* ---------- Umumiy komponentlar ---------- */
+const Pill=({l})=>html`<span class=${"pill "+l}>${LVL[l]}</span>`;
+const Kpi=({l,v,d,cls})=>html`<div class="kpi"><div class="l">${l}</div><div class=${"v "+(cls||"")}>${v}</div>${d&&html`<div class="d">${d}</div>`}</div>`;
+const Assume=({children})=>html`<div class="assume"><b>Faraz:</b> ${children}</div>`;
+function DateRange({i0,i1,set}){
+  const pre=[["1 oy",21],["3 oy",64],["Butun davr",999]];
+  return html`<div class="row">
+    <div class="field"><label for="d-from">Sana (dan)</label><input id="d-from" type="date" min=${DAYS[0]} max=${DAYS[LAST]} value=${DAYS[i0]} onChange=${e=>{const i=dIdx(e.target.value);if(i>=0&&i<=i1)set(i,i1)}}/></div>
+    <div class="field"><label for="d-to">Sana (gacha)</label><input id="d-to" type="date" min=${DAYS[0]} max=${DAYS[LAST]} value=${DAYS[i1]} onChange=${e=>{let i=dIdx(e.target.value);if(i<0)i=LAST;if(DAYS[i]>e.target.value&&i>0)i--;if(i>=i0)set(i0,i)}}/></div>
+    <div class="row" style=${{gap:"6px"}}>${pre.map(([t,n])=>html`<button key=${t} class="btn sm" aria-pressed=${i1===LAST&&i0===Math.max(0,LAST-n)} onClick=${()=>set(Math.max(0,LAST-n),LAST)}>${t}</button>`)}</div>
+  </div>`;
+}
+
+/* ---------- 1. Monitoring ---------- */
+function Monitoring({analyses,go}){
+  const [i0,setI0]=useState(LAST-64),[i1,setI1]=useState(LAST);
+  const [cid,setCid]=useState("sement"); const [sel,setSel]=useState("all");
+  const [more,setMore]=useState(30);
+  const c=cid==="all"?null:CBY[cid];
+  const idx=useMemo(()=>{const o=[];for(let i=i0;i<=i1;i++)o.push(i);return o},[i0,i1]);
+  const labels=idx.map(i=>DAYS[i]);
+  const setR=(a,b)=>{setI0(a);setI1(b);setMore(30)};
+  const firstLast=arr=>{const f=arr.find(v=>v!=null),l=[...arr].reverse().find(v=>v!=null);return [f,l]};
+  let body;
+  if(!c){
+    const rows=D.comm.map((cc,ci)=>{const vol=sum(idx.map(i=>cc.mk[i].vol)),amt=sum(idx.map(i=>cc.mk[i].amt));const [f,l]=firstLast(idx.map(i=>cc.mk[i].price));
+      return {cc,ci,vol,amt,avg:vol?amt/vol:null,f,l,g:f&&l?l/f-1:null,a:analyses[ci][i1]}});
+    const series=rows.map((r,k)=>{let b=null;return {name:r.cc.name,color:SCOL[k],data:idx.map(i=>{const p=r.cc.mk[i].price;if(p==null)return null;if(b==null)b=p;return p/b*100}),dec:1}});
+    body=html`<div class="kpis">
+        <${Kpi} l="Jami savdo summasi" v=${fmtS(sum(rows.map(r=>r.amt)))+" soʻm"}/>
+        <${Kpi} l="Lotlar soni" v=${fmt(sum(D.comm.map(cc=>sum(idx.map(i=>cc.mk[i].n)))))}/>
+        <${Kpi} l="Mahsulot turlari" v=${rows.length}/>
+        <${Kpi} l="Yuqori xavfli mahsulotlar" v=${rows.filter(r=>r.a&&r.a.level==="hi").length} cls="up" d=${"tahlil sanasi: "+fmtD(DAYS[i1])}/>
+      </div>
+      <div class="panel"><h3>Narx indeksi (davr boshi = 100)</h3><${LineChart} labels=${labels} series=${series} yFmt=${v=>fmt(v,0)}/></div>
+      <div class="tbl"><table><thead><tr><th>Mahsulot</th><th class="n">Sotilgan hajm, t</th><th class="n">Savdo summasi, soʻm</th><th class="n">Oʻrtacha narx, soʻm/t</th><th class="n">Davr boshi</th><th class="n">Davr oxiri</th><th class="n">Narx oʻsishi</th><th>Kartel xavfi</th></tr></thead><tbody>
+        ${rows.map(r=>html`<tr key=${r.cc.id} class="click" onClick=${()=>{setCid(r.cc.id);setSel("all")}}><td>${r.cc.name}</td><td class="n">${fmt(r.vol)}</td><td class="n">${fmtS(r.amt)}</td><td class="n">${fmt(r.avg)}</td><td class="n">${fmt(r.f)}</td><td class="n">${fmt(r.l)}</td><td class=${"n "+(r.g>.05?"up":r.g<-.02?"down":"")}>${pct(r.g)}</td><td>${r.a?html`<${Pill} l=${r.a.level}/> <span class="mono muted">${r.a.score}</span>`:"—"}</td></tr>`)}
+      </tbody></table></div>
+      <p class="note">Qatorni bosing: mahsulot boʻyicha batafsil monitoring ochiladi.</p>`;
+  } else {
+    const S=c.sellers.length; const ss=sel==="all"?[...Array(S).keys()]:[+sel];
+    const price=i=>sel==="all"?c.mk[i].price:(c.agg[+sel][i].vol?c.agg[+sel][i].amt/c.agg[+sel][i].vol:null);
+    const vol=i=>sel==="all"?c.mk[i].vol:c.agg[+sel][i].vol;
+    const amt=i=>sel==="all"?c.mk[i].amt:c.agg[+sel][i].amt;
+    const V=sum(idx.map(vol)),A=sum(idx.map(amt)),N=sum(idx.map(i=>sel==="all"?c.mk[i].n:c.agg[+sel][i].n));
+    const [f,l]=firstLast(idx.map(price));
+    const mktV=sum(idx.map(i=>c.mk[i].vol));
+    const series=sel==="all"
+      ? [...c.sellers.map((nm,s)=>({name:nm,color:SCOL[s],width:1.1,op:.75,data:idx.map(i=>c.agg[s][i].vol?c.agg[s][i].amt/c.agg[s][i].vol:null)})),{name:"Bozor oʻrtacha (VWAP)",color:"var(--mk)",width:2.6,data:idx.map(i=>c.mk[i].price)}]
+      : [{name:c.sellers[+sel],color:"var(--c2)",width:2.4,data:idx.map(price)},{name:"Bozor oʻrtacha (VWAP)",color:"var(--mk)",width:1.4,dash:"5 4",data:idx.map(i=>c.mk[i].price)}];
+    const rows=ss.map(s=>{const v=sum(idx.map(i=>c.agg[s][i].vol)),a=sum(idx.map(i=>c.agg[s][i].amt));const pr=idx.map(i=>c.agg[s][i].vol?c.agg[s][i].amt/c.agg[s][i].vol:null);const [ff,ll]=firstLast(pr);
+      let mxd=null,prev=null;pr.forEach(p=>{if(p!=null){if(prev!=null){const d=p/prev-1;if(mxd==null||d>mxd)mxd=d}prev=p}});
+      return {s,v,a,n:sum(idx.map(i=>c.agg[s][i].n)),avg:v?a/v:null,ff,ll,g:ff&&ll?ll/ff-1:null,mxd,share:mktV?v/mktV:0}});
+    const daily=[];for(let k=idx.length-1;k>=0&&daily.length<more;k--){const i=idx[k];ss.forEach(s=>{const a=c.agg[s][i];if(!a.vol)return;let j=i-1;while(j>=0&&!c.agg[s][j].vol)j--;const pp=j>=0?c.agg[s][j].amt/c.agg[s][j].vol:null;daily.push({i,s,a,p:a.amt/a.vol,ch:pp?a.amt/a.vol/pp-1:null})})}
+    const a=analyses[D.comm.indexOf(c)][i1];
+    body=html`<div class="kpis">
+        <${Kpi} l="Sotilgan hajm" v=${fmt(V)+" t"} d=${fmt(N)+" ta lot"}/>
+        <${Kpi} l="Savdo summasi" v=${fmtS(A)+" soʻm"}/>
+        <${Kpi} l="Oʻrtacha tortilgan narx" v=${fmt(V?A/V:null)} d="soʻm / tonna"/>
+        <${Kpi} l="Narx oʻsishi (davr)" v=${pct(f&&l?l/f-1:null)} cls=${f&&l&&l/f-1>.05?"up":""} d=${fmt(f)+" → "+fmt(l)}/>
+        ${a&&html`<${Kpi} l=${"Kartel xavfi, "+fmtD(DAYS[i1])} v=${html`${a.score} <span style=${{fontSize:"13px"}}><${Pill} l=${a.level}/></span>`} d=${html`<a href="#signallar" onClick=${e=>{e.preventDefault();go("signallar",i1,c.id)}} style=${{color:"var(--accent)"}}>Signal tafsilotlari</a>`}/>`}
+      </div>
+      <div class="panel"><h3>Narx dinamikasi, soʻm/t</h3><${LineChart} labels=${labels} series=${series} unit=" soʻm"/>
+        <h3 style=${{marginTop:"12px"}}>Kunlik sotilgan hajm, t</h3><${BarChart} labels=${labels} values=${idx.map(vol)}/></div>
+      <div><h3>Ishtirokchilar kesimida</h3><div class="tbl"><table><thead><tr><th>Ishtirokchi (sotuvchi)</th><th class="n">Lotlar</th><th class="n">Sotilgan hajm, t</th><th class="n">Bozor ulushi</th><th class="n">Oʻrtacha narx</th><th class="n">Davr boshi</th><th class="n">Davr oxiri</th><th class="n">Narx oʻsishi</th><th class="n">Eng katta kunlik oʻsish</th></tr></thead><tbody>
+        ${rows.map(r=>html`<tr key=${r.s} class="click" onClick=${()=>setSel(sel==="all"?String(r.s):"all")}><td>${c.sellers[r.s]}</td><td class="n">${r.n}</td><td class="n">${fmt(r.v)}</td><td class="n">${pct(r.share,1,false)}</td><td class="n">${fmt(r.avg)}</td><td class="n">${fmt(r.ff)}</td><td class="n">${fmt(r.ll)}</td><td class=${"n "+(r.g>.05?"up":"")}>${pct(r.g)}</td><td class=${"n "+(r.mxd>.04?"up":"")}>${pct(r.mxd)}</td></tr>`)}
+        ${sel==="all"&&html`<tr class="total"><td>Barcha ishtirokchilar (umumiy)</td><td class="n">${N}</td><td class="n">${fmt(V)}</td><td class="n">100%</td><td class="n">${fmt(V?A/V:null)}</td><td class="n">${fmt(f)}</td><td class="n">${fmt(l)}</td><td class="n">${pct(f&&l?l/f-1:null)}</td><td class="n"></td></tr>`}
+      </tbody></table></div></div>
+      <div><h3>Kunlik savdolar jurnali</h3><div class="tbl" style=${{maxHeight:"420px"}}><table><thead><tr><th>Sana</th><th>Ishtirokchi</th><th class="n">Lotlar</th><th class="n">Taklif, t</th><th class="n">Sotilgan, t</th><th class="n">Narx, soʻm/t</th><th class="n">Oldingi savdoga nisbatan</th></tr></thead><tbody>
+        ${daily.map((r,k)=>html`<tr key=${k}><td>${fmtD(DAYS[r.i])}</td><td>${c.sellers[r.s]}</td><td class="n">${r.a.n}</td><td class="n">${fmt(r.a.off)}</td><td class="n">${fmt(r.a.vol)}</td><td class="n">${fmt(r.p)}</td><td class=${"n "+(r.ch>.03?"up":r.ch<-.03?"down":"")}>${pct(r.ch)}</td></tr>`)}
+      </tbody></table></div>
+      <div style=${{marginTop:"8px"}}><button class="btn sm" onClick=${()=>setMore(more+40)}>Yana koʻrsatish</button></div></div>`;
+  }
+  return html`<div class="stack">
+    <div class="panel"><h2>UZEX birja savdolari monitoringi</h2>
+      <p class="sub">Kunlik sotilgan mahsulotlar, hajm, narx va narx oʻsishi. Davr, mahsulot turi va ishtirokchi boʻyicha filtrlang.</p>
+      <div class="row">
+        <${DateRange} i0=${i0} i1=${i1} set=${setR}/>
+        <div class="field"><label for="f-c">Mahsulot turi</label><select id="f-c" value=${cid} onChange=${e=>{setCid(e.target.value);setSel("all")}}><option value="all">Barcha mahsulotlar</option>${D.comm.map(cc=>html`<option key=${cc.id} value=${cc.id}>${cc.name}</option>`)}</select></div>
+        <div class="field"><label for="f-s">Ishtirokchi</label><select id="f-s" value=${sel} disabled=${!c} onChange=${e=>setSel(e.target.value)}><option value="all">${c?"Barcha ishtirokchilar (umumiy)":"Avval mahsulotni tanlang"}</option>${c&&c.sellers.map((nm,s)=>html`<option key=${s} value=${String(s)}>${nm}</option>`)}</select></div>
+      </div></div>
+    ${body}
+  </div>`;
+}
+
+/* ---------- 2. Signallar ---------- */
+function Indicators({a}){
+  const val={cv:`${pct(a.cvW,2,false)} / baza ${pct(a.cvB,2,false)}`,corr:`r = ${fmt(a.corr,2)}`,growth:`${pct(a.gD)} / jahon ${pct(a.gW)}`,gap:pct(a.gap),supply:pct(-a.drop),lot:`${a.fl.length} ta lot`};
+  return html`<div class="ind">${IND.map(x=>{const s=a.sc[x.k];return html`<${React.Fragment} key=${x.k}><span>${x.name}</span><span class="val">${val[x.k]}</span><div class="bar" title=${"ball: "+fmt(s*100)}><i class=${s>=.8?"hi":s>=.5?"mid":""} style=${{width:Math.max(2,s*100)+"%"}}></i></div><//>`})}</div>`;
+}
+function SignalCard({a,c,open,setOpen,status,onSend,go}){
+  const lo=Math.max(0,a.i-59),idx=[];for(let i=lo;i<=a.i;i++)idx.push(i);
+  return html`<article class=${"scard "+a.level} id=${"card-"+c.id}>
+    <div class="hd"><div><h3>${c.name}</h3><div class="muted" style=${{fontSize:"12px"}}>Tahlil oynasi: ${fmtD(DAYS[a.w0])} – ${fmtD(a.date)} (20 savdo kuni)</div></div>
+      <div class="row" style=${{alignItems:"center",gap:"10px"}}><${Pill} l=${a.level}/><div class="score"><b>${a.score}</b><span class="muted">/100</span></div></div></div>
+    <div class="bd">
+      <${Indicators} a=${a}/>
+      <div><h3 style=${{margin:"0 0 4px"}}>Avtomatik tahliliy xulosa</h3>
+        ${a.txt.length?html`<ul class="concl">${a.txt.map((t,k)=>html`<li key=${k}>${t}</li>`)}</ul>`:null}
+        <p style=${{margin:"6px 0 0",fontWeight:500}}>${a.concl}</p></div>
+      ${a.sus.length>0&&html`<div><div class="muted" style=${{fontSize:"12px",marginBottom:"4px"}}>Shubhali ishtirokchilar</div><div class="sus">${a.sus.map(x=>html`<span key=${x.s}><b>${x.name}</b> · ${x.why.join("; ")}</span>`)}</div></div>`}
+      ${a.level!=="lo"&&html`<div class="kpis"><${Kpi} l="Isteʼmolchilarga taxminiy zarar" v=${fmtS(a.harm)+" soʻm"} d="20 kunlik oyna, paritetga nisbatan"/><${Kpi} l="Ehtimoliy jarima (42-modda)" v=${fmtS(a.fine)+" soʻm"} d="shubhali ishtirokchilar tushumining 5%"/></div>`}
+      ${a.law.length>0&&html`<div class="law"><span class="muted">Huquqiy asos:</span>${a.law.map(k=>html`<a key=${k} href="#huquq" onClick=${e=>{e.preventDefault();go("huquq")}}>${LAWREF[k]}</a>`)}</div>`}
+      ${open&&html`<${LineChart} height=${200} labels=${idx.map(i=>DAYS[i])} shade=${[a.w0-lo,a.i-lo]} series=${[...c.sellers.map((nm,s)=>({name:nm,color:SCOL[s],width:1,op:.7,data:idx.map(i=>c.agg[s][i].vol?c.agg[s][i].amt/c.agg[s][i].vol:null)})),{name:"Import pariteti",color:"var(--par)",width:2,dash:"6 4",data:idx.map(i=>c.parity[i])}]} unit=" soʻm"/>`}
+      <div class="acts">
+        <button class="btn sm" onClick=${()=>setOpen(!open)}>${open?"Grafikni yopish":"Grafikni koʻrsatish"}</button>
+        ${a.level!=="lo"&&html`<button class="btn sm pri" onClick=${onSend}>Qoʻmitaga signal tayyorlash</button>`}
+        ${status&&html`<span class="chip"><b>Holat:</b> ${status}</span>`}
+      </div>
+    </div></article>`;
+}
+function letterText(a,c,no){
+  return `OʻZBEKISTON RESPUBLIKASI RAQOBATNI RIVOJLANTIRISH VA ISTEʼMOLCHILAR HUQUQLARINI HIMOYA QILISH QOʻMITASIGA
+
+AVTOMATIK KARTEL SKRININGI SIGNALI № ${no}
+Sana: ${fmtD(a.date)}
+Manba: UZEX birja savdolari, kunlik avtomatik tahlil (prototip)
+
+Mahsulot: ${c.name}
+Tahlil davri: ${fmtD(DAYS[a.w0])} – ${fmtD(a.date)} (20 savdo kuni)
+Kartel xavfi indeksi: ${a.score}/100 (${LVL[a.level]})
+
+Aniqlangan belgilar:
+${a.txt.map((t,k)=>`${k+1}. ${t}`).join("\n")}
+
+Shubhali ishtirokchilar:
+${a.sus.length?a.sus.map(x=>`- ${x.name}: ${x.why.join("; ")}`).join("\n"):"- aniqlanmadi"}
+
+Isteʼmolchilarga taxminiy zarar: ${fmt(a.harm)} soʻm
+Ehtimoliy moliyaviy sanksiya (42-modda, tushumning 5%): ${fmt(a.fine)} soʻm
+
+Huquqiy asos: "Raqobat toʻgʻrisida"gi Qonun (OʻRQ-850, 03.07.2023), ${a.law.map(k=>LAWREF[k]).join("; ")}.
+
+Xulosa: ${a.concl}
+
+Izoh: mazkur signal skrining natijasi boʻlib, huquqbuzarlik isboti hisoblanmaydi. Yakuniy xulosa Qoʻmita tomonidan oʻrganish natijasida chiqariladi.`;
+}
+function Params({P,setP}){
+  const F=(k,label,min,max,step,u)=>html`<div class="field"><label for=${"p-"+k}>${label}</label><input id=${"p-"+k} type="range" min=${min} max=${max} step=${step} value=${P[k]} onChange=${e=>setP({...P,[k]:+e.target.value})}/><span>${P[k]}${u}</span></div>`;
+  return html`<div class="prm">
+    ${F("mid","Oʻrta xavf chegarasi",20,80,1,"")}${F("high","Yuqori xavf chegarasi",30,95,1,"")}
+    ${F("gapThr","Jahon narxidan tafovut chegarasi",5,40,1,"%")}${F("jumpThr","70/30: narx sakrashi chegarasi",1,20,0.5,"%")}${F("shareThr","70/30: birinchi qism ulushi (kamida)",40,90,5,"%")}
+  </div>`;
+}
+function Signals({P,setP,analyses,journal,status,setStatus,day,setDay,focus,go}){
+  const [open,setOpen]=useState({}); const [modal,setModal]=useState(null); const [jf,setJf]=useState("all"); const [ran,setRan]=useState(null); const [showP,setShowP]=useState(false);
+  const list=D.comm.map((c,ci)=>({c,a:analyses[ci][day]})).filter(x=>x.a).sort((x,y)=>(focus===y.c.id)-(focus===x.c.id)||y.a.score-x.a.score);
+  const cnt={hi:0,mid:0,lo:0};list.forEach(x=>cnt[x.a.level]++);
+  const jl=journal.filter(j=>jf==="all"||j.type===jf);
+  useEffect(()=>{if(focus){const el=document.getElementById("card-"+focus);if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}},[focus,day]);
+  const send=(a,c)=>{const id=`KS-${a.date.replace(/-/g,"")}-${c.id}`;setModal({a,c,id,no:`KS-${a.date.slice(2).replace(/-/g,"")}-${String(D.comm.indexOf(c)+1).padStart(2,"0")}`});setStatus(id,status[id]||"Koʻrib chiqilmoqda")};
+  return html`<div class="stack">
+    <div class="panel"><h2>Avtomatik kunlik nazorat va kartel signallari</h2>
+      <p class="sub">Tizim har bir savdo kuni yakunida barcha mahsulotlar boʻyicha oltita skrining koʻrsatkichini hisoblaydi va kartel xavfi indeksini (0–100) chiqaradi. Chegaradan oshsa, Qoʻmita uchun signal va qisqa xulosa tayyorlanadi.</p>
+      <div class="row">
+        <div class="field"><label for="an-d">Tahlil sanasi</label><input id="an-d" type="date" min=${DAYS[39]} max=${DAYS[LAST]} value=${DAYS[day]} onChange=${e=>{let i=dIdx(e.target.value);if(i<0)i=LAST;if(DAYS[i]>e.target.value&&i>0)i--;if(i>=39)setDay(i)}}/></div>
+        <button class="btn pri" onClick=${()=>setRan(new Date())}>Kunlik tahlilni ishga tushirish</button>
+        <button class="btn" aria-pressed=${showP} onClick=${()=>setShowP(!showP)}>Chegaralarni sozlash</button>
+        <span class="chip"><b>${cnt.hi}</b> yuqori</span><span class="chip"><b>${cnt.mid}</b> oʻrta</span><span class="chip"><b>${cnt.lo}</b> past</span>
+      </div>
+      ${ran&&html`<p class="note" style=${{marginTop:"10px"}}>Tahlil ${ran.toLocaleTimeString("uz-UZ")} da qayta bajarildi: ${D.comm.length} ta mahsulot, ${fmt(sum(D.comm.map(c=>sum(c.sellers.map((_,s)=>c.agg[s][day].n)))))} ta lot (${fmtD(DAYS[day])}).</p>`}
+      ${showP&&html`<div style=${{marginTop:"14px"}}><${Params} P=${P} setP=${setP}/><div style=${{marginTop:"10px"}}><${Assume}>chegaralar demo maʼlumotlar asosida tanlangan. Real tizimda ular Qoʻmita tomonidan isbotlangan kartel holatlari tarixida kalibrlanadi.<//></div></div>`}
+    </div>
+    <div class="cards">${list.map(({c,a})=>html`<${SignalCard} key=${c.id} a=${a} c=${c} open=${!!open[c.id]} setOpen=${v=>setOpen({...open,[c.id]:v})} status=${status[`KS-${a.date.replace(/-/g,"")}-${c.id}`]} onSend=${()=>send(a,c)} go=${go}/>`)}</div>
+    <div class="panel"><h2>Signallar jurnali</h2><p class="sub">Butun davr boʻyicha avtomatik chiqarilgan ogohlantirishlar. Xavf darajasi oshgan kun yangi signal yoziladi. Qatorni bosing: oʻsha kundagi tahlil ochiladi.</p>
+      <div class="row" style=${{marginBottom:"10px"}}>${[["all","Barchasi"],["kartel","Kartel xavfi indeksi"],["lot","70/30 lot narxi"]].map(([k,t])=>html`<button key=${k} class="btn sm" aria-pressed=${jf===k} onClick=${()=>setJf(k)}>${t} (${k==="all"?journal.length:journal.filter(j=>j.type===k).length})</button>`)}</div>
+      <div class="tbl" style=${{maxHeight:"460px"}}><table><thead><tr><th>Sana</th><th>Mahsulot</th><th>Signal turi</th><th>Daraja</th><th class="n">Koʻrsatkich</th><th>Tafsilot</th><th>Holat</th></tr></thead><tbody>
+        ${jl.map(j=>{const c=D.comm[j.ci];return html`<tr key=${j.id} class=${"click"+(j.i===day&&focus===c.id?" sel":"")} onClick=${()=>{if(j.type==="lot")go("lot",null,c.id,j.lotId);else{setDay(j.i);go("signallar",j.i,c.id)}}}>
+          <td>${fmtD(DAYS[j.i])}</td><td>${c.name}</td><td>${j.type==="lot"?"70/30 lot narxi":"Kartel xavfi indeksi"}</td><td><${Pill} l=${j.level}/></td><td class="n">${j.type==="lot"?pct(j.v):j.v+"/100"}</td><td class="muted" style=${{whiteSpace:"normal",minWidth:"220px"}}>${j.det}</td>
+          <td onClick=${e=>e.stopPropagation()}><select aria-label="Signal holati" value=${status[j.id]||"Yangi"} onChange=${e=>setStatus(j.id,e.target.value)}>${["Yangi","Koʻrib chiqilmoqda","Qoʻmitaga yuborildi","Asossiz, yopildi"].map(s=>html`<option key=${s}>${s}</option>`)}</select></td></tr>`})}
+      </tbody></table></div></div>
+    ${modal&&html`<div class="modal" onClick=${()=>setModal(null)}><div class="box" onClick=${e=>e.stopPropagation()} role="dialog" aria-label="Qoʻmitaga signal">
+      <h2 style=${{margin:0,fontFamily:"var(--f-cond)"}}>Qoʻmitaga signal loyihasi</h2>
+      <pre id="letter">${letterText(modal.a,modal.c,modal.no)}</pre>
+      <p class="note">Prototipda xat haqiqatda yuborilmaydi. Matnni nusxalab, rasmiy kanal orqali joʻnating va holatni belgilang.</p>
+      <div class="acts"><button class="btn" onClick=${e=>{const t=letterText(modal.a,modal.c,modal.no);const b=e.currentTarget;const done=()=>{b.textContent="Nusxalandi"};try{navigator.clipboard.writeText(t).then(done,()=>{selectPre()})}catch(_){selectPre()}}}>Matnni nusxalash</button>
+        <button class="btn pri" onClick=${()=>{setStatus(modal.id,"Qoʻmitaga yuborildi");setModal(null)}}>Yuborildi deb belgilash</button>
+        <button class="btn" onClick=${()=>setModal(null)}>Yopish</button></div></div></div>`}
+  </div>`;
+}
+function selectPre(){const el=document.getElementById("letter");if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+/* ---------- 3. Jahon narxlari ---------- */
+function World({P,analyses}){
+  const [cid,setCid]=useState("shakar"); const c=CBY[cid]; const ci=D.comm.indexOf(c);
+  const idx=DAYS.map((_,i)=>i);
+  const over=D.comm.map((cc,k)=>{const a=analyses[k][LAST];return {cc,a}});
+  const a=analyses[ci][LAST];
+  const months=[...new Set(DAYS.map(d=>d.slice(0,7)))].map(m=>{const ii=idx.filter(i=>DAYS[i].startsWith(m));const dom=mean(ii.map(i=>c.mk[i].price)),par=mean(ii.map(i=>c.parity[i]));
+    return {m,dom,w:mean(ii.map(i=>c.world[i])),fx:mean(ii.map(i=>D.fx[i])),par,gap:dom/par-1}});
+  const lvl=a.gap>=P.gapThr/100||a.ex>=.08?"hi":a.gap>=P.gapThr/200||a.ex>=.04?"mid":"lo";
+  return html`<div class="stack">
+    <div class="panel"><h2>Jahon bozori narxlari bilan solishtirish</h2>
+      <p class="sub">Birja narxi jahon narxidan hisoblangan <b>import pariteti</b> bilan solishtiriladi: jahon narxi (USD/t) × MB kursi × (1 + logistika, boj va soliqlar ustamasi). Ichki narx paritetdan chegaradan ortiq uzoqlashsa yoki jahon narxiga qaraganda tezroq oʻssa, ogohlantirish chiqadi.</p>
+      <div class="tbl"><table><thead><tr><th>Mahsulot</th><th>Jahon narxi manbasi</th><th class="n">Jahon, USD/t</th><th class="n">Paritet, soʻm/t</th><th class="n">UZEX, soʻm/t</th><th class="n">Tafovut</th><th class="n">20 kunlik oʻsish: UZEX / jahon</th><th>Holat</th></tr></thead><tbody>
+        ${over.map(({cc,a})=>{const l=a.gap>=P.gapThr/100||a.ex>=.08?"hi":a.gap>=P.gapThr/200||a.ex>=.04?"mid":"lo";return html`<tr key=${cc.id} class=${"click"+(cc.id===cid?" sel":"")} onClick=${()=>setCid(cc.id)}><td>${cc.name}</td><td class="muted">${cc.src}</td><td class="n">${fmt(cc.world[LAST])}</td><td class="n">${fmt(cc.parity[LAST])}</td><td class="n">${fmt(cc.mk[LAST].price)}</td><td class=${"n "+(a.gap>P.gapThr/100?"up":"")}>${pct(a.gap)}</td><td class="n">${pct(a.gD)} / ${pct(a.gW)}</td><td><span class=${"pill "+l}>${l==="hi"?"Ogohlantirish":l==="mid"?"Kuzatuv":"Meʼyorda"}</span></td></tr>`})}
+      </tbody></table></div>
+      <div style=${{marginTop:"10px"}}><${Assume}>jahon narxlari va valyuta kursi sintetik (demo). Real tizimda manbalar: LME, ICE, Platts, ICIS, FAO va MB rasmiy kursi API orqali kunlik yuklanadi. Paritet koeffitsienti (logistika, boj, aksiz, QQS) har bir mahsulot uchun iyun oyi narxlari boʻyicha kalibrlangan.<//></div>
+    </div>
+    <div class="panel"><div class="row" style=${{justifyContent:"space-between"}}><h2 style=${{margin:0}}>${c.name}</h2>
+      <div class="field"><label for="w-c">Mahsulot</label><select id="w-c" value=${cid} onChange=${e=>setCid(e.target.value)}>${D.comm.map(cc=>html`<option key=${cc.id} value=${cc.id}>${cc.name}</option>`)}</select></div></div>
+      <div class=${"alert "+lvl} style=${{margin:"12px 0"}}><h4>${lvl==="hi"?"Ogohlantirish: gʻayritabiiy oʻsish yoki tafovut":lvl==="mid"?"Kuzatuv talab etiladi":"Narx jahon bozori bilan mos"}</h4>
+        <div>UZEX narxi ${fmt(c.mk[LAST].price)} soʻm/t, import pariteti ${fmt(c.parity[LAST])} soʻm/t (tafovut ${pct(a.gap)}). Soʻnggi 20 savdo kunida UZEX ${pct(a.gD)}, jahon pariteti ${pct(a.gW)} oʻzgargan${a.ex>.03?`, ortiqcha oʻsish ${fmt(a.ex*100,1)} foiz punkt`:""}.${a.gD>.05&&a.ex<.03?" Oʻsish jahon bozori bilan asoslangan.":""}</div></div>
+      <div class="kpis"><${Kpi} l="Jahon narxi" v=${fmt(c.world[LAST])+" $"} d=${"birinchi kun: "+fmt(c.world[0])+" $"}/><${Kpi} l="MB kursi (faraz)" v=${fmt(D.fx[LAST])} d="soʻm / USD"/><${Kpi} l="Paritet ustamasi" v=${pct(c.k,0)} d="logistika, boj, soliqlar"/><${Kpi} l="Tafovut" v=${pct(a.gap)} cls=${a.gap>P.gapThr/100?"up":""} d=${"chegara: "+P.gapThr+"%"}/></div>
+      <h3 style=${{marginTop:"14px"}}>UZEX narxi va import pariteti, soʻm/t</h3>
+      <${LineChart} labels=${DAYS} series=${[{name:"UZEX oʻrtacha narx",color:"var(--mk)",width:2.2,data:idx.map(i=>c.mk[i].price)},{name:"Import pariteti (jahon narxi asosida)",color:"var(--par)",width:2,dash:"6 4",data:c.parity},{name:`Paritet + ${P.gapThr}% (chegara)`,color:"var(--hi)",width:1,dash:"2 4",data:c.parity.map(v=>v*(1+P.gapThr/100))}]} unit=" soʻm"/>
+      <div class="grid2" style=${{marginTop:"14px"}}>
+        <div><h3>Jahon narxi, USD/t</h3><${LineChart} height=${180} labels=${DAYS} series=${[{name:c.src,color:"var(--c3)",data:c.world,dec:1}]} yFmt=${v=>fmt(v,0)} unit=" $"/></div>
+        <div><h3>Oylar kesimida</h3><div class="tbl"><table><thead><tr><th>Oy</th><th class="n">UZEX</th><th class="n">Jahon, $</th><th class="n">Kurs</th><th class="n">Paritet</th><th class="n">Tafovut</th></tr></thead><tbody>
+          ${months.map(r=>html`<tr key=${r.m}><td>${MONTHS[+r.m.slice(5)-1]}</td><td class="n">${fmt(r.dom)}</td><td class="n">${fmt(r.w,1)}</td><td class="n">${fmt(r.fx)}</td><td class="n">${fmt(r.par)}</td><td class=${"n "+(r.gap>P.gapThr/100?"up":"")}>${pct(r.gap)}</td></tr>`)}
+        </tbody></table></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- 4. 70/30 ---------- */
+function Lots({P,setP,flagged,lotFocus,cidFocus}){
+  const [cid,setCid]=useState(cidFocus||"all"); const [sel,setSel]=useState("all"); const [pick,setPick]=useState(lotFocus||null);
+  useEffect(()=>{if(lotFocus){setPick(lotFocus);setCid(cidFocus||"all");setSel("all")}},[lotFocus]);
+  const c=cid==="all"?null:CBY[cid];
+  const rows=flagged.filter(l=>(cid==="all"||l.c===cid)&&(sel==="all"||l.s===+sel)).sort((a,b)=>b.d-a.d);
+  const L=pick?D.lots.find(l=>l.id===pick):rows[0];
+  const twoT=D.lots.filter(l=>l.t.length===2&&(cid==="all"||l.c===cid)).length;
+  const over=sum(rows.map(lotOver));
+  const Lc=L&&CBY[L.c];
+  return html`<div class="stack">
+    <div class="panel"><h2>Hajm/lot narx oʻzgarishi nazorati (70/30 qoidasi)</h2>
+      <p class="sub">Lot hajmining katta qismi (masalan, 100 tonnadan 70 tonnasi) bir narxda sotilib, qolgan qismi (30 tonna) keskin qimmat narxda sotilsa, tizim xabar beradi va qolgan hajm eski narxda sotilishi talab etilishi haqida signal chiqaradi.</p>
+      <div class="prm">
+        <div class="field"><label for="l-sh">Birinchi qism ulushi (kamida)</label><input id="l-sh" type="range" min="40" max="90" step="5" value=${P.shareThr} onChange=${e=>setP({...P,shareThr:+e.target.value})}/><span class="mono">${P.shareThr}% sotilgandan keyin</span></div>
+        <div class="field"><label for="l-j">Narx sakrashi chegarasi</label><input id="l-j" type="range" min="1" max="20" step="0.5" value=${P.jumpThr} onChange=${e=>setP({...P,jumpThr:+e.target.value})}/><span class="mono">≥ ${P.jumpThr}%</span></div>
+        <div class="field"><label for="l-c">Mahsulot</label><select id="l-c" value=${cid} onChange=${e=>{setCid(e.target.value);setSel("all");setPick(null)}}><option value="all">Barcha mahsulotlar</option>${D.comm.map(cc=>html`<option key=${cc.id} value=${cc.id}>${cc.name}</option>`)}</select></div>
+        <div class="field"><label for="l-s">Ishtirokchi</label><select id="l-s" value=${sel} disabled=${!c} onChange=${e=>{setSel(e.target.value);setPick(null)}}><option value="all">${c?"Barcha ishtirokchilar":"Avval mahsulotni tanlang"}</option>${c&&c.sellers.map((nm,s)=>html`<option key=${s} value=${String(s)}>${nm}</option>`)}</select></div>
+      </div>
+      <div style=${{marginTop:"12px"}}><${Assume}>"qolgan hajm eski narxda sotilishi shart" qoidasi mentor tomonidan taklif etilgan nazorat mexanizmi. Amaldagi birja qoidalari bilan tasdiqlanishi kerak. Qonunda unga eng yaqin norma 29-moddadagi birja savdolaridagi taqiqlar.<//></div>
+    </div>
+    <div class="kpis"><${Kpi} l="Ikki qismda sotilgan lotlar" v=${fmt(twoT)}/><${Kpi} l="Signal berilgan lotlar" v=${fmt(rows.length)} cls=${rows.length?"up":""}/><${Kpi} l="Qimmat sotilgan hajm" v=${fmt(sum(rows.map(l=>l.t[1].q)))+" t"}/><${Kpi} l="Xaridorlarning ortiqcha toʻlovi" v=${fmtS(over)+" soʻm"} cls=${over?"up":""}/></div>
+    ${L&&isFlag(L,P)&&html`<div class="alert hi"><h4>Signal: ${L.id} lotida narx oʻzgarishi</h4>
+      <div class="stack" style=${{gap:"10px"}}>
+        <div>${Lc.name}, ${Lc.sellers[L.s]}, ${fmtDL(DAYS[L.d])}. Lot hajmi ${fmt(L.offered)} t. Hajmning ${pct(L.t[0].q/L.offered,0,false)} qismi (${fmt(L.t[0].q)} t) <b>${fmt(L.t[0].p)} soʻm/t</b> narxda sotilgan. Qolgan ${fmt(L.t[1].q)} t <b>${fmt(L.t[1].p)} soʻm/t</b> narxda sotilgan (${pct(lotJump(L))}).</div>
+        <div class="lotviz"><div class="a" style=${{flex:L.t[0].q}}>${fmt(L.t[0].q)} t · ${fmtS(L.t[0].p)}</div><div class="b" style=${{flex:L.t[1].q}}>${fmt(L.t[1].q)} t · ${fmtS(L.t[1].p)}</div></div>
+        <div><b>Talab:</b> qolgan ${fmt(L.t[1].q)} t hajm eski narxda (${fmt(L.t[0].p)} soʻm/t) sotilishi kerak. Xaridorlarning ortiqcha toʻlovi: <b>${fmt(lotOver(L))} soʻm</b>.</div>
+      </div></div>`}
+    <div class="tbl" style=${{maxHeight:"520px"}}><table><thead><tr><th>Lot</th><th>Sana</th><th>Mahsulot</th><th>Ishtirokchi</th><th class="n">Lot hajmi, t</th><th class="n">1-qism, t</th><th class="n">1-qism narxi</th><th class="n">2-qism, t</th><th class="n">2-qism narxi</th><th class="n">Oʻsish</th><th class="n">Ortiqcha toʻlov, soʻm</th></tr></thead><tbody>
+      ${rows.length===0&&html`<tr><td colspan="11" class="muted">Tanlangan chegaralarda signal yoʻq.</td></tr>`}
+      ${rows.map(l=>{const cc=CBY[l.c];return html`<tr key=${l.id} class=${"click"+(L&&L.id===l.id?" sel":"")} onClick=${()=>setPick(l.id)}><td class="mono">${l.id}</td><td>${fmtD(DAYS[l.d])}</td><td>${cc.name}</td><td>${cc.sellers[l.s]}</td><td class="n">${fmt(l.offered)}</td><td class="n">${fmt(l.t[0].q)} (${pct(l.t[0].q/l.offered,0,false)})</td><td class="n">${fmt(l.t[0].p)}</td><td class="n">${fmt(l.t[1].q)}</td><td class="n up">${fmt(l.t[1].p)}</td><td class="n up">${pct(lotJump(l))}</td><td class="n">${fmt(lotOver(l))}</td></tr>`})}
+    </tbody></table></div>
+  </div>`;
+}
+
+/* ---------- 5. Huquqiy asos ---------- */
+function Law(){
+  const map=[
+    ["Narxlar bir xilligi, parallel narx harakati","19-modda 2-qism: narxlarni sunʼiy ravishda belgilash yoki saqlab turish; 4-modda: muvofiqlashtirilgan harakatlar taʼrifi","Raqobatchilar kelishmasdan ham bir-birining harakatini bilib, bir xil narx siyosatini yuritishi muvofiqlashtirilgan harakat hisoblanadi."],
+    ["Jahon narxidan ortiqcha oʻsish, paritetdan tafovut","19-modda 2-qism: erkin bozor narxlarining qaror topishiga toʻsqinlik qilish; birjalarda narxlarni oshirish; 29-modda: birja narxlarining keskin oshishi","Narx tashqi bozor omillari bilan asoslanmagan holda oshsa, kartel ehtimolini koʻrsatadi."],
+    ["Taklif hajmining qisqarishi","19-modda 2-qism: taklif hajmini sunʼiy ravishda oʻzgartirish maqsadida ishlab chiqarish hajmlarini kelishib olish; 29-modda: mahsulotni kam hajmda qoʻyish, sotilmagan qismini takroran qoʻymaslik","Hajmni birgalikda kamaytirish narxni sunʼiy oshirish vositasi."],
+    ["70/30 lot narx sakrashi","19-modda 2-qism: birjalarda narxlarni oshirish; 29-modda: birja savdolari jarayoniga taʼsir koʻrsatish, joriy birja narxlarining keskin oshishi","Bir nechta ishtirokchida takrorlansa, muvofiqlashtirilgan harakat belgisi sifatida baholanadi."],
+  ];
+  return html`<div class="stack">
+    <div class="panel"><h2>Huquqiy asos</h2>
+      <p class="sub">Oʻzbekiston Respublikasining “Raqobat toʻgʻrisida”gi Qonuni, 2023-yil 3-iyul, OʻRQ-850-son (2026-yil 21-apreldagi oʻzgartishlar bilan). Iqtiboslar loyiha fayllaridagi qonun matnidan olingan.</p>
+      <h3>19-modda. Raqobatga qarshi kelishuvlarni va muvofiqlashtirilgan harakatlarni taqiqlash</h3>
+      <div class="stack" style=${{gap:"10px"}}>
+      <blockquote class="quote">Tovar yoki moliya bozorida ikki va undan ortiq tarafning raqobatni cheklashga yoki isteʼmolchilarning huquqlari va qonuniy manfaatlariga zarar yetkazilishiga olib keladigan yoxud olib kelishi mumkin boʻlgan, bitta yoki bir nechta hujjatda aks ettirilgan yozma shakldagi shartlashuvi, shuningdek ogʻzaki shakldagi shartlashuvi raqobatga qarshi kelishuvdir. <span class="muted">(1-qism)</span></blockquote>
+      <blockquote class="quote">Raqobatlashayotgan xoʻjalik yurituvchi subyektlar, shu jumladan potensial raqobatchilar oʻrtasidagi raqobatni cheklashga va (yoki) isteʼmolchilarning huquqlari va qonuniy manfaatlariga zarar yetkazilishiga olib keladigan hamda quyidagilarga qaratilgan raqobatga qarshi kelishuvlar va muvofiqlashtirilgan harakatlar taqiqlanadi hamda oʻz-oʻzidan haqiqiy emas deb topiladi:
+        <ul class="m" style=${{marginTop:"6px"}}>
+          <li><mark>narxlarni (tariflarni), chegirmalarni, ustamalarni, qoʻshimcha toʻlovlarni yoki ustama narxlarni sunʼiy ravishda belgilash yoki saqlab turish, erkin bozor narxlarining qaror topishiga toʻsqinlik qilish;</mark></li>
+          <li><mark>taklif hajmini sunʼiy ravishda oʻzgartirish maqsadida ishlab chiqarish hajmlarini kelishib olish</mark>, tovarlarni ishlab chiqarishni iqtisodiy yoki texnologik jihatdan asossiz ravishda kamaytirish va (yoki) tugatish yoxud texnologiyalar va investitsiyalarni cheklashni kelishib olish;</li>
+          <li>eng yaxshi takliflarni tanlashda, tenderlarda, auksionlarda, <mark>birjalarda va boshqa savdolarda</mark> (bundan buyon matnda savdolar deb yuritiladi) <mark>narxlarni oshirish, pasaytirish yoki saqlab turish;</mark></li>
+          <li>tovar yoki moliya bozorini hududiy prinsip boʻyicha, realizatsiya qilish yoki xaridlar hajmi boʻyicha, tovarlarning xillari boʻyicha yoxud tovarlarni sotuvchilar yoki sotib oluvchilar, tovar buyurtmachilari doirasi boʻyicha boʻlib olish yoxud mahsulot sotiladigan bozorlar ustidan nazorat oʻrnatish; …</li>
+        </ul><span class="muted">(2-qism, qisqartirilgan)</span></blockquote>
+      <blockquote class="quote">Raqobatga qarshi kelishuvlarni va muvofiqlashtirilgan harakatlarni aniqlash tartibi Oʻzbekiston Respublikasi Vazirlar Mahkamasi tomonidan belgilanadi. <span class="muted">(oxirgi qism)</span></blockquote>
+      <p class="note">Istisno: kelishuvlar ishlab chiqarishni takomillashtirish, texnika taraqqiyoti, innovatsiyalar, hajmlarni koʻpaytirish yoki tovarlarning jahon bozoridagi raqobatbardoshligini oshirishga qaratilgan boʻlsa, 19-modda taqiqlari tatbiq etilmaydi. Tekshiruvda bu asoslar hisobga olinadi.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>4-modda. Muvofiqlashtirilgan harakatlar</h3><blockquote class="quote">ikki yoki undan ortiq xoʻjalik yurituvchi subyektlarning ulardan har birining manfaatlarini qanoatlantiradigan, birining harakatlari boshqasiga maʼlum boʻlgan yoki ulardan har birining harakatlaridan kelib chiqqan holda bajariladigan, raqobatni cheklaydigan yoxud cheklashga … olib kelishi mumkin boʻlgan <mark>oʻzaro kelishilmagan harakatlari</mark></blockquote>
+        <p class="note" style=${{marginTop:"8px"}}>Shu sababli yozma kelishuv topilmasa ham, parallel narx harakati va narxlar bir xilligi dalil sifatida ahamiyatli.</p></div>
+      <div class="panel"><h3>29-modda. Birja savdolarida taqiqlar (koʻchirma)</h3><blockquote class="quote">Birja savdolarini oʻtkazish chogʻida … taqiqlanadi: <mark>birja savdolari ishtirokchilarining muvofiqlashtirilgan harakatlari natijasida joriy birja narxlarining keskin oshishiga yoki qatʼiy belgilanishiga olib keladigan harakatlar</mark>; … yuqori likvidli va (yoki) monopol mahsulotni … kam hajmda yoxud muvofiq boʻlmagan hajmda qoʻyish; … birja savdolarida realizatsiya qilinmagan … mahsulotlarning bir qismini takroran savdolarga qoʻymaslik.</blockquote></div>
+      <div class="panel"><h3>42-modda. Moliyaviy sanksiyalar</h3><blockquote class="quote">raqobatga qarshi kelishuvlar tuzganlik, muvofiqlashtirilgan harakatlarni sodir etganlik … uchun … xoʻjalik yurituvchi subyektlarga — … <mark>tovarni realizatsiya qilishdan olingan tushumi summasining 5 foizi miqdorida</mark> (buzilish davrida, biroq oxirgi uch yildan ortiq boʻlmagan davrda).</blockquote></div>
+      <div class="panel"><h3>20-modda. Javobgarlikdan ozod qilish</h3><blockquote class="quote">… vakolatli davlat organiga <mark>birinchi boʻlib ixtiyoriy ravishda ariza bilan murojaat qilgan</mark> … xoʻjalik yurituvchi subyekt … tegishincha maʼmuriy va moliyaviy javobgarlikdan ozod qilinadi.</blockquote>
+        <p class="note" style=${{marginTop:"8px"}}>Signal ishtirokchilarga yuborilganda bu norma haqida eslatish kartel aʼzolarini ixtiyoriy murojaatga undaydi.</p></div>
+    </div>
+    <div class="panel"><h3>Signal turlari va huquqiy normalar</h3><div class="tbl"><table><thead><tr><th>Aniqlangan belgi</th><th>Norma</th><th>Izoh</th></tr></thead><tbody>
+      ${map.map((r,k)=>html`<tr key=${k}><td style=${{whiteSpace:"normal",minWidth:"180px"}}><b>${r[0]}</b></td><td style=${{whiteSpace:"normal",minWidth:"260px"}}>${r[1]}</td><td style=${{whiteSpace:"normal",minWidth:"220px"}} class="muted">${r[2]}</td></tr>`)}
+    </tbody></table></div>
+    <p class="note" style=${{marginTop:"10px"}}>Tizim signali skrining natijasi hisoblanadi va huquqbuzarlik isboti emas. Yakuniy qaror Qoʻmita tomonidan ish qoʻzgʻatilib, dalillar oʻrganilgandan soʻng qabul qilinadi.</p></div>
+  </div>`;
+}
+
+/* ---------- 6. Metodika ---------- */
+function Method({P}){
+  return html`<div class="stack"><div class="panel"><h2>Metodika va farazlar</h2>
+    <p class="sub">Kartel xavfi indeksi xalqaro amaliyotdagi skrining usullariga asoslangan (narxlar dispersiyasi skrini, parallel narx tahlili, struktur sinishlar va tashqi benchmark bilan solishtirish). Har bir koʻrsatkich 0 dan 1 gacha ballga aylantiriladi.</p>
+    <div class="tbl"><table><thead><tr><th>Koʻrsatkich</th><th class="n">Vazn</th><th>Hisoblash</th><th>Ball = 1 boʻladi, agar</th></tr></thead><tbody>
+      <tr><td>Narxlar bir xilligi</td><td class="n">0,20</td><td style=${{whiteSpace:"normal"}}>Ishtirokchilar kunlik narxlarining variatsiya koeffitsienti: 20 kunlik oyna va undan oldingi 60 kunlik baza</td><td style=${{whiteSpace:"normal"}}>VK 60% va undan koʻp pasaysa</td></tr>
+      <tr><td>Parallel narx harakati</td><td class="n">0,20</td><td style=${{whiteSpace:"normal"}}>Ishtirokchilar kunlik narx oʻzgarishlarining juftlik Pirson korrelyatsiyasi oʻrtachasi</td><td style=${{whiteSpace:"normal"}}>r ≥ 0,8</td></tr>
+      <tr><td>Ortiqcha oʻsish</td><td class="n">0,20</td><td style=${{whiteSpace:"normal"}}>UZEX narxi oʻsishi minus import pariteti oʻsishi (20 kun)</td><td style=${{whiteSpace:"normal"}}>farq ≥ 12 foiz punkt</td></tr>
+      <tr><td>Paritetdan tafovut</td><td class="n">0,15</td><td style=${{whiteSpace:"normal"}}>Soʻnggi 5 kunlik UZEX narxi / import pariteti − 1</td><td style=${{whiteSpace:"normal"}}>tafovut ≥ ${P.gapThr}%</td></tr>
+      <tr><td>Taklif qisqarishi</td><td class="n">0,10</td><td style=${{whiteSpace:"normal"}}>Savdoga qoʻyilgan hajm: oyna va baza; narx oʻsmasa ball 0,4 ga koʻpaytiriladi</td><td style=${{whiteSpace:"normal"}}>hajm 40% ga kamaysa</td></tr>
+      <tr><td>70/30 sakrashlari</td><td class="n">0,15</td><td style=${{whiteSpace:"normal"}}>Oynadagi signal berilgan lotlar soni (≥ ${P.shareThr}% sotilgach ≥ ${P.jumpThr}% sakrash)</td><td style=${{whiteSpace:"normal"}}>6 va undan koʻp lot</td></tr>
+    </tbody></table></div>
+    <p style=${{marginTop:"12px"}}><b>Indeks</b> = 100 × (0,5 × eng yuqori ball + 0,5 × vaznli yigʻindi). Bitta kuchli belgi ham eʼtibordan chetda qolmaydi, bir nechta belgining birgalikda kuzatilishi esa indeksni oshiradi. Joriy chegaralar: oʻrta xavf ≥ ${P.mid}, yuqori xavf ≥ ${P.high}.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>Demo maʼlumotlar</h3><ul class="m">
+        <li>Davr: ${fmtD(DAYS[0])} – ${fmtD(DAYS[LAST])}, ${DAYS.length} savdo kuni, ${D.comm.length} ta mahsulot, ${D.comm.length*5} ta sotuvchi, ${fmt(D.lots.length)} ta lot.</li>
+        <li>Barcha kompaniya nomlari, narxlar va hajmlar toʻqima (sintetik). Real kompaniyalarga hech qanday aloqasi yoʻq.</li>
+        <li>Ataylab joylashtirilgan holatlar: <b>Sement M400</b> (14-sentabrdan 4 ishtirokchi narxlarni bir xil qadamda oshiradi), <b>Oq shakar</b> (5-oktabrdan jahon narxi tushayotganda ichki narx oʻsadi), <b>Armatura</b> (12-oktabrdan 2 ishtirokchida 70/30 sakrashlari), <b>Polietilen HDPE</b> (2-noyabrdan taklif hajmi qisqarib, narx oshadi), <b>Bugʻdoy uni</b> (19-avgustda bitta alohida 70/30 holati).</li>
+        <li>Nazorat holati: <b>Paxta yogʻi</b> narxi sentabrdan oshadi, biroq jahon narxi ham oshgani sabab signal chiqmasligi kerak.</li>
+      </ul></div>
+      <div class="panel"><h3>Keyingi bosqich</h3><ul class="m">
+        <li>UZEX savdo natijalarini rasmiy API yoki kunlik eksport orqali avtomatik yuklash.</li>
+        <li>Jahon narxlari (LME, ICE, Platts, ICIS) va MB kursini kunlik integratsiya qilish.</li>
+        <li>Qoʻmitaning yakunlangan ishlari asosida ML modelini oʻqitish (gradient boosting, Isolation Forest) va chegaralarni kalibrlash.</li>
+        <li>Xulosa matnini LLM yordamida kengaytirish, ishtirokchilar oʻrtasidagi aloqalarni (affillanganlik, xaridorlar) graf tahlili.</li>
+        <li>Signallarni Qoʻmitaning ish yuritish tizimiga avtomatik yuborish.</li>
+      </ul></div>
+    </div></div>`;
+}
+
+/* ---------- Ilova ---------- */
+const TABS=[["monitoring","Monitoring"],["signallar","Signallar / Ogohlantirishlar"],["jahon","Jahon narxlari"],["lot","70/30 lot nazorati"],["huquq","Huquqiy asos"],["metodika","Metodika"]];
+function store(k,v){try{if(v===undefined){const x=localStorage.getItem(k);return x?JSON.parse(x):null}localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}}
+function App(){
+  const initTab=()=>{const h=(location.hash||"").slice(1);return TABS.some(t=>t[0]===h)?h:"signallar"};
+  const [tab,setTab]=useState(initTab);
+  const [P,setP]=useState(()=>({...DEF_P,...(store("uzex-p")||{})}));
+  const [status,setSt]=useState(()=>store("uzex-st")||{});
+  const [day,setDay]=useState(LAST); const [focus,setFocus]=useState(null); const [lotFocus,setLotFocus]=useState(null);
+  useEffect(()=>{store("uzex-p",P)},[P]);
+  useEffect(()=>{const f=()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))setTab(h)};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
+  const setStatus=(id,v)=>setSt(s=>{const n={...s,[id]:v};store("uzex-st",n);return n});
+  const flagged=useMemo(()=>D.lots.filter(l=>isFlag(l,P)),[P.shareThr,P.jumpThr]);
+  const analyses=useMemo(()=>D.comm.map(c=>{const fl=flagged.filter(l=>l.c===c.id);return DAYS.map((_,i)=>analyze(c,i,P,fl))}),[flagged,P.mid,P.high,P.gapThr]);
+  const journal=useMemo(()=>{const out=[];
+    D.comm.forEach((c,ci)=>{let cur=0,low=0;for(let i=39;i<DAYS.length;i++){const a=analyses[ci][i];const L=a.level==="hi"?2:a.level==="mid"?1:0;
+      if(L>cur){const top=IND.map(x=>[x,a.sc[x.k]]).filter(x=>x[1]>=.5).sort((x,y)=>y[1]-x[1]).map(x=>x[0].name.split(" (")[0].toLowerCase());
+        out.push({id:`KS-${DAYS[i].replace(/-/g,"")}-${c.id}`,i,ci,type:"kartel",level:a.level,v:a.score,det:top.length?top.join(", "):"bir nechta oʻrtacha belgi"});cur=L;low=0}
+      else if(L===0){if(++low>=5)cur=0}else low=0}});
+    const g={};flagged.forEach(l=>{const k=l.c+"|"+l.s+"|"+l.d;(g[k]=g[k]||[]).push(l)});
+    Object.values(g).forEach(ls=>{const l=ls[0],c=CBY[l.c];out.push({id:"LT-"+l.id,lotId:l.id,i:l.d,ci:D.comm.indexOf(c),type:"lot",level:"mid",v:Math.max(...ls.map(lotJump)),det:`${c.sellers[l.s]}: ${ls.length} ta lot, qolgan ${fmt(sum(ls.map(x=>x.t[1].q)))} t qimmatroq sotilgan`})});
+    return out.sort((a,b)=>b.i-a.i||(a.type>b.type?1:-1))},[analyses,flagged]);
+  const go=(t,i,cid,lot)=>{setTab(t);try{history.replaceState(null,"","#"+t)}catch(_){location.hash=t}
+    if(t==="signallar"){if(i!=null)setDay(i);setFocus(cid||null)} if(t==="lot"){setLotFocus(lot||null);setFocus(cid||null)} if(t!=="signallar"&&t!=="lot")scrollTo(0,0)};
+  const hiNow=D.comm.filter((c,ci)=>analyses[ci][LAST].level==="hi").length;
+  return html`<${React.Fragment}>
+    <header class="top gut"><div class="wrap">
+      <div class="brand"><div class="mark">KS</div><div><h1>UZEX kartel skriningi</h1><p>Narx til biriktirishini aniqlash tizimi · Raqobatga zid harakatlarga qarshi kurash xodimi uchun</p></div></div>
+      <div class="hdr-meta"><span class="chip warn">Demo: sintetik maʼlumotlar</span><span class="chip">Oxirgi savdo kuni <b>${fmtD(DAYS[LAST])}</b></span><span class="chip">Avtomatik tahlil <b>har kuni 18:30</b></span></div>
+    </div></header>
+    <nav class="tabs gut" aria-label="Boʻlimlar"><div class="wrap" role="tablist">${TABS.map(([k,t])=>html`<button key=${k} role="tab" aria-selected=${tab===k} onClick=${()=>go(k)}>${t}${k==="signallar"&&hiNow>0&&html`<span class="cnt">${hiNow}</span>`}</button>`)}</div></nav>
+    <main class="gut"><div class="wrap">
+      ${tab==="monitoring"&&html`<${Monitoring} analyses=${analyses} go=${go}/>`}
+      ${tab==="signallar"&&html`<${Signals} P=${P} setP=${setP} analyses=${analyses} journal=${journal} status=${status} setStatus=${setStatus} day=${day} setDay=${setDay} focus=${focus} go=${go}/>`}
+      ${tab==="jahon"&&html`<${World} P=${P} analyses=${analyses}/>`}
+      ${tab==="lot"&&html`<${Lots} P=${P} setP=${setP} flagged=${flagged} lotFocus=${lotFocus} cidFocus=${focus}/>`}
+      ${tab==="huquq"&&html`<${Law}/>`}
+      ${tab==="metodika"&&html`<${Method} P=${P}/>`}
+    </div></main>
+  <//>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+
+</body></html>
